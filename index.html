@@ -1779,6 +1779,1684 @@ html[data-theme="dark"] #digSciHomeGrid b { color: #f8fafc; }
 html[data-theme="dark"] #digSciHomeGrid span { color: #cbd5e1; }
 </style>
 
+
+<style id="dig-v11-css">
+/* 1. Hide clunky horizontal tab strip (#dpmTabs) — navigation now lives in the clean Side Panel Drawer! */
+#digPcmbOv #dpmTabs {
+  display: none !important;
+}
+/* Also ensure any stray Question Palette card never shows below MCQ options */
+#digPcmbOv .dpm-pal-host {
+  display: none !important;
+}
+/* Clean top bar menu button matching Hindi & English */
+#dpmMenuBtn {
+  background: var(--soft, #f1f5f9);
+  color: var(--ink, #0f172a);
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#dpmMenuBtn:active { transform: scale(.94); }
+
+/* 2. Native-matching Slide-Out Side Panel Drawer (#dpmDrawer) */
+#dpmDrawerBg {
+  position: fixed;
+  inset: 0;
+  z-index: 9850;
+  background: rgba(15, 23, 42, .45);
+  backdrop-filter: blur(2px);
+  display: none;
+}
+#dpmDrawerBg.on { display: block; }
+#dpmDrawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(86vw, 332px);
+  z-index: 9860;
+  background: var(--card, #ffffff);
+  color: var(--ink, #0f172a);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-105%);
+  transition: transform .24s cubic-bezier(.22,.68,.35,1.02);
+  box-shadow: 12px 0 36px rgba(15, 23, 42, .24);
+  overflow: hidden;
+}
+#dpmDrawer.on { transform: translateX(0); }
+.dpd-hd {
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dpd-hd b { display: block; font-size: 15px; font-weight: 800; }
+.dpd-hd small { display: block; font-size: 11.5px; color: var(--ink2, #64748b); }
+.dpd-close {
+  border: none;
+  background: var(--soft, #f1f5f9);
+  color: var(--ink, #0f172a);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dpd-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dpd-sec-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--ink2, #64748b);
+  margin-bottom: 7px;
+}
+.dpd-ch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.dpd-ch-btn {
+  width: 100%;
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--soft, #f8fafc);
+  color: var(--ink, #0f172a);
+  border-radius: 11px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .12s, border-color .12s;
+}
+.dpd-ch-btn.on {
+  background: #eef2ff;
+  border-color: #4338ca;
+  color: #312e81;
+}
+.dpd-ch-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dpd-ch-btn.on .dpd-ch-num { background: #4338ca; color: #fff; }
+.dpd-ch-tx { min-width: 0; flex: 1; }
+.dpd-ch-tx b { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dpd-ch-tx small { display: block; font-size: 11px; color: var(--ink2, #64748b); }
+.dpd-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dpd-sz {
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--soft, #f1f5f9);
+  color: var(--ink, #0f172a);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.dpd-sz.on { background: #4338ca; color: #fff; border-color: #4338ca; }
+.dpd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dpd-act {
+  border: 1px solid var(--line, #e2e8f0);
+  background: var(--soft, #f8fafc);
+  color: var(--ink, #0f172a);
+  border-radius: 12px;
+  padding: 10px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+.dpd-act.primary {
+  background: linear-gradient(135deg, #4338ca, #6d28d9);
+  color: #fff;
+  border: none;
+}
+.dpd-act b { font-size: 12.5px; font-weight: 800; }
+.dpd-act small { font-size: 10.5px; opacity: .82; }
+.dpd-pal-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dpd-pal-grid button {
+  min-width: 32px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #cbd5e1);
+  background: var(--soft, #f1f5f9);
+  color: var(--ink, #0f172a);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dpd-pal-grid button.cur { border: 2px solid #4338ca; background: #eef2ff; color: #312e81; }
+.dpd-pal-grid button.ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+.dpd-pal-grid button.bad { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+/* 3. REAL NotebookLM-Style Visual Branching Mind Map Canvas */
+.v11-mm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.v11-mm-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 10px;
+  padding: 3px 6px;
+}
+.v11-mm-zoom button {
+  border: none;
+  background: var(--soft, #f1f5f9);
+  color: var(--ink, #0f172a);
+  font-size: 13px;
+  font-weight: 800;
+  width: 28px;
+  height: 26px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.v11-mm-zoom span { font-size: 11.5px; font-weight: 800; min-width: 38px; text-align: center; }
+.v11-mm-viewport {
+  width: 100%;
+  min-height: 62vh;
+  max-height: 74vh;
+  overflow: auto;
+  border: 1.5px solid var(--line, #cbd5e1);
+  border-radius: 16px;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 18px 18px;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+.v11-mm-stage {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform .18s ease;
+}
+.v11-mm-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.v11-mm-node {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 13px;
+  padding: 9px 13px;
+  font-size: 12.5px;
+  line-height: 1.38;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .10);
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s, box-shadow .12s;
+}
+.v11-mm-node:active { transform: scale(.97); }
+.v11-mm-node.root {
+  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  color: #ffffff;
+  border: 2px solid #38bdf8;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+}
+.v11-mm-node.branch {
+  color: #0f172a;
+  background: #ffffff;
+  border: 2px solid #4338ca;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v11-mm-node.branch.b-teal { border-color: #0d9488; background: #f0fdfa; }
+.v11-mm-node.branch.b-amber { border-color: #d97706; background: #fffbeb; }
+.v11-mm-node.leaf {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  font-weight: 600;
+  font-size: 12px;
+}
+.v11-mm-node.leaf b { display: block; color: #312e81; font-size: 12px; margin-bottom: 2px; }
+.v11-mm-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(15,23,42,.08);
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] #dpmDrawer { background: #0f172a; color: #f8fafc; }
+html[data-theme="dark"] .dpd-ch-btn { background: #1e293b; color: #f8fafc; border-color: #334155; }
+html[data-theme="dark"] .dpd-ch-btn.on { background: #312e81; border-color: #6366f1; color: #fff; }
+html[data-theme="dark"] .dpd-act { background: #1e293b; color: #f8fafc; border-color: #334155; }
+html[data-theme="dark"] .v11-mm-viewport { background-color: #0f172a; background-image: radial-gradient(#334155 1px, transparent 1px); border-color: #334155; }
+html[data-theme="dark"] .v11-mm-node.leaf { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+html[data-theme="dark"] .v11-mm-node.leaf b { color: #a5b4fc; }
+html[data-theme="dark"] .v11-mm-node.branch { background: #1e293b; color: #f8fafc; }
+</style>
+
+
+<style id="dig-v12-css">
+/* 1. Native-Matching Practice Launcher Modal ("क्या अभ्यास करना चाहते हैं?") for Science (PCMB) */
+#digSciLaunchOv {
+  position: fixed;
+  inset: 0;
+  z-index: 9880;
+  background: rgba(15, 23, 42, .52);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+#digSciLaunchOv.on { display: flex !important; }
+.dsl-box {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--card, #ffffff);
+  color: var(--ink, #0f172a);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .32);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.dsl-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dsl-hd b { font-size: 16px; font-weight: 900; }
+.dsl-close {
+  border: none;
+  background: var(--soft, #f1f5f9);
+  color: var(--ink, #0f172a);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dsl-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink2, #475569);
+  margin-bottom: 6px;
+}
+.dsl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dsl-pill {
+  border: 1.5px solid var(--line, #cbd5e1);
+  background: var(--soft, #f8fafc);
+  color: var(--ink, #0f172a);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.dsl-pill.on {
+  background: #4338ca;
+  color: #fff;
+  border-color: #4338ca;
+  box-shadow: 0 3px 10px rgba(67,56,202,.28);
+}
+.dsl-sel, .dsl-inp {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: var(--soft, #f8fafc);
+  color: var(--ink, #0f172a);
+  font-family: inherit;
+}
+.dsl-go {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4338ca, #6d28d9);
+  box-shadow: 0 6px 18px rgba(67,56,202,.32);
+  font-family: inherit;
+}
+.dsl-go:active { transform: scale(.98); }
+
+/* 2. One-by-One Reader Card + Pinch-to-Zoom for Short Q&A & Numericals */
+.v12-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.v12-reader {
+  background: var(--card, #ffffff);
+  border: 1.5px solid var(--line, #cbd5e1);
+  border-radius: 18px;
+  padding: 18px 16px;
+  box-shadow: 0 8px 24px rgba(15,23,42,.08);
+  touch-action: pan-x pan-y;
+  transform-origin: top center;
+}
+.v12-q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.v12-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+.v12-badge.teal { background: #ccfbf1; color: #0f766e; }
+.v12-q-text {
+  font-weight: 800;
+  line-height: 1.48;
+  color: var(--ink, #0f172a);
+  margin-bottom: 12px;
+}
+.v12-ans-pill {
+  display: inline-block;
+  background: #dcfce7;
+  color: #166534;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.v12-sol-box {
+  background: var(--soft, #f8fafc);
+  border: 1px solid var(--line, #e2e8f0);
+  border-left: 4px solid #0d9488;
+  border-radius: 12px;
+  padding: 12px 14px;
+  line-height: 1.62;
+  white-space: pre-line;
+  color: var(--ink, #0f172a);
+}
+.v12-lang-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.v12-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.v12-zoom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #cbd5e1);
+  border-radius: 10px;
+  padding: 3px 6px;
+}
+.v12-zoom-chip button {
+  border: none;
+  background: var(--soft, #f1f5f9);
+  color: var(--ink, #0f172a);
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+html[data-theme="dark"] .dsl-box { background: #0f172a; color: #f8fafc; }
+html[data-theme="dark"] .dsl-pill { background: #1e293b; color: #f8fafc; border-color: #334155; }
+html[data-theme="dark"] .dsl-sel, html[data-theme="dark"] .dsl-inp { background: #1e293b; color: #f8fafc; border-color: #475569; }
+html[data-theme="dark"] .v12-reader { background: #1e293b; border-color: #334155; }
+html[data-theme="dark"] .v12-sol-box { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+html[data-theme="dark"] .v12-q-text { color: #f8fafc; }
+html[data-theme="dark"] .v12-ans-pill { background: #14532d; color: #dcfce7; border-color: #22c55e; }
+</style>
+
+<style id="dig-v14-css">
+/* =========================================================
+   DIGICATION v14 — Independent Design × Mode × Color Engine
+   & Toggleable Feature Studio
+   ========================================================= */
+:root {
+  --dig-acc: #4338ca;
+  --dig-acc2: #6d28d9;
+  --dig-acc-rgb: 67, 56, 202;
+  --dig-acc2-rgb: 109, 40, 217;
+  --dig-acc-soft: #eef0fd;
+  --dig-rad: 16px;
+  --dig-blur: 18px;
+  --dig-eye-op: 0.14;
+  --dig-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --dig-bg-base: #eef1f7;
+  --dig-card-base: #ffffff;
+  --dig-soft-base: #f5f7fc;
+  --dig-ink-base: #1a2233;
+  --dig-ink2-base: #5b6685;
+  --dig-line-base: #dde3f0;
+  --dig-shadow-base: 0 6px 20px rgba(26, 34, 51, .10);
+  --dig-glass-card: rgba(255, 255, 255, .52);
+  --dig-glass-top: rgba(255, 255, 255, .58);
+  --dig-glass-line: rgba(255, 255, 255, .62);
+  --dig-glass-inner: inset 0 1px 0 rgba(255,255,255,.78), inset 0 -1px 0 rgba(255,255,255,.22);
+}
+
+/* Text size scale */
+html.dig-fs-sm { font-size: 92%; }
+html.dig-fs-md { font-size: 100%; }
+html.dig-fs-lg { font-size: 112%; }
+html.dig-fs-xl { font-size: 122%; }
+
+/* Font family switchers */
+html[data-dig-font="sans"] { --dig-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+html[data-dig-font="round"] { --dig-font: "Nunito", "Quicksand", ui-rounded, "SF Pro Rounded", system-ui, "Noto Sans Devanagari", sans-serif; }
+html[data-dig-font="serif"] { --dig-font: Georgia, "Cambria", "Noto Serif Devanagari", serif; }
+html[data-dig-font="mono"] { --dig-font: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace; }
+
+html[data-dig-font] body { font-family: var(--dig-font); }
+
+/* Keep Home #digHomeAdvBox hidden (moved to side panel) */
+#digHomeAdvBox { display: none !important; }
+
+/* ---- 1. Color Modes (independent from Design & Accent) ---- */
+html[data-dig-mode="dark"],
+html[data-theme="dark"],
+body.dark {
+  --dig-bg-base: #0b1120;
+  --dig-card-base: #131c31;
+  --dig-soft-base: #1c2842;
+  --dig-ink-base: #f1f5f9;
+  --dig-ink2-base: #94a3b8;
+  --dig-line-base: rgba(148, 163, 184, .22);
+  --dig-shadow-base: 0 8px 28px rgba(0, 0, 0, .42);
+  --dig-glass-card: rgba(15, 23, 42, .56);
+  --dig-glass-top: rgba(15, 23, 42, .62);
+  --dig-glass-line: rgba(255, 255, 255, .16);
+  --dig-glass-inner: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.22);
+}
+
+html[data-dig-mode="amoled"] {
+  --dig-bg-base: #000000;
+  --dig-card-base: #0a0a0f;
+  --dig-soft-base: #14141d;
+  --dig-ink-base: #f8fafc;
+  --dig-ink2-base: #9ca3af;
+  --dig-line-base: rgba(255, 255, 255, .14);
+  --dig-shadow-base: 0 0 0 1px rgba(255,255,255,.08);
+  --dig-glass-card: rgba(8, 8, 12, .66);
+  --dig-glass-top: rgba(6, 6, 10, .72);
+  --dig-glass-line: rgba(255, 255, 255, .18);
+  --dig-glass-inner: inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+html[data-dig-mode="sepia"] {
+  --dig-bg-base: #f4ecd8;
+  --dig-card-base: #fbf6ea;
+  --dig-soft-base: #efe4ca;
+  --dig-ink-base: #3b2f1e;
+  --dig-ink2-base: #6f5c41;
+  --dig-line-base: #dccba7;
+  --dig-shadow-base: 0 4px 16px rgba(74, 53, 24, .10);
+  --dig-glass-card: rgba(251, 246, 234, .60);
+  --dig-glass-top: rgba(244, 236, 216, .66);
+  --dig-glass-line: rgba(255, 252, 242, .72);
+  --dig-glass-inner: inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+/* Map unified vars into app's native CSS vars */
+html[data-dig-ready="1"] {
+  --bg: var(--dig-custom-bg, var(--dig-bg-base));
+  --card: var(--dig-card-base);
+  --soft: var(--dig-soft-base);
+  --ink: var(--dig-ink-base);
+  --ink2: var(--dig-ink2-base);
+  --line: var(--dig-line-base);
+  --accent: var(--dig-acc);
+  --accent2: var(--dig-acc2);
+  --accentSoft: var(--dig-acc-soft);
+  --shadow: var(--dig-shadow-base);
+}
+
+/* Accent palettes work across every mode & design */
+html[data-dig-color="indigo"]  { --dig-acc:#4338ca; --dig-acc2:#6d28d9; --dig-acc-rgb:67,56,202;  --dig-acc2-rgb:109,40,217; --dig-acc-soft:rgba(67,56,202,.12); }
+html[data-dig-color="ocean"]   { --dig-acc:#0284c7; --dig-acc2:#0891b2; --dig-acc-rgb:2,132,199;  --dig-acc2-rgb:8,145,178;  --dig-acc-soft:rgba(2,132,199,.12); }
+html[data-dig-color="emerald"] { --dig-acc:#059669; --dig-acc2:#0d9488; --dig-acc-rgb:5,150,105;  --dig-acc2-rgb:13,148,136; --dig-acc-soft:rgba(5,150,105,.12); }
+html[data-dig-color="sunset"]  { --dig-acc:#ea580c; --dig-acc2:#d97706; --dig-acc-rgb:234,88,12;  --dig-acc2-rgb:217,119,6;  --dig-acc-soft:rgba(234,88,12,.12); }
+html[data-dig-color="rose"]    { --dig-acc:#e11d48; --dig-acc2:#db2777; --dig-acc-rgb:225,29,72;  --dig-acc2-rgb:219,39,119; --dig-acc-soft:rgba(225,29,72,.12); }
+html[data-dig-color="violet"]  { --dig-acc:#7c3aed; --dig-acc2:#a855f7; --dig-acc-rgb:124,58,237; --dig-acc2-rgb:168,85,247; --dig-acc-soft:rgba(124,58,237,.12); }
+html[data-dig-color="crimson"] { --dig-acc:#dc2626; --dig-acc2:#b91c1c; --dig-acc-rgb:220,38,38;  --dig-acc2-rgb:185,28,28;  --dig-acc-soft:rgba(220,38,38,.12); }
+html[data-dig-color="amber"]   { --dig-acc:#b45309; --dig-acc2:#ca8a04; --dig-acc-rgb:180,83,9;   --dig-acc2-rgb:202,138,4;  --dig-acc-soft:rgba(180,83,9,.12); }
+
+/* Keep native body bg synced */
+html[data-dig-ready="1"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ---- 2. Ambient Mesh Backdrop (for Glass & Aurora or toggle ON) ---- */
+#digAmbientBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+  background:
+    radial-gradient(62vmax 62vmax at 12% 14%, rgba(var(--dig-acc-rgb), .26) 0%, transparent 62%),
+    radial-gradient(56vmax 56vmax at 88% 18%, rgba(var(--dig-acc2-rgb), .24) 0%, transparent 60%),
+    radial-gradient(54vmax 54vmax at 52% 88%, rgba(var(--dig-acc-rgb), .18) 0%, transparent 62%),
+    var(--bg);
+}
+html.dig-feat-ambient #digAmbientBg,
+html[data-dig-design="glass"] #digAmbientBg,
+html[data-dig-design="aurora"] #digAmbientBg {
+  display: block;
+}
+html.dig-no-ambient #digAmbientBg { display: none !important; }
+#digAmbientBg::before,
+#digAmbientBg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .55;
+}
+#digAmbientBg::before {
+  width: 44vw; height: 44vw; max-width: 440px; max-height: 440px;
+  top: -10vw; right: -8vw;
+  background: radial-gradient(circle, rgba(var(--dig-acc2-rgb), .52), transparent 70%);
+}
+#digAmbientBg::after {
+  width: 40vw; height: 40vw; max-width: 400px; max-height: 400px;
+  bottom: -10vw; left: -8vw;
+  background: radial-gradient(circle, rgba(var(--dig-acc-rgb), .48), transparent 70%);
+}
+html[data-dig-ready="1"] .app,
+html[data-dig-ready="1"] .stage {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- 3. Independent DESIGN / LAYOUT Styles ---- */
+
+/* Target containers across both native Hindi/English and PCMB views */
+/* (A) GLASS / FROSTED MOBILE NOTIFICATION SHADE */
+html[data-dig-design="glass"] .topbar,
+html[data-dig-design="glass"] .dpm-top {
+  background: var(--dig-glass-top);
+  backdrop-filter: blur(var(--dig-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--dig-blur)) saturate(185%);
+  border-bottom: 1px solid var(--dig-glass-line);
+  box-shadow: 0 8px 30px rgba(var(--dig-acc-rgb), .12), var(--dig-glass-inner);
+}
+html[data-dig-design="glass"] .qcard,
+html[data-dig-design="glass"] .dpm-card,
+html[data-dig-design="glass"] .dpm-fc,
+html[data-dig-design="glass"] .dpm-expl,
+html[data-dig-design="glass"] .drawer,
+html[data-dig-design="glass"] .dig-set-card,
+html[data-dig-design="glass"] .home-tile,
+html[data-dig-design="glass"] .menu-card,
+html[data-dig-design="glass"] .up-card,
+html[data-dig-design="glass"] .up-box {
+  background: var(--dig-glass-card);
+  backdrop-filter: blur(var(--dig-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--dig-blur)) saturate(185%);
+  border: 1px solid var(--dig-glass-line);
+  border-radius: var(--dig-rad);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .12), var(--dig-glass-inner);
+}
+html[data-dig-design="glass"] .dpm-opt,
+html[data-dig-design="glass"] .dpm-btn,
+html[data-dig-design="glass"] .dpm-ch-row,
+html[data-dig-design="glass"] .dig-set-item,
+html[data-dig-design="glass"] .dig-dpm-adv-btn {
+  background: rgba(255, 255, 255, .38);
+  backdrop-filter: blur(calc(var(--dig-blur) * 0.7)) saturate(170%);
+  -webkit-backdrop-filter: blur(calc(var(--dig-blur) * 0.7)) saturate(170%);
+  border: 1px solid var(--dig-glass-line);
+  border-radius: calc(var(--dig-rad) * 0.8);
+  box-shadow: var(--dig-glass-inner);
+}
+html[data-dig-mode="dark"][data-dig-design="glass"] .dpm-opt,
+html[data-dig-mode="dark"][data-dig-design="glass"] .dpm-btn,
+html[data-dig-mode="dark"][data-dig-design="glass"] .dpm-ch-row,
+html[data-dig-mode="dark"][data-dig-design="glass"] .dig-set-item,
+html[data-dig-mode="dark"][data-dig-design="glass"] .dig-dpm-adv-btn,
+html[data-dig-mode="amoled"][data-dig-design="glass"] .dpm-opt,
+html[data-dig-mode="amoled"][data-dig-design="glass"] .dpm-btn,
+html[data-dig-mode="amoled"][data-dig-design="glass"] .dig-set-item {
+  background: rgba(255, 255, 255, .06);
+}
+
+/* (B) SOFT 3D / NEUMORPHISM */
+html[data-dig-design="neumorph"] {
+  --dig-neu-hi: rgba(255, 255, 255, .86);
+  --dig-neu-lo: rgba(163, 177, 198, .48);
+}
+html[data-dig-design="neumorph"][data-dig-mode="dark"],
+html[data-dig-design="neumorph"][data-dig-mode="amoled"] {
+  --dig-neu-hi: rgba(255, 255, 255, .06);
+  --dig-neu-lo: rgba(0, 0, 0, .62);
+}
+html[data-dig-design="neumorph"][data-dig-mode="sepia"] {
+  --dig-neu-hi: rgba(255, 252, 240, .82);
+  --dig-neu-lo: rgba(154, 130, 88, .32);
+}
+html[data-dig-design="neumorph"] .qcard,
+html[data-dig-design="neumorph"] .dpm-card,
+html[data-dig-design="neumorph"] .dpm-fc,
+html[data-dig-design="neumorph"] .dig-set-card,
+html[data-dig-design="neumorph"] .drawer {
+  background: var(--bg);
+  border: none;
+  border-radius: calc(var(--dig-rad) + 4px);
+  box-shadow: 9px 9px 18px var(--dig-neu-lo), -9px -9px 18px var(--dig-neu-hi);
+}
+html[data-dig-design="neumorph"] .dpm-opt,
+html[data-dig-design="neumorph"] .dpm-btn,
+html[data-dig-design="neumorph"] .dig-set-item,
+html[data-dig-design="neumorph"] .dig-dpm-adv-btn {
+  background: var(--bg);
+  border: none;
+  border-radius: calc(var(--dig-rad) * 0.85);
+  box-shadow: 4px 4px 9px var(--dig-neu-lo), -4px -4px 9px var(--dig-neu-hi);
+}
+html[data-dig-design="neumorph"] .topbar,
+html[data-dig-design="neumorph"] .dpm-top {
+  background: var(--bg);
+  border: none;
+  box-shadow: 0 6px 14px var(--dig-neu-lo);
+}
+
+/* (C) NEO-BRUTALIST (BOLD INK BORDERS + HARD OFFSET SHADOW) */
+html[data-dig-design="brutal"] .topbar,
+html[data-dig-design="brutal"] .dpm-top {
+  border-bottom: 3px solid var(--ink);
+  box-shadow: none;
+}
+html[data-dig-design="brutal"] .qcard,
+html[data-dig-design="brutal"] .dpm-card,
+html[data-dig-design="brutal"] .dpm-fc,
+html[data-dig-design="brutal"] .dpm-expl,
+html[data-dig-design="brutal"] .dig-set-card,
+html[data-dig-design="brutal"] .drawer {
+  border: 2.5px solid var(--ink);
+  border-radius: min(var(--dig-rad), 12px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+html[data-dig-design="brutal"] .dpm-opt,
+html[data-dig-design="brutal"] .dpm-btn,
+html[data-dig-design="brutal"] .dpm-ch-row,
+html[data-dig-design="brutal"] .dig-set-item,
+html[data-dig-design="brutal"] .dig-dpm-adv-btn,
+html[data-dig-design="brutal"] .tb-btn {
+  border: 2px solid var(--ink);
+  border-radius: min(var(--dig-rad), 10px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* (D) MINIMAL EDITORIAL (FLAT PAPER & HAIRLINE BORDERS) */
+html[data-dig-design="minimal"] .topbar,
+html[data-dig-design="minimal"] .dpm-top {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+html[data-dig-design="minimal"] .qcard,
+html[data-dig-design="minimal"] .dpm-card,
+html[data-dig-design="minimal"] .dpm-fc,
+html[data-dig-design="minimal"] .dpm-expl,
+html[data-dig-design="minimal"] .dig-set-card,
+html[data-dig-design="minimal"] .drawer {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--dig-rad) * 0.65);
+  box-shadow: none;
+}
+html[data-dig-design="minimal"] .dpm-opt,
+html[data-dig-design="minimal"] .dpm-btn,
+html[data-dig-design="minimal"] .dig-set-item,
+html[data-dig-design="minimal"] .dig-dpm-adv-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--dig-rad) * 0.55);
+  box-shadow: none;
+}
+
+/* (E) AURORA GRADIENT */
+html[data-dig-design="aurora"] .topbar,
+html[data-dig-design="aurora"] .dpm-top {
+  background: linear-gradient(120deg, rgba(var(--dig-acc-rgb), .92), rgba(var(--dig-acc2-rgb), .92));
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 8px 26px rgba(var(--dig-acc-rgb), .32);
+}
+html[data-dig-design="aurora"] .topbar .t1,
+html[data-dig-design="aurora"] .topbar .t2,
+html[data-dig-design="aurora"] .topbar .iconbtn,
+html[data-dig-design="aurora"] .topbar .tb-btn {
+  color: #fff;
+}
+html[data-dig-design="aurora"] .qcard,
+html[data-dig-design="aurora"] .dpm-card,
+html[data-dig-design="aurora"] .dpm-fc,
+html[data-dig-design="aurora"] .dig-set-card {
+  background: linear-gradient(145deg, var(--card) 0%, rgba(var(--dig-acc-rgb), .07) 60%, rgba(var(--dig-acc2-rgb), .10) 100%);
+  border: 1.5px solid rgba(var(--dig-acc-rgb), .26);
+  border-radius: var(--dig-rad);
+  box-shadow: 0 12px 32px rgba(var(--dig-acc-rgb), .16);
+}
+html[data-dig-design="aurora"] .dpm-opt,
+html[data-dig-design="aurora"] .dig-set-item {
+  border: 1px solid rgba(var(--dig-acc-rgb), .22);
+  border-radius: calc(var(--dig-rad) * 0.8);
+}
+
+/* (F) COMPACT EXAM */
+html[data-dig-design="compact"] .qcard,
+html[data-dig-design="compact"] .dpm-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+html[data-dig-design="compact"] .dpm-opt {
+  padding: 7px 10px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+}
+html[data-dig-design="compact"] .topbar,
+html[data-dig-design="compact"] .dpm-top {
+  min-height: 44px;
+  padding: 4px 10px;
+}
+
+/* Classic radius override */
+html[data-dig-design="classic"] .qcard,
+html[data-dig-design="classic"] .dpm-card,
+html[data-dig-design="classic"] .dig-set-card {
+  border-radius: var(--dig-rad);
+}
+
+/* ---- 4. Toggleable Cool Features ---- */
+
+/* Animations OFF */
+html.dig-no-anim *,
+html.dig-no-anim *::before,
+html.dig-no-anim *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Press bounce feedback */
+html.dig-feat-bounce button:active,
+html.dig-feat-bounce .dpm-opt:active,
+html.dig-feat-bounce .dig-dpm-adv-btn:active {
+  transform: scale(0.96);
+}
+
+/* Compact header toggle */
+html.dig-feat-compact-hdr .topbar,
+html.dig-feat-compact-hdr .dpm-top {
+  min-height: 42px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Reading Progress Bar at very top */
+#digReadProg {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 100001;
+  background: linear-gradient(90deg, var(--dig-acc), var(--dig-acc2));
+  box-shadow: 0 0 8px rgba(var(--dig-acc-rgb), .55);
+  pointer-events: none;
+  display: none;
+}
+html.dig-feat-readbar #digReadProg { display: block; }
+
+/* Eye-care warm blue-light overlay */
+#digEyeWarm {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  pointer-events: none;
+  background: rgba(255, 168, 60, var(--dig-eye-op));
+  mix-blend-mode: multiply;
+  display: none;
+}
+html.dig-feat-eyewarm #digEyeWarm { display: block; }
+
+/* Focus / Zen Reading Mode */
+html.dig-feat-focus .kbar,
+html.dig-feat-focus .watermark,
+html.dig-feat-focus .dig-wm {
+  opacity: .18;
+}
+html.dig-feat-focus .qcard,
+html.dig-feat-focus .dpm-card {
+  box-shadow: 0 18px 46px rgba(15, 23, 42, .16);
+}
+
+/* Watermark hide toggle */
+html.dig-hide-wm .wm-layer,
+html.dig-hide-wm .watermark,
+html.dig-hide-wm .dig-wm,
+html.dig-hide-wm [class*="watermark"] {
+  display: none !important;
+}
+
+/* Optional Floating Quick Design Button */
+#digQuickFab {
+  position: fixed;
+  right: 14px;
+  bottom: 84px;
+  z-index: 9990;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.55);
+  background: linear-gradient(135deg, var(--dig-acc), var(--dig-acc2));
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 8px 24px rgba(var(--dig-acc-rgb), .42);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+html.dig-feat-fab #digQuickFab { display: flex; }
+
+/* ---- 5. Side Panel Settings & Advanced Buttons ---- */
+.dig-settings-row-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  margin-top: 8px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(var(--dig-acc-rgb), .32);
+  background: linear-gradient(135deg, rgba(var(--dig-acc-rgb), .10) 0%, rgba(var(--dig-acc2-rgb), .12) 100%);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.dig-settings-row-btn .dsrb-ic { font-size: 18px; line-height: 1; }
+.dig-settings-row-btn .dsrb-tx { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.dig-settings-row-btn .dsrb-tx small { font-size: 10.5px; font-weight: 600; opacity: .78; }
+
+.dig-dpm-adv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.dig-dpm-adv-btn {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 9px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.dig-dpm-adv-btn .ic { font-size: 18px; }
+
+/* ---- 6. Settings & Design Studio Modal ---- */
+#digSettingsOv {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: rgba(15, 23, 42, .52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px;
+}
+@media (min-width: 640px) {
+  #digSettingsOv { align-items: center; padding: 16px; }
+}
+#digSettingsOv.open { display: flex; }
+
+.dig-set-card {
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, .34);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.dig-set-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.dig-set-hdr h3 { margin: 0; font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+.dig-set-close {
+  border: none;
+  background: rgba(148, 163, 184, .22);
+  color: inherit;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Studio Tabs */
+.dig-set-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+.dig-set-tabs button {
+  border: none;
+  background: transparent;
+  color: var(--ink2);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 7px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.dig-set-tabs button.act {
+  background: var(--dig-acc);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(var(--dig-acc-rgb), .32);
+}
+
+.dig-set-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 18px;
+}
+.dig-set-pane { display: none; }
+.dig-set-pane.act { display: block; }
+
+/* Live Mini Preview Card */
+.dig-preview-box {
+  padding: 12px;
+  border-radius: var(--dig-rad);
+  margin-bottom: 12px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(var(--dig-acc-rgb), .34), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(var(--dig-acc2-rgb), .32), transparent 55%),
+    var(--bg);
+  border: 1px solid var(--line);
+}
+.dig-preview-card {
+  padding: 11px 12px;
+  border-radius: var(--dig-rad);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: all .2s ease;
+}
+html[data-dig-design="glass"] .dig-preview-card {
+  background: var(--dig-glass-card);
+  backdrop-filter: blur(var(--dig-blur)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--dig-blur)) saturate(185%);
+  border: 1px solid var(--dig-glass-line);
+  box-shadow: 0 10px 26px rgba(15,23,42,.12), var(--dig-glass-inner);
+}
+html[data-dig-design="brutal"] .dig-preview-card {
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+html[data-dig-design="neumorph"] .dig-preview-card {
+  background: var(--bg);
+  border: none;
+  box-shadow: 5px 5px 10px var(--dig-neu-lo), -5px -5px 10px var(--dig-neu-hi);
+}
+html[data-dig-design="minimal"] .dig-preview-card {
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+html[data-dig-design="aurora"] .dig-preview-card {
+  background: linear-gradient(135deg, var(--card), rgba(var(--dig-acc-rgb), .12), rgba(var(--dig-acc2-rgb), .14));
+  border: 1.5px solid rgba(var(--dig-acc-rgb), .32);
+}
+.dig-preview-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.dig-preview-badge {
+  font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px;
+  background: var(--dig-acc); color: #fff;
+}
+.dig-preview-q { font-size: 12.5px; font-weight: 800; margin-bottom: 7px; }
+.dig-preview-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.dig-preview-opts span {
+  font-size: 11px; font-weight: 700; padding: 5px 8px;
+  border-radius: calc(var(--dig-rad) * 0.55);
+  border: 1px solid var(--line);
+  background: rgba(var(--dig-acc-rgb), .06);
+}
+.dig-preview-opts span.sel {
+  border-color: var(--dig-acc);
+  background: rgba(var(--dig-acc-rgb), .16);
+  color: var(--dig-acc);
+}
+
+/* Design Grid */
+.dig-design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.dig-design-tile {
+  border: 1.5px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dig-design-tile .dt-ic { font-size: 18px; }
+.dig-design-tile b { font-size: 12.5px; font-weight: 900; }
+.dig-design-tile small { font-size: 10px; opacity: .72; line-height: 1.2; }
+.dig-design-tile.act {
+  border-color: var(--dig-acc);
+  background: rgba(var(--dig-acc-rgb), .12);
+  box-shadow: 0 0 0 2px rgba(var(--dig-acc-rgb), .18);
+}
+
+/* Color Swatches */
+.dig-color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.dig-swatch {
+  border: 2px solid transparent;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.dig-swatch i {
+  width: 28px; height: 28px; border-radius: 50%; display: block;
+  box-shadow: 0 3px 8px rgba(0,0,0,.18);
+}
+.dig-swatch.act {
+  border-color: var(--dig-acc);
+  background: rgba(var(--dig-acc-rgb), .12);
+}
+
+.dig-custom-colors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.dig-cpick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.dig-cpick input[type="color"] {
+  width: 38px; height: 28px; border: none; padding: 0; background: none; cursor: pointer;
+}
+
+/* Items, Toggles, Segs, Sliders */
+.dig-set-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.dig-set-item.col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.dig-set-lbl { display: flex; flex-direction: column; gap: 1px; }
+.dig-set-lbl b { font-size: 13px; font-weight: 800; }
+.dig-set-lbl small { font-size: 10.5px; opacity: .74; }
+
+.dig-set-toggle {
+  min-width: 54px;
+  border: none;
+  border-radius: 99px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+  background: rgba(148, 163, 184, .28);
+  color: var(--ink);
+}
+.dig-set-toggle.on {
+  background: var(--dig-acc);
+  color: #fff;
+}
+
+.dig-set-seg {
+  display: inline-flex;
+  background: rgba(148, 163, 184, .20);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.dig-set-seg button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dig-set-seg button.act {
+  background: var(--dig-acc);
+  color: #fff;
+}
+
+.dig-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 800;
+}
+.dig-slider-row span.val { color: var(--dig-acc); }
+.dig-set-range {
+  width: 100%;
+  accent-color: var(--dig-acc);
+  cursor: pointer;
+}
+
+.dig-set-act-btn {
+  border: none;
+  background: var(--dig-acc);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dig-set-act-btn.warn { background: #d97706; }
+.dig-set-act-btn.danger { background: #dc2626; }
+.dig-inline-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dig-acc);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(var(--dig-acc-rgb), .10);
+  margin-top: 6px;
+  display: none;
+}
+.dig-inline-note.show { display: block; }
+</style>
+<script src="data/pcmb_notes.js"></script>
+<script src="data/videos.js"></script>
+<style id="dig-v15-css">
+/* =========================================================
+   DIGICATION v15 — Universal Video Panel & PCMB Notes Panel
+   Inherits active v14 Design × Mode × Color variables
+   ========================================================= */
+.dig-v15-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.dig-v15-btn-row.single {
+  grid-template-columns: 1fr;
+}
+.dig-v15-pill-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(var(--dig-acc-rgb, 67,56,202), .30);
+  background: linear-gradient(135deg, rgba(var(--dig-acc-rgb, 67,56,202), .10), rgba(var(--dig-acc2-rgb, 109,40,217), .12));
+  color: var(--ink, #1a2233);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .15s ease;
+}
+.dig-v15-pill-btn .ic { font-size: 17px; line-height: 1; }
+.dig-v15-pill-btn .tx { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.dig-v15-pill-btn .tx small { font-size: 10px; font-weight: 600; opacity: .76; }
+
+/* Full-screen theme-aware Modal */
+.dig-v15-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 99996;
+  background: rgba(15, 23, 42, .56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8px;
+}
+@media (min-width: 680px) {
+  .dig-v15-ov { align-items: center; padding: 18px; }
+}
+.dig-v15-ov.open { display: flex; }
+
+.dig-v15-card {
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card, #fff);
+  color: var(--ink, #1a2233);
+  border-radius: var(--dig-rad, 20px);
+  border: 1px solid var(--line, #dde3f0);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, .34);
+  overflow: hidden;
+}
+html[data-dig-design="glass"] .dig-v15-card {
+  background: var(--dig-glass-card, rgba(255,255,255,.58));
+  backdrop-filter: blur(var(--dig-blur, 18px)) saturate(185%);
+  -webkit-backdrop-filter: blur(var(--dig-blur, 18px)) saturate(185%);
+  border: 1px solid var(--dig-glass-line, rgba(255,255,255,.6));
+  box-shadow: 0 18px 46px rgba(15,23,42,.22), var(--dig-glass-inner, none);
+}
+html[data-dig-design="brutal"] .dig-v15-card {
+  border: 2.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.dig-v15-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line, #dde3f0);
+}
+.dig-v15-hdr h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dig-v15-hdr-acts { display: flex; align-items: center; gap: 6px; }
+.dig-v15-close {
+  border: none;
+  background: rgba(148,163,184,.22);
+  color: inherit;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 15px; font-weight: 800;
+  cursor: pointer;
+}
+.dig-v15-add-btn {
+  border: none;
+  background: var(--dig-acc, #4338ca);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 7px 11px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.dig-v15-subtabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 9px 12px;
+  background: var(--soft, #f5f7fc);
+  border-bottom: 1px solid var(--line, #dde3f0);
+  scrollbar-width: none;
+}
+.dig-v15-subtabs::-webkit-scrollbar { display: none; }
+.dig-v15-subtabs button {
+  flex: 0 0 auto;
+  border: 1px solid var(--line, #dde3f0);
+  background: var(--card, #fff);
+  color: var(--ink2, #5b6685);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.dig-v15-subtabs button.act {
+  background: var(--dig-acc, #4338ca);
+  color: #fff;
+  border-color: transparent;
+}
+.dig-v15-search-bar {
+  padding: 9px 12px 6px;
+  display: flex;
+  gap: 8px;
+}
+.dig-v15-search-bar input {
+  flex: 1;
+  border: 1px solid var(--line, #dde3f0);
+  background: var(--soft, #f5f7fc);
+  color: var(--ink, #1a2233);
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 13px;
+  outline: none;
+}
+.dig-v15-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px 18px;
+}
+
+/* Inline Player */
+.dig-v15-player {
+  display: none;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line, #dde3f0);
+  background: #0b1120;
+  color: #f1f5f9;
+}
+.dig-v15-player.show { display: block; }
+.dig-v15-player-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.dig-v15-player-media iframe,
+.dig-v15-player-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.dig-v15-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.dig-v15-player-bar a,
+.dig-v15-player-bar button {
+  border: none;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Form Drawer */
+.dig-v15-form {
+  display: none;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--soft, #f5f7fc);
+  border: 1.5px dashed rgba(var(--dig-acc-rgb, 67,56,202), .38);
+}
+.dig-v15-form.show { display: block; }
+.dig-v15-form h4 { margin: 0 0 8px; font-size: 13px; font-weight: 900; }
+.dig-v15-fgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.dig-v15-fgrid .full { grid-column: 1 / -1; }
+.dig-v15-form input,
+.dig-v15-form select,
+.dig-v15-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line, #dde3f0);
+  background: var(--card, #fff);
+  color: var(--ink, #1a2233);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+}
+.dig-v15-form textarea { min-height: 82px; resize: vertical; }
+.dig-v15-factions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+.dig-v15-factions button {
+  border: none;
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dig-v15-factions .save { background: var(--dig-acc, #4338ca); color: #fff; }
+.dig-v15-factions .cancel { background: rgba(148,163,184,.25); color: inherit; }
+
+/* List Items */
+.dig-v15-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--soft, #f5f7fc);
+  border: 1px solid var(--line, #dde3f0);
+  margin-bottom: 8px;
+}
+.dig-v15-item .v-ic {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(var(--dig-acc-rgb, 67,56,202), .16), rgba(var(--dig-acc2-rgb, 109,40,217), .22));
+  color: var(--dig-acc, #4338ca);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; flex-shrink: 0;
+}
+.dig-v15-item .v-tx { flex: 1; min-width: 0; }
+.dig-v15-item .v-tx b { display: block; font-size: 13px; font-weight: 800; }
+.dig-v15-item .v-tx small { display: block; font-size: 11px; color: var(--ink2, #5b6685); margin-top: 2px; }
+.dig-v15-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(var(--dig-acc-rgb, 67,56,202), .14);
+  color: var(--dig-acc, #4338ca);
+  margin-right: 4px;
+}
+.dig-v15-badge.muted {
+  background: rgba(148,163,184,.22);
+  color: var(--ink2, #5b6685);
+}
+.dig-v15-item-acts { display: flex; gap: 6px; flex-shrink: 0; }
+.dig-v15-mini-btn {
+  border: none;
+  background: var(--dig-acc, #4338ca);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dig-v15-mini-btn.sec {
+  background: rgba(148,163,184,.24);
+  color: inherit;
+}
+.dig-v15-mini-btn.del {
+  background: rgba(220,38,38,.14);
+  color: #dc2626;
+}
+
+/* Note reader body */
+.dig-v15-note-body {
+  display: none;
+  margin: -3px 0 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #dde3f0);
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.dig-v15-note-body.open { display: block; }
+.dig-v15-empty {
+  text-align: center;
+  padding: 24px 14px;
+  border-radius: 16px;
+  background: var(--soft, #f5f7fc);
+  border: 1.5px dashed var(--line, #dde3f0);
+  color: var(--ink2, #5b6685);
+  font-size: 13px;
+}
+.dig-v15-empty b { display: block; color: var(--ink, #1a2233); font-size: 14px; margin-bottom: 5px; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -4305,7 +5983,7 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
       + '<div style="font-size:11px;font-weight:800;color:#4338ca;margin-bottom:5px">' + esc(quiz.title) + (q.tag ? " · " + esc(q.tag) : "") + '</div>'
       + '<div style="font-size:16px;font-weight:800;line-height:1.45;margin-bottom:12px">Q' + (quiz.idx+1) + '. ' + esc(q.q) + '</div>'
       + optsHtml + explHtml + '</div>'
-      + '<div class="dpm-card"><b style="font-size:12px">Question Palette</b>' + palHtml + actionsHtml + '</div>';
+      + '<div class="dpm-card dpm-pal-host" style="display:none"><b style="font-size:12px">Question Palette</b>' + palHtml + actionsHtml + '</div>';
 
     body.querySelectorAll("[data-oi]").forEach(function(b){
       b.onclick = function(){
@@ -5746,5 +7424,2019 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
 })();
 </script>
 
+
+<script id="dig-v11-js">
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  var setSize = 20; // default practice set size
+  var curChIdx = 0;
+  var mmZoom = 1;
+  var mmOpen = { formulas: true, subj: true, mcqs: false };
+
+  function getActiveSubjKey(){
+    var t = ($("dpmTitle") ? $("dpmTitle").textContent : "").toLowerCase();
+    if(t.indexOf("chemistry") !== -1) return "chemistry";
+    if(t.indexOf("math") !== -1) return "maths";
+    if(t.indexOf("biology") !== -1) return "biology";
+    return "physics";
+  }
+
+  function getSubjObj(sk){
+    return {
+      physics: window.PCM_PHYSICS || null,
+      chemistry: window.PCM_CHEMISTRY || null,
+      maths: window.PCM_MATHS || null,
+      biology: window.PCM_BIOLOGY || null
+    }[sk] || null;
+  }
+
+  function ensureDrawerDom(){
+    var top = document.querySelector("#digPcmbOv .dpm-top");
+    if(top && !$("dpmMenuBtn")){
+      var mb = document.createElement("button");
+      mb.type = "button";
+      mb.id = "dpmMenuBtn";
+      mb.setAttribute("aria-label", "Chapters & Menu");
+      mb.innerHTML = "&#9776;";
+      top.insertBefore(mb, top.firstChild);
+      mb.onclick = openDrawer;
+    }
+    if(!$("dpmDrawerBg")){
+      var bg = document.createElement("div");
+      bg.id = "dpmDrawerBg";
+      bg.onclick = closeDrawer;
+      document.body.appendChild(bg);
+    }
+    if(!$("dpmDrawer")){
+      var dr = document.createElement("aside");
+      dr.id = "dpmDrawer";
+      dr.setAttribute("aria-label", "Subject Side Panel");
+      dr.innerHTML =
+        '<div class="dpd-hd"><div><b id="dpdTitle">Chapters</b><small id="dpdSub">Tap chapter to switch</small></div>'
+        + '<button type="button" class="dpd-close" id="dpdCloseBtn">&times;</button></div>'
+        + '<div class="dpd-body" id="dpdBody"></div>';
+      document.body.appendChild(dr);
+      $("dpdCloseBtn").onclick = closeDrawer;
+    }
+  }
+
+  function triggerTab(dt){
+    var btn = document.querySelector('#dpmTabs .dpm-tab[data-dt="' + dt + '"]');
+    if(btn) btn.click();
+  }
+
+  function startChapterQuiz(chIdx){
+    curChIdx = chIdx;
+    closeDrawer();
+    triggerTab("chapters");
+    setTimeout(function(){
+      var rows = document.querySelectorAll("#digPcmbOv .dpm-ch-row");
+      if(rows && rows[chIdx]){
+        rows[chIdx].click();
+      }
+    }, 30);
+  }
+
+  function renderDrawer(){
+    ensureDrawerDom();
+    var sk = getActiveSubjKey();
+    var s = getSubjObj(sk);
+    var body = $("dpdBody");
+    if(!body || !s) return;
+
+    if($("dpdTitle")) $("dpdTitle").textContent = s.name || sk;
+    if($("dpdSub")) $("dpdSub").textContent = (s.chapters||[]).length + " Chapters · Select & Practice";
+
+    var chHtml = (s.chapters || []).map(function(ch, i){
+      return '<button type="button" class="dpd-ch-btn ' + (i === curChIdx ? "on" : "") + '" data-dch="' + i + '">'
+        + '<span class="dpd-ch-num">' + (ch.no || i+1) + '</span>'
+        + '<span class="dpd-ch-tx"><b>' + esc(ch.title) + '</b><small>' + ((ch.qs||[]).length) + ' MCQs &middot; ' + ((ch.formulas||[]).length) + ' Facts</small></span>'
+        + '</button>';
+    }).join("");
+
+    var sizeHtml = [10, 20, 30, 50, "all"].map(function(n){
+      var lbl = n === "all" ? "All" : String(n);
+      return '<button type="button" class="dpd-sz ' + (setSize === n ? "on" : "") + '" data-dsz="' + n + '">' + lbl + '</button>';
+    }).join("");
+
+    // Mirror Question Palette from the hidden host inside quiz body (lives cleanly at the BOTTOM of Side Panel!)
+    var palHost = document.querySelector("#digPcmbOv .dpm-pal-host .dpm-pal");
+    var palHtml = "";
+    if(palHost){
+      var palBtns = Array.prototype.slice.call(palHost.querySelectorAll("button"));
+      if(palBtns.length){
+        palHtml = '<div><div class="dpd-sec-lbl">Question Palette (' + palBtns.length + ')</div>'
+          + '<div class="dpd-pal-grid" id="dpdPalGrid">'
+          + palBtns.map(function(b, idx){
+              var cls = b.classList.contains("cur") ? "cur" : (b.classList.contains("ok") ? "ok" : (b.classList.contains("bad") ? "bad" : ""));
+              return '<button type="button" class="' + cls + '" data-dpal="' + idx + '">' + esc(b.textContent || (idx+1)) + '</button>';
+            }).join("")
+          + '</div></div>';
+      }
+    }
+
+    body.innerHTML =
+      '<div><div class="dpd-sec-lbl">Chapters &mdash; Tap to Switch</div><div class="dpd-ch-list">' + chHtml + '</div></div>'
+      + '<div><div class="dpd-sec-lbl">Practice Set Size</div><div class="dpd-sizes">' + sizeHtml + '</div></div>'
+      + '<div><div class="dpd-sec-lbl">Actions</div><div class="dpd-grid">'
+      + '  <button type="button" class="dpd-act primary" data-dact="home"><b>&#127968; Home</b><small>Dashboard</small></button>'
+      + '  <button type="button" class="dpd-act" data-dact="mindmap"><b>&#129504; Mind Map</b><small>Visual Diagram</small></button>'
+      + '  <button type="button" class="dpd-act" data-dact="formulas"><b>&#128208; Formulas</b><small>Facts &amp; Laws</small></button>'
+      + '  <button type="button" class="dpd-act" data-dact="flash"><b>&#128257; Flashcards</b><small>3D Flip Cards</small></button>'
+      + '  <button type="button" class="dpd-act" data-dact="slides"><b>&#127916; Slides</b><small>Deck &amp; Auto-Play</small></button>'
+      + '  <button type="button" class="dpd-act" data-dact="subj"><b>&#128221; Short Q&amp;A</b><small>2-Mark Answers</small></button>'
+      + '  <button type="button" class="dpd-act" data-dact="num"><b>&#129518; Numericals</b><small>Solved Steps</small></button>'
+      + '  <button type="button" class="dpd-act" data-dact="chapters"><b>&#128218; All Chapters</b><small>Overview List</small></button>'
+      + '</div></div>'
+      + palHtml;
+
+    body.querySelectorAll("[data-dch]").forEach(function(b){
+      b.onclick = function(){ startChapterQuiz(parseInt(this.getAttribute("data-dch"), 10)); };
+    });
+    body.querySelectorAll("[data-dsz]").forEach(function(b){
+      b.onclick = function(){
+        var v = this.getAttribute("data-dsz");
+        setSize = v === "all" ? "all" : parseInt(v, 10);
+        renderDrawer();
+      };
+    });
+    body.querySelectorAll("[data-dact]").forEach(function(b){
+      b.onclick = function(){
+        var a = this.getAttribute("data-dact");
+        closeDrawer();
+        if(a === "home"){
+          var cb = $("dpmCloseBtn"); if(cb) cb.click();
+        } else {
+          triggerTab(a);
+        }
+      };
+    });
+    body.querySelectorAll("[data-dpal]").forEach(function(b){
+      b.onclick = function(){
+        var idx = parseInt(this.getAttribute("data-dpal"), 10);
+        var hostBtns = document.querySelectorAll("#digPcmbOv .dpm-pal-host .dpm-pal button");
+        if(hostBtns && hostBtns[idx]) hostBtns[idx].click();
+        closeDrawer();
+      };
+    });
+  }
+
+  function openDrawer(){
+    ensureDrawerDom();
+    renderDrawer();
+    $("dpmDrawerBg").classList.add("on");
+    $("dpmDrawer").classList.add("on");
+  }
+  function closeDrawer(){
+    if($("dpmDrawerBg")) $("dpmDrawerBg").classList.remove("on");
+    if($("dpmDrawer")) $("dpmDrawer").classList.remove("on");
+  }
+
+  // ===== REAL NotebookLM-Style Visual Branching Mind Map (SVG Bezier Tree) =====
+  function renderVisualMindMap(){
+    if(window.__digV9 && window.__digV9.stopSlideAuto) window.__digV9.stopSlideAuto();
+    var body = $("dpmBody");
+    var sk = getActiveSubjKey();
+    var s = getSubjObj(sk);
+    if(!body || !s) return;
+
+    var chs = s.chapters || [];
+    if(curChIdx < 0 || curChIdx >= chs.length) curChIdx = 0;
+    var ch = chs[curChIdx];
+    if(!ch){ body.innerHTML = '<div class="dpm-card">No chapter found.</div>'; return; }
+
+    var opts = chs.map(function(c, i){
+      return '<option value="' + i + '"' + (i === curChIdx ? " selected" : "") + '>' + (c.no || i+1) + '. ' + esc(c.title) + '</option>';
+    }).join("");
+
+    var branches = [
+      {
+        key: "formulas",
+        cls: "",
+        stroke: "#4338ca",
+        label: "Formulas & Key Facts",
+        items: (ch.formulas || []).map(function(fm){
+          return { k: fm.name || "Concept", v: (fm.eq || "") + (fm.note ? " · " + fm.note : "") };
+        })
+      },
+      {
+        key: "subj",
+        cls: "b-teal",
+        stroke: "#0d9488",
+        label: "Short Q&A Highlights",
+        items: (ch.subj || []).map(function(x){
+          return { k: x.q || "Question", v: String(x.a || "").slice(0, 140) };
+        })
+      },
+      {
+        key: "mcqs",
+        cls: "b-amber",
+        stroke: "#d97706",
+        label: "Top Board MCQs",
+        items: (ch.qs || []).slice(0, 6).map(function(q){
+          var ans = (q.o && q.c >= 0 && q.c < q.o.length) ? q.o[q.c] : "";
+          return { k: String(q.q || "").slice(0, 90), v: "Ans: " + ans };
+        })
+      }
+    ];
+
+    // Layout nodes in left-to-right tree coordinates
+    var leafW = 285, leafH = 74, leafGap = 14;
+    var brX = 270, brW = 215, brH = 48;
+    var leafX = 545;
+    var rootX = 20, rootW = 205, rootH = 76;
+
+    var curY = 26;
+    var laid = [];
+    branches.forEach(function(br){
+      var isOpen = !!mmOpen[br.key];
+      var count = isOpen ? Math.max(1, br.items.length) : 0;
+      var blockH = count > 0 ? (count * leafH + (count - 1) * leafGap) : brH;
+      var brY = curY + Math.max(0, (blockH - brH) / 2);
+      var leaves = [];
+      if(isOpen){
+        var ly = curY;
+        var list = br.items.length ? br.items : [{ k: "Empty", v: "No items added yet." }];
+        list.forEach(function(it){
+          leaves.push({ x: leafX, y: ly, w: leafW, h: leafH, k: it.k, v: it.v });
+          ly += leafH + leafGap;
+        });
+      }
+      laid.push({ br: br, x: brX, y: brY, w: brW, h: brH, isOpen: isOpen, leaves: leaves });
+      curY += blockH + 34;
+    });
+
+    var stageH = Math.max(420, curY + 20);
+    var stageW = leafX + leafW + 40;
+    var rootY = Math.max(24, stageH / 2 - rootH / 2);
+
+    // Draw SVG Bezier curves
+    var paths = [];
+    laid.forEach(function(lb){
+      var x1 = rootX + rootW, y1 = rootY + rootH / 2;
+      var x2 = lb.x, y2 = lb.y + lb.h / 2;
+      var cx = (x1 + x2) / 2;
+      paths.push('<path d="M ' + x1 + ' ' + y1 + ' C ' + cx + ' ' + y1 + ', ' + cx + ' ' + y2 + ', ' + x2 + ' ' + y2 + '" fill="none" stroke="' + lb.br.stroke + '" stroke-width="2.6" stroke-opacity="0.72"/>');
+      lb.leaves.forEach(function(lf){
+        var lx1 = lb.x + lb.w, ly1 = lb.y + lb.h / 2;
+        var lx2 = lf.x, ly2 = lf.y + lf.h / 2;
+        var lcx = (lx1 + lx2) / 2;
+        paths.push('<path d="M ' + lx1 + ' ' + ly1 + ' C ' + lcx + ' ' + ly1 + ', ' + lcx + ' ' + ly2 + ', ' + lx2 + ' ' + ly2 + '" fill="none" stroke="' + lb.br.stroke + '" stroke-width="2" stroke-opacity="0.55"/>');
+      });
+    });
+
+    var nodesHtml = '<div class="v11-mm-node root" style="left:' + rootX + 'px;top:' + rootY + 'px;width:' + rootW + 'px;min-height:' + rootH + 'px">'
+      + esc((ch.no ? "Ch " + ch.no + " · " : "") + ch.title) + '</div>';
+
+    laid.forEach(function(lb){
+      nodesHtml += '<div class="v11-mm-node branch ' + lb.br.cls + '" data-mmbr="' + lb.br.key + '" style="left:' + lb.x + 'px;top:' + lb.y + 'px;width:' + lb.w + 'px;min-height:' + lb.h + 'px">'
+        + '<span>' + esc(lb.br.label) + ' (' + lb.br.items.length + ')</span>'
+        + '<span class="v11-mm-badge">' + (lb.isOpen ? "&minus;" : "+") + '</span></div>';
+      lb.leaves.forEach(function(lf){
+        nodesHtml += '<div class="v11-mm-node leaf" style="left:' + lf.x + 'px;top:' + lf.y + 'px;width:' + lf.w + 'px;min-height:' + lf.h + 'px">'
+          + '<b>' + esc(lf.k) + '</b>' + esc(lf.v) + '</div>';
+      });
+    });
+
+    body.innerHTML =
+      '<div class="v11-mm-toolbar">'
+      + '  <div class="v9-ch-bar" style="margin:0;flex:1 1 200px"><label for="v11MmSel">&#129504; Chapter:</label><select id="v11MmSel">' + opts + '</select></div>'
+      + '  <div class="v11-mm-zoom">'
+      + '    <button type="button" id="v11ZOut">&minus;</button>'
+      + '    <span id="v11ZLbl">' + Math.round(mmZoom * 100) + '%</span>'
+      + '    <button type="button" id="v11ZIn">+</button>'
+      + '    <button type="button" id="v11ZFit" style="width:auto;padding:0 8px;font-size:11px">Fit</button>'
+      + '  </div>'
+      + '</div>'
+      + '<div class="v11-mm-viewport"><div class="v11-mm-stage" id="v11MmStage" style="width:' + stageW + 'px;height:' + stageH + 'px;transform:scale(' + mmZoom + ')">'
+      + '  <svg class="v11-mm-svg" width="' + stageW + '" height="' + stageH + '">' + paths.join("") + '</svg>'
+      + nodesHtml
+      + '</div></div>'
+      + '<div style="text-align:center;font-size:11.5px;color:var(--ink2,#64748b);margin-top:8px">Tap any branch node (+/-) to expand or collapse &middot; Drag/scroll to explore</div>';
+
+    $("v11MmSel").onchange = function(){ curChIdx = parseInt(this.value, 10) || 0; renderVisualMindMap(); };
+    body.querySelectorAll("[data-mmbr]").forEach(function(el){
+      el.onclick = function(){
+        var k = this.getAttribute("data-mmbr");
+        mmOpen[k] = !mmOpen[k];
+        renderVisualMindMap();
+      };
+    });
+    var setZ = function(z){
+      mmZoom = Math.max(0.45, Math.min(1.6, z));
+      var st = $("v11MmStage"), lb = $("v11ZLbl");
+      if(st) st.style.transform = "scale(" + mmZoom + ")";
+      if(lb) lb.textContent = Math.round(mmZoom * 100) + "%";
+    };
+    $("v11ZOut").onclick = function(){ setZ(mmZoom - 0.15); };
+    $("v11ZIn").onclick = function(){ setZ(mmZoom + 0.15); };
+    $("v11ZFit").onclick = function(){
+      var vp = body.querySelector(".v11-mm-viewport");
+      var w = vp ? vp.clientWidth : 360;
+      setZ(Math.min(1, Math.max(0.5, (w - 16) / stageW)));
+    };
+  }
+
+  // Intercept Mind Map tab click in capture phase so v11 visual SVG Mind Map renders (replaces old v9 accordion!)
+  document.addEventListener("click", function(e){
+    var tab = e.target.closest && e.target.closest('#dpmTabs .dpm-tab[data-dt="mindmap"]');
+    if(!tab) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+    document.querySelectorAll("#dpmTabs .dpm-tab").forEach(function(b){ b.classList.toggle("on", b === tab); });
+    var foot = $("dpmFoot"); if(foot) foot.style.display = "none";
+    renderVisualMindMap();
+  }, true);
+
+  // Close drawer when leaving PCMB overlay
+  document.addEventListener("click", function(e){
+    if(e.target.closest && e.target.closest("#dpmCloseBtn")) closeDrawer();
+  }, true);
+
+  // Mount menu button on load & keep checking when overlay opens
+  ensureDrawerDom();
+  document.addEventListener("DOMContentLoaded", function(){
+    ensureDrawerDom();
+    setInterval(ensureDrawerDom, 500);
+  });
+
+  window.__digV11 = { openDrawer: openDrawer, closeDrawer: closeDrawer, renderVisualMindMap: renderVisualMindMap };
+})();
+</script>
+
+
+<script id="dig-v12-js">
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  var launcherState = { subj: "physics", mod: "quiz", ch: "all", mode: "practice", count: 20 };
+  var readerState = {
+    numMode: "one", numIdx: 0, numLang: "hl", numShow: true, numZoom: 1,
+    sqMode: "one",  sqIdx: 0,  sqCh: "all",  sqShow: true,  sqZoom: 1
+  };
+
+  function getSubjObj(sk){
+    return {
+      physics: window.PCM_PHYSICS || null,
+      chemistry: window.PCM_CHEMISTRY || null,
+      maths: window.PCM_MATHS || null,
+      biology: window.PCM_BIOLOGY || null
+    }[sk] || null;
+  }
+
+  function getActiveSubjKey(){
+    var t = ($("dpmTitle") ? $("dpmTitle").textContent : "").toLowerCase();
+    if(t.indexOf("chemistry") !== -1) return "chemistry";
+    if(t.indexOf("math") !== -1) return "maths";
+    if(t.indexOf("biology") !== -1) return "biology";
+    return "physics";
+  }
+
+  // ===== 1. Native-Matching Practice Launcher Modal for Physics / Chemistry / Maths / Biology =====
+  function ensureLauncher(){
+    if($("digSciLaunchOv")) return;
+    var ov = document.createElement("div");
+    ov.id = "digSciLaunchOv";
+    ov.setAttribute("role", "dialog");
+    ov.innerHTML =
+      '<div class="dsl-box">'
+      + '  <div class="dsl-hd"><b id="dslTitle">&#127919; क्या अभ्यास करना चाहते हैं?</b><button type="button" class="dsl-close" id="dslClose">&times;</button></div>'
+      + '  <div><div class="dsl-lbl">1. मॉड्यूल चुनें (Module)</div><div class="dsl-pills" id="dslMods">'
+      + '    <button type="button" class="dsl-pill on" data-mod="quiz">Chapter &amp; MCQs Quiz</button>'
+      + '    <button type="button" class="dsl-pill" data-mod="formulas">Formulas &amp; Facts</button>'
+      + '    <button type="button" class="dsl-pill" data-mod="flash">Flashcards (3D)</button>'
+      + '    <button type="button" class="dsl-pill" data-mod="slides">Slides Deck</button>'
+      + '    <button type="button" class="dsl-pill" data-mod="subj">Short / Long Q&amp;A</button>'
+      + '    <button type="button" class="dsl-pill" data-mod="num">Numericals (Solved)</button>'
+      + '    <button type="button" class="dsl-pill" data-mod="mindmap">Mind Maps</button>'
+      + '  </div></div>'
+      + '  <div><div class="dsl-lbl">2. Chapter चुनें</div><select class="dsl-sel" id="dslChSel"></select></div>'
+      + '  <div><div class="dsl-lbl">3. मोड व संख्या (Mode &amp; Count)</div>'
+      + '    <div class="dsl-pills" id="dslModes" style="margin-bottom:8px">'
+      + '      <button type="button" class="dsl-pill on" data-mode="practice">Practice</button>'
+      + '      <button type="button" class="dsl-pill" data-mode="exam">15 Min Exam</button>'
+      + '    </div>'
+      + '    <div class="dsl-pills" id="dslCounts">'
+      + '      <button type="button" class="dsl-pill" data-cnt="10">10</button>'
+      + '      <button type="button" class="dsl-pill on" data-cnt="20">20</button>'
+      + '      <button type="button" class="dsl-pill" data-cnt="30">30</button>'
+      + '      <button type="button" class="dsl-pill" data-cnt="50">50</button>'
+      + '      <button type="button" class="dsl-pill" data-cnt="all">All</button>'
+      + '    </div>'
+      + '    <input type="number" class="dsl-inp" id="dslCust" min="1" max="500" placeholder="या अपनी मर्ज़ी की संख्या लिखें (जैसे 15, 25, 100)" style="margin-top:8px">'
+      + '  </div>'
+      + '  <button type="button" class="dsl-go" id="dslGoBtn">&#9654; Start Now (शुरू करें)</button>'
+      + '</div>';
+    document.body.appendChild(ov);
+    ov.onclick = function(e){ if(e.target === ov) closeLauncher(); };
+    $("dslClose").onclick = closeLauncher;
+
+    ov.querySelectorAll("[data-mod]").forEach(function(b){
+      b.onclick = function(){
+        launcherState.mod = this.getAttribute("data-mod");
+        ov.querySelectorAll("[data-mod]").forEach(function(x){ x.classList.toggle("on", x === b); });
+      };
+    });
+    ov.querySelectorAll("[data-mode]").forEach(function(b){
+      b.onclick = function(){
+        launcherState.mode = this.getAttribute("data-mode");
+        ov.querySelectorAll("[data-mode]").forEach(function(x){ x.classList.toggle("on", x === b); });
+      };
+    });
+    ov.querySelectorAll("[data-cnt]").forEach(function(b){
+      b.onclick = function(){
+        var v = this.getAttribute("data-cnt");
+        launcherState.count = v === "all" ? "all" : parseInt(v, 10);
+        $("dslCust").value = "";
+        ov.querySelectorAll("[data-cnt]").forEach(function(x){ x.classList.toggle("on", x === b); });
+      };
+    });
+    $("dslGoBtn").onclick = runLauncher;
+  }
+
+  function openLauncher(sk){
+    ensureLauncher();
+    launcherState.subj = sk;
+    launcherState.ch = "all";
+    var s = getSubjObj(sk);
+    var name = s ? s.name : sk;
+    $("dslTitle").textContent = "🎯 " + name + " — क्या अभ्यास करना चाहते हैं?";
+    var sel = $("dslChSel");
+    var opts = '<option value="all">All Chapters (' + ((s && s.chapters) ? s.chapters.length : 0) + ')</option>';
+    if(s && s.chapters){
+      s.chapters.forEach(function(ch, i){
+        opts += '<option value="' + i + '">' + (ch.no || i+1) + '. ' + esc(ch.title) + ' (' + ((ch.qs||[]).length) + ' MCQs)</option>';
+      });
+    }
+    sel.innerHTML = opts;
+    sel.onchange = function(){ launcherState.ch = this.value; };
+    $("digSciLaunchOv").classList.add("on");
+  }
+
+  function closeLauncher(){
+    var ov = $("digSciLaunchOv"); if(ov) ov.classList.remove("on");
+  }
+
+  function runLauncher(){
+    var sk = launcherState.subj;
+    var mod = launcherState.mod;
+    var chVal = $("dslChSel") ? $("dslChSel").value : "all";
+    closeLauncher();
+
+    if(!window.__digPcmbMega || !window.__digPcmbMega.open) return;
+    // Open overlay cleanly
+    window.__digPcmbMega.open(sk, mod === "quiz" ? "chapters" : mod);
+
+    setTimeout(function(){
+      if(mod === "quiz"){
+        if(chVal !== "all"){
+          var idx = parseInt(chVal, 10);
+          var rows = document.querySelectorAll("#digPcmbOv .dpm-ch-row");
+          if(rows && rows[idx]) rows[idx].click();
+        } else {
+          var qBtn = launcherState.mode === "exam" ? $("dpmExam15") : $("dpmQuick20");
+          if(qBtn) qBtn.click();
+        }
+      } else if(mod === "flash"){
+        var fb = document.querySelector('#dpmTabs .dpm-tab[data-dt="flash"]');
+        if(fb) fb.click();
+      } else if(mod === "slides"){
+        var sb = document.querySelector('#dpmTabs .dpm-tab[data-dt="slides"]');
+        if(sb) sb.click();
+      } else if(mod === "mindmap"){
+        var mb = document.querySelector('#dpmTabs .dpm-tab[data-dt="mindmap"]');
+        if(mb) mb.click();
+      } else if(mod === "num"){
+        renderNumericalsV12();
+      } else if(mod === "subj"){
+        readerState.sqCh = chVal;
+        readerState.sqIdx = 0;
+        renderShortQAV12();
+      }
+    }, 50);
+  }
+
+  // ===== 2. Real Mobile 2-Finger Pinch-to-Zoom helper =====
+  function attachPinchZoom(el, getZoom, setZoom){
+    if(!el || el._hasPinch) return;
+    el._hasPinch = true;
+    var startDist = 0, startZoom = 1;
+    el.addEventListener("touchstart", function(e){
+      if(e.touches && e.touches.length === 2){
+        startDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        startZoom = getZoom();
+      }
+    }, { passive: true });
+    el.addEventListener("touchmove", function(e){
+      if(e.touches && e.touches.length === 2 && startDist > 10){
+        var d = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        var nz = Math.max(0.75, Math.min(2.1, startZoom * (d / startDist)));
+        setZoom(nz);
+      }
+    }, { passive: true });
+  }
+
+  // ===== 3. SOLVED NUMERICALS VIEWER (Fixes blank answer bug + 1-by-1 + Pinch-to-Zoom + Hinglish/EN/HI!) =====
+  function getNumSolutionText(n, lang){
+    if(!n) return "";
+    if(n.exp && typeof n.exp === "object"){
+      if(lang === "en" && n.exp.en) return n.exp.en;
+      if(lang === "hi" && n.exp.hi) return n.exp.hi;
+      if(n.exp.hl) return n.exp.hl;
+      if(n.exp.en) return n.exp.en;
+      if(n.exp.hi) return n.exp.hi;
+    }
+    if(typeof n.exp === "string" && n.exp) return n.exp;
+    return n.sol || n.solution || n.e || "";
+  }
+
+  function renderNumericalsV12(){
+    if(window.__digV9 && window.__digV9.stopSlideAuto) window.__digV9.stopSlideAuto();
+    var body = $("dpmBody");
+    if(!body) return;
+    var allNums = window.PCM_NUMERICALS || [];
+    var sk = getActiveSubjKey();
+    // Filter to active subject if matches exist, else show all
+    var nums = allNums.filter(function(n){ return String(n.subj || "").toLowerCase() === sk; });
+    if(!nums.length) nums = allNums;
+    if(!nums.length){ body.innerHTML = '<div class="dpm-card">No numericals found.</div>'; return; }
+
+    var topBar = '<div class="v12-bar">'
+      + '<div class="v9-seg">'
+      + '  <button type="button" id="v12NumOne" class="' + (readerState.numMode==="one"?"on":"") + '">1-by-1 View</button>'
+      + '  <button type="button" id="v12NumList" class="' + (readerState.numMode==="list"?"on":"") + '">All (' + nums.length + ')</button>'
+      + '</div>'
+      + '<div class="v12-zoom-chip">'
+      + '  <button type="button" id="v12NumZm">A&minus;</button>'
+      + '  <span style="font-size:11px;font-weight:800" id="v12NumZLbl">' + Math.round(readerState.numZoom*100) + '%</span>'
+      + '  <button type="button" id="v12NumZp">A+</button>'
+      + '</div></div>';
+
+    if(readerState.numMode === "list"){
+      body.innerHTML = topBar + nums.map(function(n, idx){
+        var sol = getNumSolutionText(n, readerState.numLang);
+        return '<div class="v12-reader" style="margin-bottom:10px;font-size:' + (14*readerState.numZoom).toFixed(1) + 'px">'
+          + '<div class="v12-q-meta"><span class="v12-badge teal">' + esc(n.subjName || n.subj || "") + ' · ' + esc(n.ch || n.chapter || "") + '</span><span class="v12-badge">' + esc(n.tag || "") + '</span></div>'
+          + '<div class="v12-q-text">Q' + (idx+1) + '. ' + esc(n.q || n.problem || "") + '</div>'
+          + (n.ans ? '<div class="v12-ans-pill">&#9989; Ans: ' + esc(n.ans) + '</div>' : '')
+          + '<div class="v12-sol-box">' + esc(sol) + '</div></div>';
+      }).join("");
+      $("v12NumOne").onclick = function(){ readerState.numMode = "one"; renderNumericalsV12(); };
+      $("v12NumList").onclick = function(){ readerState.numMode = "list"; renderNumericalsV12(); };
+      $("v12NumZm").onclick = function(){ readerState.numZoom = Math.max(0.75, readerState.numZoom - 0.1); renderNumericalsV12(); };
+      $("v12NumZp").onclick = function(){ readerState.numZoom = Math.min(2.0, readerState.numZoom + 0.1); renderNumericalsV12(); };
+      return;
+    }
+
+    readerState.numIdx = ((readerState.numIdx % nums.length) + nums.length) % nums.length;
+    var n = nums[readerState.numIdx];
+    var sol = getNumSolutionText(n, readerState.numLang);
+
+    body.innerHTML = topBar
+      + '<div class="v12-reader" id="v12NumCard" style="font-size:' + (14.5*readerState.numZoom).toFixed(1) + 'px">'
+      + '  <div class="v12-q-meta">'
+      + '    <span class="v12-badge teal">' + esc(n.ch || n.subjName || "") + '</span>'
+      + '    <span class="v12-badge">Q ' + (readerState.numIdx+1) + ' / ' + nums.length + (n.tag ? " · " + esc(n.tag) : "") + '</span>'
+      + '  </div>'
+      + '  <div class="v12-q-text">' + esc(n.q || n.problem || "") + '</div>'
+      + (readerState.numShow
+          ? '  <div class="v12-lang-row">'
+            + '    <button type="button" class="dsl-pill ' + (readerState.numLang==="hl"?"on":"") + '" data-nlang="hl">Hinglish</button>'
+            + '    <button type="button" class="dsl-pill ' + (readerState.numLang==="en"?"on":"") + '" data-nlang="en">English</button>'
+            + '    <button type="button" class="dsl-pill ' + (readerState.numLang==="hi"?"on":"") + '" data-nlang="hi">हिंदी</button>'
+            + '  </div>'
+            + (n.ans ? '  <div class="v12-ans-pill">&#9989; Final Answer: ' + esc(n.ans) + '</div>' : '')
+            + '  <div class="v12-sol-box">' + esc(sol) + '</div>'
+          : '  <button type="button" class="dsl-go" id="v12NumReveal">&#128065; Show Detailed Solution</button>'
+        )
+      + '</div>'
+      + '<div class="v12-ctrl">'
+      + '  <button type="button" class="dpm-btn sec" id="v12NumPrev">&larr; Previous</button>'
+      + '  <button type="button" class="dpm-btn sec" id="v12NumTog">' + (readerState.numShow ? "Hide Ans" : "Show Ans") + '</button>'
+      + '  <button type="button" class="dpm-btn" id="v12NumNext">Next &rarr;</button>'
+      + '</div>'
+      + '<div style="text-align:center;font-size:11px;color:var(--ink2,#64748b);margin-top:6px">Pinch with 2 fingers or use A-/A+ to zoom</div>';
+
+    $("v12NumOne").onclick = function(){ readerState.numMode = "one"; renderNumericalsV12(); };
+    $("v12NumList").onclick = function(){ readerState.numMode = "list"; renderNumericalsV12(); };
+    $("v12NumPrev").onclick = function(){ readerState.numIdx--; readerState.numShow = true; renderNumericalsV12(); };
+    $("v12NumNext").onclick = function(){ readerState.numIdx++; readerState.numShow = true; renderNumericalsV12(); };
+    $("v12NumTog").onclick = function(){ readerState.numShow = !readerState.numShow; renderNumericalsV12(); };
+    if($("v12NumReveal")) $("v12NumReveal").onclick = function(){ readerState.numShow = true; renderNumericalsV12(); };
+    body.querySelectorAll("[data-nlang]").forEach(function(b){
+      b.onclick = function(){ readerState.numLang = this.getAttribute("data-nlang"); renderNumericalsV12(); };
+    });
+    var setZ = function(z){
+      readerState.numZoom = z;
+      var card = $("v12NumCard"), lb = $("v12NumZLbl");
+      if(card) card.style.fontSize = (14.5 * z).toFixed(1) + "px";
+      if(lb) lb.textContent = Math.round(z * 100) + "%";
+    };
+    $("v12NumZm").onclick = function(){ setZ(Math.max(0.75, readerState.numZoom - 0.1)); };
+    $("v12NumZp").onclick = function(){ setZ(Math.min(2.0, readerState.numZoom + 0.1)); };
+    attachPinchZoom($("v12NumCard"), function(){ return readerState.numZoom; }, setZ);
+  }
+
+  // ===== 4. SHORT / LONG Q&A 1-BY-1 READER VIEW WITH PINCH-TO-ZOOM =====
+  function renderShortQAV12(){
+    if(window.__digV9 && window.__digV9.stopSlideAuto) window.__digV9.stopSlideAuto();
+    var body = $("dpmBody");
+    var sk = getActiveSubjKey();
+    var s = getSubjObj(sk);
+    if(!body || !s) return;
+
+    var chs = s.chapters || [];
+    var items = [];
+    chs.forEach(function(ch, ci){
+      if(readerState.sqCh !== "all" && String(ci) !== String(readerState.sqCh)) return;
+      (ch.subj || []).forEach(function(sq){
+        items.push({ ch: (ch.no ? "Ch " + ch.no + " · " : "") + ch.title, type: sq.type || "Short Q&A", q: sq.q || "", a: sq.a || "", extra: sq.extra || sq.tip || "" });
+      });
+    });
+
+    var opts = '<option value="all"' + (readerState.sqCh==="all"?" selected":"") + '>All Chapters (' + chs.length + ')</option>'
+      + chs.map(function(ch, i){
+          return '<option value="' + i + '"' + (String(readerState.sqCh)===String(i)?" selected":"") + '>' + (ch.no||i+1) + '. ' + esc(ch.title) + '</option>';
+        }).join("");
+
+    var chBar = '<div class="v9-ch-bar"><label for="v12SqSel">&#128221; Chapter:</label><select id="v12SqSel">' + opts + '</select></div>';
+    var topBar = chBar + '<div class="v12-bar">'
+      + '<div class="v9-seg">'
+      + '  <button type="button" id="v12SqOne" class="' + (readerState.sqMode==="one"?"on":"") + '">1-by-1 View</button>'
+      + '  <button type="button" id="v12SqList" class="' + (readerState.sqMode==="list"?"on":"") + '">All (' + items.length + ')</button>'
+      + '</div>'
+      + '<div class="v12-zoom-chip">'
+      + '  <button type="button" id="v12SqZm">A&minus;</button>'
+      + '  <span style="font-size:11px;font-weight:800" id="v12SqZLbl">' + Math.round(readerState.sqZoom*100) + '%</span>'
+      + '  <button type="button" id="v12SqZp">A+</button>'
+      + '</div></div>';
+
+    if(!items.length){
+      body.innerHTML = topBar + '<div class="dpm-card">No Q&amp;A found in this chapter.</div>';
+      $("v12SqSel").onchange = function(){ readerState.sqCh = this.value; readerState.sqIdx = 0; renderShortQAV12(); };
+      return;
+    }
+
+    if(readerState.sqMode === "list"){
+      body.innerHTML = topBar + items.map(function(it, idx){
+        return '<div class="v12-reader" style="margin-bottom:10px;font-size:' + (14*readerState.sqZoom).toFixed(1) + 'px">'
+          + '<div class="v12-q-meta"><span class="v12-badge">' + esc(it.ch) + '</span><span class="v12-badge teal">' + esc(it.type) + '</span></div>'
+          + '<div class="v12-q-text">Q' + (idx+1) + '. ' + esc(it.q) + '</div>'
+          + '<div class="v12-sol-box">' + esc(it.a) + (it.extra ? "\n\nTip: " + esc(it.extra) : "") + '</div></div>';
+      }).join("");
+      $("v12SqSel").onchange = function(){ readerState.sqCh = this.value; readerState.sqIdx = 0; renderShortQAV12(); };
+      $("v12SqOne").onclick = function(){ readerState.sqMode = "one"; renderShortQAV12(); };
+      $("v12SqList").onclick = function(){ readerState.sqMode = "list"; renderShortQAV12(); };
+      $("v12SqZm").onclick = function(){ readerState.sqZoom = Math.max(0.75, readerState.sqZoom - 0.1); renderShortQAV12(); };
+      $("v12SqZp").onclick = function(){ readerState.sqZoom = Math.min(2.0, readerState.sqZoom + 0.1); renderShortQAV12(); };
+      return;
+    }
+
+    readerState.sqIdx = ((readerState.sqIdx % items.length) + items.length) % items.length;
+    var it = items[readerState.sqIdx];
+
+    body.innerHTML = topBar
+      + '<div class="v12-reader" id="v12SqCard" style="font-size:' + (14.5*readerState.sqZoom).toFixed(1) + 'px">'
+      + '  <div class="v12-q-meta">'
+      + '    <span class="v12-badge">' + esc(it.ch) + '</span>'
+      + '    <span class="v12-badge teal">' + esc(it.type) + ' · ' + (readerState.sqIdx+1) + '/' + items.length + '</span>'
+      + '  </div>'
+      + '  <div class="v12-q-text">' + esc(it.q) + '</div>'
+      + (readerState.sqShow
+          ? '  <div class="v12-sol-box">' + esc(it.a) + (it.extra ? "\n\n💡 " + esc(it.extra) : "") + '</div>'
+          : '  <button type="button" class="dsl-go" id="v12SqReveal">&#128065; Show Detailed Answer</button>'
+        )
+      + '</div>'
+      + '<div class="v12-ctrl">'
+      + '  <button type="button" class="dpm-btn sec" id="v12SqPrev">&larr; Previous</button>'
+      + '  <button type="button" class="dpm-btn sec" id="v12SqTog">' + (readerState.sqShow ? "Hide Ans" : "Show Ans") + '</button>'
+      + '  <button type="button" class="dpm-btn" id="v12SqNext">Next &rarr;</button>'
+      + '</div>'
+      + '<div style="text-align:center;font-size:11px;color:var(--ink2,#64748b);margin-top:6px">Pinch with 2 fingers or use A-/A+ to zoom</div>';
+
+    $("v12SqSel").onchange = function(){ readerState.sqCh = this.value; readerState.sqIdx = 0; renderShortQAV12(); };
+    $("v12SqOne").onclick = function(){ readerState.sqMode = "one"; renderShortQAV12(); };
+    $("v12SqList").onclick = function(){ readerState.sqMode = "list"; renderShortQAV12(); };
+    $("v12SqPrev").onclick = function(){ readerState.sqIdx--; readerState.sqShow = true; renderShortQAV12(); };
+    $("v12SqNext").onclick = function(){ readerState.sqIdx++; readerState.sqShow = true; renderShortQAV12(); };
+    $("v12SqTog").onclick = function(){ readerState.sqShow = !readerState.sqShow; renderShortQAV12(); };
+    if($("v12SqReveal")) $("v12SqReveal").onclick = function(){ readerState.sqShow = true; renderShortQAV12(); };
+    var setZ = function(z){
+      readerState.sqZoom = z;
+      var card = $("v12SqCard"), lb = $("v12SqZLbl");
+      if(card) card.style.fontSize = (14.5 * z).toFixed(1) + "px";
+      if(lb) lb.textContent = Math.round(z * 100) + "%";
+    };
+    $("v12SqZm").onclick = function(){ setZ(Math.max(0.75, readerState.sqZoom - 0.1)); };
+    $("v12SqZp").onclick = function(){ setZ(Math.min(2.0, readerState.sqZoom + 0.1)); };
+    attachPinchZoom($("v12SqCard"), function(){ return readerState.sqZoom; }, setZ);
+  }
+
+  // Intercept #upStartBtn when Science subject is active -> open native-matching Practice Launcher Modal!
+  document.addEventListener("click", function(ev){
+    var sci = (typeof window.__digGetActiveHomeSci === "function") ? window.__digGetActiveHomeSci() : null;
+    if(!sci) return;
+    var sb = ev.target.closest && ev.target.closest("#upStartBtn");
+    if(sb){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      openLauncher(sci);
+    }
+  }, true);
+
+  // Intercept Numericals & Short Q&A tab clicks -> render v12 solved 1-by-1 pinch-zoom viewers!
+  document.addEventListener("click", function(ev){
+    var tab = ev.target.closest && ev.target.closest("#dpmTabs .dpm-tab");
+    if(!tab) return;
+    var dt = tab.getAttribute("data-dt");
+    if(dt === "num" || dt === "subj"){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      document.querySelectorAll("#dpmTabs .dpm-tab").forEach(function(b){ b.classList.toggle("on", b === tab); });
+      var foot = $("dpmFoot"); if(foot) foot.style.display = "none";
+      if(dt === "num") renderNumericalsV12();
+      else renderShortQAV12();
+    }
+  }, true);
+
+  window.__digV12 = { openLauncher: openLauncher, renderNumericals: renderNumericalsV12, renderShortQA: renderShortQAV12 };
+})();
+</script>
+
+<script id="dig-v14-js">
+(function () {
+  "use strict";
+
+  var LS_KEY = "dig_v14_studio_cfg";
+  var LS_LANG = "dig_v13_exp_lang";
+
+  var DEFAULTS = {
+    design: "classic",    // classic | glass | neumorph | brutal | minimal | aurora | compact
+    mode: "light",        // light | dark | amoled | sepia
+    color: "indigo",      // indigo | ocean | emerald | sunset | rose | violet | crimson | amber | custom
+    customAcc: "#4338ca",
+    customAcc2: "#6d28d9",
+    customBg: "",
+    blur: 18,             // 4..32 px
+    radius: 16,           // 0..28 px
+    font: "sans",         // sans | round | serif | mono
+    fs: "md",             // sm | md | lg | xl
+    lang: "hl",           // hl | en | hi
+    sound: true,
+    anim: true,
+    ambient: true,
+    readbar: true,
+    bounce: true,
+    haptic: false,
+    eyewarm: false,
+    eyeop: 14,            // 4..45 (%)
+    focus: false,
+    hideWm: false,
+    compactHdr: false,
+    fab: false
+  };
+
+  var PALETTES = {
+    indigo:  { label: "Indigo",  c1: "#4338ca", c2: "#6d28d9", rgb: "67,56,202",  rgb2: "109,40,217" },
+    ocean:   { label: "Ocean",   c1: "#0284c7", c2: "#0891b2", rgb: "2,132,199",  rgb2: "8,145,178" },
+    emerald: { label: "Emerald", c1: "#059669", c2: "#0d9488", rgb: "5,150,105",  rgb2: "13,148,136" },
+    sunset:  { label: "Sunset",  c1: "#ea580c", c2: "#d97706", rgb: "234,88,12",  rgb2: "217,119,6" },
+    rose:    { label: "Rose",    c1: "#e11d48", c2: "#db2777", rgb: "225,29,72",  rgb2: "219,39,119" },
+    violet:  { label: "Violet",  c1: "#7c3aed", c2: "#a855f7", rgb: "124,58,237", rgb2: "168,85,247" },
+    crimson: { label: "Crimson", c1: "#dc2626", c2: "#b91c1c", rgb: "220,38,38",  rgb2: "185,28,28" },
+    amber:   { label: "Amber",   c1: "#b45309", c2: "#ca8a04", rgb: "180,83,9",   rgb2: "202,138,4" }
+  };
+
+  var DESIGNS = [
+    { id: "classic",  ic: "&#127968;", name: "Classic",    desc: "Balanced elevated cards" },
+    { id: "glass",    ic: "&#129695;", name: "Glass Screen", desc: "Mobile shade blur glass" },
+    { id: "neumorph", ic: "&#129521;", name: "Soft 3D",    desc: "Sculpted soft shadows" },
+    { id: "brutal",   ic: "&#9889;",   name: "Neo-Brutal", desc: "Bold ink borders" },
+    { id: "minimal",  ic: "&#128196;", name: "Minimal",    desc: "Clean flat paper look" },
+    { id: "aurora",   ic: "&#127752;", name: "Aurora",     desc: "Glowing gradient cards" },
+    { id: "compact",  ic: "&#128208;", name: "Compact",    desc: "Tight fast exam view" }
+  ];
+
+  function hexToRgb(hex) {
+    if (!hex || typeof hex !== "string") return "67,56,202";
+    var h = hex.replace("#", "").trim();
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    if (h.length !== 6) return "67,56,202";
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return "67,56,202";
+    return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255);
+  }
+
+  function loadCfg() {
+    var out = {};
+    for (var k in DEFAULTS) out[k] = DEFAULTS[k];
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          for (var key in DEFAULTS) {
+            if (p.hasOwnProperty(key)) out[key] = p[key];
+          }
+        }
+      } else {
+        var oldFs = localStorage.getItem("dig_v13_font");
+        if (oldFs) out.fs = oldFs;
+        var oldLang = localStorage.getItem(LS_LANG);
+        if (oldLang) out.lang = oldLang;
+        if (document.documentElement.getAttribute("data-theme") === "dark" || document.body.classList.contains("dark")) {
+          out.mode = "dark";
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  var cfg = loadCfg();
+
+  function saveCfg() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(cfg));
+      localStorage.setItem(LS_LANG, cfg.lang);
+      localStorage.setItem("dig_v13_font", cfg.fs);
+      localStorage.setItem("dig_v13_sound", cfg.sound ? "1" : "0");
+    } catch (e) {}
+  }
+
+  function ensureOverlays() {
+    if (!document.getElementById("digAmbientBg")) {
+      var ab = document.createElement("div");
+      ab.id = "digAmbientBg";
+      document.body.insertBefore(ab, document.body.firstChild);
+    }
+    if (!document.getElementById("digReadProg")) {
+      var rp = document.createElement("div");
+      rp.id = "digReadProg";
+      document.body.appendChild(rp);
+    }
+    if (!document.getElementById("digEyeWarm")) {
+      var ew = document.createElement("div");
+      ew.id = "digEyeWarm";
+      document.body.appendChild(ew);
+    }
+    if (!document.getElementById("digQuickFab")) {
+      var fb = document.createElement("button");
+      fb.id = "digQuickFab";
+      fb.type = "button";
+      fb.title = "Design & Settings";
+      fb.innerHTML = "&#127912;";
+      fb.addEventListener("click", function () {
+        hapticTap();
+        window.__openDigSettings("design");
+      });
+      document.body.appendChild(fb);
+    }
+  }
+
+  function hapticTap() {
+    if (!cfg.haptic) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(12);
+    } catch (e) {}
+  }
+
+  function syncNativeThemeAttr(mode) {
+    var r = document.documentElement;
+    var isDark = (mode === "dark" || mode === "amoled");
+    r.setAttribute("data-theme", isDark ? "dark" : "light");
+    document.body.classList.toggle("dark", isDark);
+  }
+
+  function applyCfg() {
+    var r = document.documentElement;
+    r.setAttribute("data-dig-ready", "1");
+    r.setAttribute("data-dig-design", cfg.design);
+    r.setAttribute("data-dig-mode", cfg.mode);
+    r.setAttribute("data-dig-color", cfg.color);
+    r.setAttribute("data-dig-font", cfg.font);
+
+    syncNativeThemeAttr(cfg.mode);
+
+    r.classList.remove("dig-fs-sm", "dig-fs-md", "dig-fs-lg", "dig-fs-xl");
+    r.classList.add("dig-fs-" + (cfg.fs || "md"));
+
+    // Color variables
+    if (cfg.color === "custom") {
+      var rgb1 = hexToRgb(cfg.customAcc);
+      var rgb2 = hexToRgb(cfg.customAcc2);
+      r.style.setProperty("--dig-acc", cfg.customAcc);
+      r.style.setProperty("--dig-acc2", cfg.customAcc2);
+      r.style.setProperty("--dig-acc-rgb", rgb1);
+      r.style.setProperty("--dig-acc2-rgb", rgb2);
+      r.style.setProperty("--dig-acc-soft", "rgba(" + rgb1 + ", .13)");
+    } else {
+      var p = PALETTES[cfg.color] || PALETTES.indigo;
+      r.style.setProperty("--dig-acc", p.c1);
+      r.style.setProperty("--dig-acc2", p.c2);
+      r.style.setProperty("--dig-acc-rgb", p.rgb);
+      r.style.setProperty("--dig-acc2-rgb", p.rgb2);
+      r.style.setProperty("--dig-acc-soft", "rgba(" + p.rgb + ", .12)");
+    }
+
+    if (cfg.customBg) {
+      r.style.setProperty("--dig-custom-bg", cfg.customBg);
+    } else {
+      r.style.removeProperty("--dig-custom-bg");
+    }
+
+    r.style.setProperty("--dig-blur", cfg.blur + "px");
+    r.style.setProperty("--dig-rad", cfg.radius + "px");
+    r.style.setProperty("--dig-eye-op", (cfg.eyeop / 100).toFixed(2));
+
+    // Feature toggles
+    r.classList.toggle("dig-no-anim", !cfg.anim);
+    r.classList.toggle("dig-feat-ambient", !!cfg.ambient);
+    r.classList.toggle("dig-no-ambient", !cfg.ambient);
+    r.classList.toggle("dig-feat-readbar", !!cfg.readbar);
+    r.classList.toggle("dig-feat-bounce", !!cfg.bounce);
+    r.classList.toggle("dig-feat-eyewarm", !!cfg.eyewarm);
+    r.classList.toggle("dig-feat-focus", !!cfg.focus);
+    r.classList.toggle("dig-hide-wm", !!cfg.hideWm);
+    r.classList.toggle("dig-feat-compact-hdr", !!cfg.compactHdr);
+    r.classList.toggle("dig-feat-fab", !!cfg.fab);
+
+    saveCfg();
+    syncSettingsUI();
+  }
+
+  function updateReadProgress() {
+    if (!cfg.readbar) return;
+    var bar = document.getElementById("digReadProg");
+    if (!bar) return;
+    var st = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    var dh = Math.max(document.documentElement.scrollHeight - document.documentElement.clientHeight, 1);
+    var pct = Math.min(100, Math.max(0, (st / dh) * 100));
+    bar.style.width = pct.toFixed(1) + "%";
+  }
+
+  function toggleSoundSync() {
+    cfg.sound = !cfg.sound;
+    var sb = document.getElementById("upSoundBtn") || document.getElementById("upWSoundSw");
+    if (sb) {
+      var t = (sb.textContent || "").toLowerCase();
+      var currentlyOff = (t.indexOf("off") >= 0 || t.indexOf("mute") >= 0 || sb.getAttribute("aria-pressed") === "false");
+      if (currentlyOff === cfg.sound) sb.click();
+    }
+    applyCfg();
+  }
+
+  var pendingResetDesign = false;
+  var pendingClearCache = false;
+
+  function showNote(id, msg) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(function () { el.classList.remove("show"); }, 3200);
+  }
+
+  function buildDesignTilesHtml() {
+    return DESIGNS.map(function (d) {
+      return '<button type="button" class="dig-design-tile" data-design="' + d.id + '">'
+        + '<span class="dt-ic">' + d.ic + '</span>'
+        + '<b>' + d.name + '</b>'
+        + '<small>' + d.desc + '</small>'
+        + '</button>';
+    }).join("");
+  }
+
+  function buildSwatchesHtml() {
+    var html = "";
+    for (var k in PALETTES) {
+      var p = PALETTES[k];
+      html += '<button type="button" class="dig-swatch" data-color="' + k + '">'
+        + '<i style="background:linear-gradient(135deg,' + p.c1 + ',' + p.c2 + ')"></i>'
+        + '<span>' + p.label + '</span>'
+        + '</button>';
+    }
+    return html;
+  }
+
+  function makeToggleItem(id, icon, title, sub) {
+    return '<div class="dig-set-item">'
+      + '<div class="dig-set-lbl"><b>' + icon + ' ' + title + '</b><small>' + sub + '</small></div>'
+      + '<button type="button" class="dig-set-toggle" data-toggle="' + id + '">OFF</button>'
+      + '</div>';
+  }
+
+  function ensureSettingsModal() {
+    var ov = document.getElementById("digSettingsOv");
+    if (ov) return ov;
+    ov = document.createElement("div");
+    ov.id = "digSettingsOv";
+    ov.innerHTML = ''
+      + '<div class="dig-set-card" role="dialog" aria-label="Settings & Design Studio">'
+      + '  <div class="dig-set-hdr">'
+      + '    <h3>&#9881;&#65039; Settings &amp; Design Studio</h3>'
+      + '    <button type="button" class="dig-set-close" id="digSetCloseBtn">&#10005;</button>'
+      + '  </div>'
+      + '  <div class="dig-set-tabs" id="digSetTabs">'
+      + '    <button type="button" data-tab="design" class="act">&#10024; Design</button>'
+      + '    <button type="button" data-tab="colors">&#127912; Colors</button>'
+      + '    <button type="button" data-tab="features">&#9881; Features</button>'
+      + '    <button type="button" data-tab="tools">&#128295; Tools</button>'
+      + '  </div>'
+      + '  <div class="dig-set-body">'
+      + '    <div class="dig-preview-box">'
+      + '      <div class="dig-preview-card">'
+      + '        <div class="dig-preview-top"><span class="dig-preview-badge" id="digPrevBadge">CLASSIC &bull; LIGHT</span><small style="opacity:.7;font-weight:700">Live Preview</small></div>'
+      + '        <div class="dig-preview-q">Q1. SI unit of Electric Charge is?</div>'
+      + '        <div class="dig-preview-opts"><span class="sel">A. Coulomb</span><span>B. Volt</span></div>'
+      + '      </div>'
+      + '    </div>'
+      /* TAB 1: DESIGN */
+      + '    <div class="dig-set-pane act" data-pane="design">'
+      + '      <div class="dig-design-grid" id="digDesignGrid">' + buildDesignTilesHtml() + '</div>'
+      + '      <div class="dig-set-item col">'
+      + '        <div class="dig-slider-row"><span>&#129695; Glass Blur Strength</span><span class="val" id="digBlurVal">18px</span></div>'
+      + '        <input type="range" class="dig-set-range" id="digBlurRange" min="4" max="32" step="1" value="18">'
+      + '      </div>'
+      + '      <div class="dig-set-item col">'
+      + '        <div class="dig-slider-row"><span>&#9634; Card Roundness (Corners)</span><span class="val" id="digRadVal">16px</span></div>'
+      + '        <input type="range" class="dig-set-range" id="digRadRange" min="0" max="28" step="1" value="16">'
+      + '      </div>'
+      + '    </div>'
+      /* TAB 2: COLORS */
+      + '    <div class="dig-set-pane" data-pane="colors">'
+      + '      <div class="dig-set-item col">'
+      + '        <div class="dig-set-lbl"><b>&#127769; Display Mode</b><small>Har design me kaam karega</small></div>'
+      + '        <div class="dig-set-seg" id="digModeSeg">'
+      + '          <button type="button" data-mode="light">Light</button>'
+      + '          <button type="button" data-mode="dark">Dark</button>'
+      + '          <button type="button" data-mode="amoled">AMOLED</button>'
+      + '          <button type="button" data-mode="sepia">Sepia</button>'
+      + '        </div>'
+      + '      </div>'
+      + '      <div class="dig-color-grid" id="digColorGrid">' + buildSwatchesHtml() + '</div>'
+      + '      <div class="dig-custom-colors">'
+      + '        <label class="dig-cpick"><input type="color" id="digC1" value="#4338ca"><span>Accent 1</span></label>'
+      + '        <label class="dig-cpick"><input type="color" id="digC2" value="#6d28d9"><span>Accent 2</span></label>'
+      + '        <label class="dig-cpick"><input type="color" id="digCBg" value="#eef1f7"><span>Bg Tint</span></label>'
+      + '      </div>'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>Auto Background</b><small>Custom Bg Tint hata kar default karein</small></div>'
+      + '        <button type="button" class="dig-set-act-btn" id="digClearBgBtn">Auto</button>'
+      + '      </div>'
+      + '    </div>'
+      /* TAB 3: FEATURES */
+      + '    <div class="dig-set-pane" data-pane="features">'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#128289; Text Size</b><small>Poore app ka font size</small></div>'
+      + '        <div class="dig-set-seg" id="digSetFsSeg">'
+      + '          <button type="button" data-fs="sm">A-</button>'
+      + '          <button type="button" data-fs="md">A</button>'
+      + '          <button type="button" data-fs="lg">A+</button>'
+      + '          <button type="button" data-fs="xl">A++</button>'
+      + '        </div>'
+      + '      </div>'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#128292; Font Style</b><small>Apni pasand ka font chunen</small></div>'
+      + '        <div class="dig-set-seg" id="digFontSeg">'
+      + '          <button type="button" data-font="sans">Sans</button>'
+      + '          <button type="button" data-font="round">Round</button>'
+      + '          <button type="button" data-font="serif">Serif</button>'
+      + '          <button type="button" data-font="mono">Mono</button>'
+      + '        </div>'
+      + '      </div>'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#127760; Explanation Language</b><small>Vyakhya ki default bhasha</small></div>'
+      + '        <div class="dig-set-seg" id="digSetLangSeg">'
+      + '          <button type="button" data-lang="hl">Hinglish</button>'
+      + '          <button type="button" data-lang="en">EN</button>'
+      + '          <button type="button" data-lang="hi">हिंदी</button>'
+      + '        </div>'
+      + '      </div>'
+      + makeToggleItem("sound", "&#128266;", "Sound Effects", "Sahi / galat jawab par aawaaz")
+      + makeToggleItem("ambient", "&#10024;", "Ambient Glow Backdrop", "Glass aur Aurora ke peeche soft glow")
+      + makeToggleItem("anim", "&#127744;", "Smooth Animations", "Transitions aur smooth effects")
+      + makeToggleItem("bounce", "&#128070;", "Press Bounce", "Button dabane par soft bounce feel")
+      + makeToggleItem("haptic", "&#128243;", "Haptic Vibration", "Mobile tap par halka vibration")
+      + makeToggleItem("readbar", "&#128207;", "Top Progress Bar", "Scroll progress bar upar dikhaye")
+      + makeToggleItem("eyewarm", "&#127767;", "Eye-Care Warm Filter", "Raat me aankhon ke liye warm tint")
+      + '      <div class="dig-set-item col">'
+      + '        <div class="dig-slider-row"><span>Warm Filter Strength</span><span class="val" id="digEyeVal">14%</span></div>'
+      + '        <input type="range" class="dig-set-range" id="digEyeRange" min="4" max="45" step="1" value="14">'
+      + '      </div>'
+      + makeToggleItem("focus", "&#127919;", "Focus / Zen Mode", "Distractions halka karke padhai pe focus")
+      + makeToggleItem("compactHdr", "&#128204;", "Compact Header", "Upar wala bar chhota rakhein")
+      + makeToggleItem("hideWm", "&#128065;", "Hide Watermark", "Background watermark chhupayein")
+      + makeToggleItem("fab", "&#127912;", "Floating Theme Button", "Side me quick Design icon dikhayein")
+      + '    </div>'
+      /* TAB 4: TOOLS */
+      + '    <div class="dig-set-pane" data-pane="tools">'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#128065;&#65039; EyeGuard Settings</b><small>Screen doori aur suraksha alert</small></div>'
+      + '        <button type="button" class="dig-set-act-btn" id="digSetEgBtn">Open</button>'
+      + '      </div>'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#128225; Live Test</b><small>Exam Mode me live test</small></div>'
+      + '        <button type="button" class="dig-set-act-btn" id="digSetLtBtn">Open</button>'
+      + '      </div>'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#128272; Study-Gate</b><small>App Lock Question setup</small></div>'
+      + '        <button type="button" class="dig-set-act-btn" id="digSetSgBtn">Open</button>'
+      + '      </div>'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#8634; Reset Design Settings</b><small>Sirf design aur rang default karein</small></div>'
+      + '        <button type="button" class="dig-set-act-btn warn" id="digResetDesignBtn">Reset</button>'
+      + '      </div>'
+      + '      <div class="dig-set-item">'
+      + '        <div class="dig-set-lbl"><b>&#128465;&#65039; Clear Cache &amp; Reload</b><small>Naya update load karne ke liye</small></div>'
+      + '        <button type="button" class="dig-set-act-btn danger" id="digSetClearBtn">Clear</button>'
+      + '      </div>'
+      + '      <div class="dig-inline-note" id="digToolNote"></div>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    document.body.appendChild(ov);
+
+    ov.addEventListener("click", function (ev) {
+      if (ev.target === ov) ov.classList.remove("open");
+    });
+    document.getElementById("digSetCloseBtn").addEventListener("click", function () {
+      ov.classList.remove("open");
+    });
+
+    // Tabs
+    document.getElementById("digSetTabs").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-tab]");
+      if (!b) return;
+      hapticTap();
+      switchTab(b.getAttribute("data-tab"));
+    });
+
+    // Designs
+    document.getElementById("digDesignGrid").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-design]");
+      if (!b) return;
+      hapticTap();
+      cfg.design = b.getAttribute("data-design");
+      applyCfg();
+    });
+
+    // Sliders
+    document.getElementById("digBlurRange").addEventListener("input", function () {
+      cfg.blur = parseInt(this.value, 10) || 18;
+      applyCfg();
+    });
+    document.getElementById("digRadRange").addEventListener("input", function () {
+      cfg.radius = parseInt(this.value, 10);
+      if (isNaN(cfg.radius)) cfg.radius = 16;
+      applyCfg();
+    });
+    document.getElementById("digEyeRange").addEventListener("input", function () {
+      cfg.eyeop = parseInt(this.value, 10) || 14;
+      applyCfg();
+    });
+
+    // Modes
+    document.getElementById("digModeSeg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-mode]");
+      if (!b) return;
+      hapticTap();
+      cfg.mode = b.getAttribute("data-mode");
+      applyCfg();
+    });
+
+    // Colors
+    document.getElementById("digColorGrid").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-color]");
+      if (!b) return;
+      hapticTap();
+      cfg.color = b.getAttribute("data-color");
+      var p = PALETTES[cfg.color];
+      if (p) { cfg.customAcc = p.c1; cfg.customAcc2 = p.c2; }
+      applyCfg();
+    });
+
+    document.getElementById("digC1").addEventListener("input", function () {
+      cfg.color = "custom";
+      cfg.customAcc = this.value;
+      applyCfg();
+    });
+    document.getElementById("digC2").addEventListener("input", function () {
+      cfg.color = "custom";
+      cfg.customAcc2 = this.value;
+      applyCfg();
+    });
+    document.getElementById("digCBg").addEventListener("input", function () {
+      cfg.customBg = this.value;
+      applyCfg();
+    });
+    document.getElementById("digClearBgBtn").addEventListener("click", function () {
+      hapticTap();
+      cfg.customBg = "";
+      applyCfg();
+    });
+
+    // Font size & family & language
+    document.getElementById("digSetFsSeg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-fs]");
+      if (!b) return;
+      hapticTap();
+      cfg.fs = b.getAttribute("data-fs");
+      applyCfg();
+    });
+    document.getElementById("digFontSeg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-font]");
+      if (!b) return;
+      hapticTap();
+      cfg.font = b.getAttribute("data-font");
+      applyCfg();
+    });
+    document.getElementById("digSetLangSeg").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-lang]");
+      if (!b) return;
+      hapticTap();
+      cfg.lang = b.getAttribute("data-lang");
+      applyCfg();
+    });
+
+    // Feature toggles
+    ov.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-toggle]");
+      if (!b) return;
+      var k = b.getAttribute("data-toggle");
+      if (k === "sound") {
+        toggleSoundSync();
+      } else {
+        cfg[k] = !cfg[k];
+        applyCfg();
+      }
+      hapticTap();
+    });
+
+    // Tools buttons
+    document.getElementById("digSetEgBtn").addEventListener("click", function () {
+      ov.classList.remove("open");
+      if (typeof window.__openDigEyeGuardSettings === "function") window.__openDigEyeGuardSettings();
+    });
+    document.getElementById("digSetLtBtn").addEventListener("click", function () {
+      ov.classList.remove("open");
+      if (typeof window.__openDigLiveTest === "function") window.__openDigLiveTest();
+    });
+    document.getElementById("digSetSgBtn").addEventListener("click", function () {
+      ov.classList.remove("open");
+      if (typeof window.__openDigStudyGate === "function") window.__openDigStudyGate();
+    });
+
+    // Two-tap inline confirm (no blocking native confirm())
+    document.getElementById("digResetDesignBtn").addEventListener("click", function () {
+      if (!pendingResetDesign) {
+        pendingResetDesign = true;
+        this.textContent = "Confirm?";
+        showNote("digToolNote", "Phir se tap karein — sirf design & color reset honge (progress safe).");
+        var btn = this;
+        setTimeout(function () { pendingResetDesign = false; btn.textContent = "Reset"; }, 4000);
+        return;
+      }
+      pendingResetDesign = false;
+      this.textContent = "Reset";
+      for (var k in DEFAULTS) cfg[k] = DEFAULTS[k];
+      applyCfg();
+      showNote("digToolNote", "Design & color settings default ho gaye!");
+    });
+
+    document.getElementById("digSetClearBtn").addEventListener("click", function () {
+      if (!pendingClearCache) {
+        pendingClearCache = true;
+        this.textContent = "Confirm?";
+        showNote("digToolNote", "Phir se tap karein — Cache saaf karke reload hoga.");
+        var btn = this;
+        setTimeout(function () { pendingClearCache = false; btn.textContent = "Clear"; }, 4000);
+        return;
+      }
+      pendingClearCache = false;
+      var finish = function () { location.reload(); };
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }).then(function () {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              Promise.all(regs.map(function (r) { return r.unregister(); })).then(finish);
+            });
+          } else finish();
+        }).catch(finish);
+      } else finish();
+    });
+
+    return ov;
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll("#digSetTabs button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-tab") === tab);
+    });
+    document.querySelectorAll("#digSettingsOv .dig-set-pane").forEach(function (p) {
+      p.classList.toggle("act", p.getAttribute("data-pane") === tab);
+    });
+  }
+
+  function syncSettingsUI() {
+    var ov = document.getElementById("digSettingsOv");
+    if (!ov) return;
+
+    var prevBadge = document.getElementById("digPrevBadge");
+    if (prevBadge) {
+      prevBadge.textContent = cfg.design.toUpperCase() + " \u2022 " + cfg.mode.toUpperCase() + " \u2022 " + cfg.color.toUpperCase();
+    }
+
+    ov.querySelectorAll("#digDesignGrid button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-design") === cfg.design);
+    });
+    ov.querySelectorAll("#digColorGrid button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-color") === cfg.color);
+    });
+    ov.querySelectorAll("#digModeSeg button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-mode") === cfg.mode);
+    });
+    ov.querySelectorAll("#digSetFsSeg button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-fs") === cfg.fs);
+    });
+    ov.querySelectorAll("#digFontSeg button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-font") === cfg.font);
+    });
+    ov.querySelectorAll("#digSetLangSeg button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-lang") === cfg.lang);
+    });
+    ov.querySelectorAll("button[data-toggle]").forEach(function (b) {
+      var k = b.getAttribute("data-toggle");
+      var on = !!cfg[k];
+      b.textContent = on ? "ON" : "OFF";
+      b.classList.toggle("on", on);
+    });
+
+    var br = document.getElementById("digBlurRange");
+    if (br) br.value = cfg.blur;
+    var bv = document.getElementById("digBlurVal");
+    if (bv) bv.textContent = cfg.blur + "px";
+
+    var rr = document.getElementById("digRadRange");
+    if (rr) rr.value = cfg.radius;
+    var rv = document.getElementById("digRadVal");
+    if (rv) rv.textContent = cfg.radius + "px";
+
+    var er = document.getElementById("digEyeRange");
+    if (er) er.value = cfg.eyeop;
+    var evl = document.getElementById("digEyeVal");
+    if (evl) evl.textContent = cfg.eyeop + "%";
+
+    var c1 = document.getElementById("digC1");
+    if (c1) c1.value = cfg.customAcc;
+    var c2 = document.getElementById("digC2");
+    if (c2) c2.value = cfg.customAcc2;
+  }
+
+  window.__openDigSettings = function (initialTab) {
+    var ov = ensureSettingsModal();
+    if (initialTab) switchTab(initialTab);
+    syncSettingsUI();
+    ov.classList.add("open");
+  };
+
+  window.__digStudioCfg = function () { return cfg; };
+  window.__digSetStudio = function (patch) {
+    if (!patch || typeof patch !== "object") return;
+    for (var k in patch) {
+      if (DEFAULTS.hasOwnProperty(k)) cfg[k] = patch[k];
+    }
+    applyCfg();
+  };
+
+  function closeAnyDrawer() {
+    var cd = document.getElementById("closeDrawer");
+    if (cd) cd.click();
+    var cd2 = document.getElementById("upWCloseDrw");
+    if (cd2) cd2.click();
+    var dr = document.getElementById("dpmDrawer");
+    if (dr) dr.classList.remove("open");
+  }
+
+  function injectNativeDrawerSettings() {
+    var hb = document.getElementById("digHomeAdvBox");
+    if (hb) hb.style.display = "none";
+
+    document.querySelectorAll(".drawer .dig-adv-panel").forEach(function (panel) {
+      if (panel.querySelector("[data-dig-v14-injected]")) return;
+      var old = panel.querySelector("[data-dig-v13-injected]");
+      if (old) old.remove();
+      var wrap = document.createElement("div");
+      wrap.setAttribute("data-dig-v14-injected", "1");
+      wrap.innerHTML = ''
+        + '<div class="dig-dpm-adv-grid" style="margin-top:8px">'
+        + '  <button type="button" class="dig-dpm-adv-btn" data-v14-act="livetest"><span class="ic">&#128225;</span><span>Live Test</span></button>'
+        + '  <button type="button" class="dig-dpm-adv-btn" data-v14-act="studygate"><span class="ic">&#128272;</span><span>Study-Gate</span></button>'
+        + '</div>'
+        + '<button type="button" class="dig-settings-row-btn" data-v14-act="settings">'
+        + '  <span class="dsrb-ic">&#127912;</span>'
+        + '  <span class="dsrb-tx"><b>Settings &amp; Design Studio</b><small>Glass, 7 Designs, Colors &amp; Features</small></span>'
+        + '  <span>&#8250;</span>'
+        + '</button>';
+      wrap.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-v14-act]");
+        if (!b) return;
+        var act = b.getAttribute("data-v14-act");
+        closeAnyDrawer();
+        if (act === "livetest" && typeof window.__openDigLiveTest === "function") window.__openDigLiveTest();
+        else if (act === "studygate" && typeof window.__openDigStudyGate === "function") window.__openDigStudyGate();
+        else if (act === "settings") window.__openDigSettings();
+      });
+      panel.appendChild(wrap);
+    });
+  }
+
+  function injectPcmbDrawerSettings() {
+    var body = document.getElementById("dpdBody");
+    if (!body || body.querySelector("[data-dig-v14-dpm]")) return;
+    var old = body.querySelector("[data-dig-v13-dpm]");
+    if (old) old.remove();
+    var sec = document.createElement("div");
+    sec.setAttribute("data-dig-v14-dpm", "1");
+    sec.style.cssText = "margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.25);";
+    sec.innerHTML = ''
+      + '<div style="font-size:11px;font-weight:900;letter-spacing:.5px;color:var(--dig-acc);margin-bottom:6px">&#9889; ADVANCED FEATURES</div>'
+      + '<div class="dig-dpm-adv-grid">'
+      + '  <button type="button" class="dig-dpm-adv-btn" data-v14-dpm-act="livetest"><span class="ic">&#128225;</span><span>Live Test</span></button>'
+      + '  <button type="button" class="dig-dpm-adv-btn" data-v14-dpm-act="studygate"><span class="ic">&#128272;</span><span>Study-Gate</span></button>'
+      + '</div>'
+      + '<button type="button" class="dig-settings-row-btn" data-v14-dpm-act="settings">'
+      + '  <span class="dsrb-ic">&#127912;</span>'
+      + '  <span class="dsrb-tx"><b>Settings &amp; Design Studio</b><small>Glass, 7 Designs, Colors &amp; Features</small></span>'
+      + '  <span>&#8250;</span>'
+      + '</button>';
+    sec.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-v14-dpm-act]");
+      if (!b) return;
+      var act = b.getAttribute("data-v14-dpm-act");
+      closeAnyDrawer();
+      if (act === "livetest" && typeof window.__openDigLiveTest === "function") window.__openDigLiveTest();
+      else if (act === "studygate" && typeof window.__openDigStudyGate === "function") window.__openDigStudyGate();
+      else if (act === "settings") window.__openDigSettings();
+    });
+    body.appendChild(sec);
+  }
+
+  function boot() {
+    ensureOverlays();
+    applyCfg();
+    injectNativeDrawerSettings();
+    injectPcmbDrawerSettings();
+    window.addEventListener("scroll", updateReadProgress, { passive: true });
+    updateReadProgress();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  setInterval(function () {
+    var hb = document.getElementById("digHomeAdvBox");
+    if (hb && hb.style.display !== "none") hb.style.display = "none";
+    injectNativeDrawerSettings();
+    injectPcmbDrawerSettings();
+  }, 900);
+})();
+</script>
+<script id="dig-v15-js">
+(function () {
+  "use strict";
+
+  var LS_VIDEOS = "dig_v15_user_videos";
+  var LS_NOTES = "dig_v15_user_notes";
+
+  var ALL_SUBJS = [
+    { id: "all",       label: "All" },
+    { id: "hindi",     label: "Hindi" },
+    { id: "english",   label: "English" },
+    { id: "grammar",   label: "Grammar" },
+    { id: "physics",   label: "Physics" },
+    { id: "chemistry", label: "Chemistry" },
+    { id: "maths",     label: "Maths" },
+    { id: "biology",   label: "Biology" }
+  ];
+
+  var PCMB_SUBJS = [
+    { id: "physics",   label: "Physics" },
+    { id: "chemistry", label: "Chemistry" },
+    { id: "maths",     label: "Maths" },
+    { id: "biology",   label: "Biology" }
+  ];
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed || fallback;
+    } catch (e) { return fallback; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function closeAnyDrawer() {
+    var cd = document.getElementById("closeDrawer");
+    if (cd) cd.click();
+    var cd2 = document.getElementById("upWCloseDrw");
+    if (cd2) cd2.click();
+    var dr = document.getElementById("dpmDrawer");
+    if (dr) dr.classList.remove("open");
+  }
+
+  function toEmbedInfo(url) {
+    var u = String(url || "").trim();
+    if (!u) return { type: "none", src: "" };
+    // YouTube
+    var yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (yt) return { type: "iframe", src: "https://www.youtube.com/embed/" + yt[1] + "?rel=0", label: "YouTube" };
+    // Google Drive file
+    var gd = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+    if (gd) return { type: "iframe", src: "https://drive.google.com/file/d/" + gd[1] + "/preview", label: "Drive" };
+    // Direct video file
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) return { type: "video", src: u, label: "MP4" };
+    // NotebookLM or generic link
+    if (/notebooklm\.google/i.test(u)) return { type: "external", src: u, label: "NotebookLM" };
+    return { type: "external", src: u, label: "Link" };
+  }
+
+  function detectActiveSubject() {
+    try {
+      var t = (document.getElementById("tbTitle") || document.querySelector(".dpm-ttl") || {}).textContent || "";
+      t = t.toLowerCase();
+      if (t.indexOf("physics") >= 0 || t.indexOf("भौतिक") >= 0) return "physics";
+      if (t.indexOf("chem") >= 0 || t.indexOf("रसायन") >= 0) return "chemistry";
+      if (t.indexOf("math") >= 0 || t.indexOf("गणित") >= 0) return "maths";
+      if (t.indexOf("bio") >= 0 || t.indexOf("जीव") >= 0) return "biology";
+      if (t.indexOf("gram") >= 0 || t.indexOf("व्याकरण") >= 0) return "grammar";
+      if (t.indexOf("eng") >= 0) return "english";
+      if (t.indexOf("हिंद") >= 0 || t.indexOf("hindi") >= 0) return "hindi";
+    } catch (e) {}
+    return "all";
+  }
+
+  /* ===================== 1. VIDEO PANEL ===================== */
+  var vidState = { subj: "all", q: "" };
+
+  function getAllVideos() {
+    var base = (window.DIG_VIDEOS && Array.isArray(window.DIG_VIDEOS.items)) ? window.DIG_VIDEOS.items : [];
+    var user = loadJson(LS_VIDEOS, []);
+    return base.map(function (x) { return Object.assign({}, x, { _user: false }); })
+      .concat(user.map(function (x) { return Object.assign({}, x, { _user: true }); }));
+  }
+
+  function ensureVideoModal() {
+    var ov = document.getElementById("digVideoOv");
+    if (ov) return ov;
+    ov = document.createElement("div");
+    ov.id = "digVideoOv";
+    ov.className = "dig-v15-ov";
+    ov.innerHTML = ''
+      + '<div class="dig-v15-card" role="dialog" aria-label="Video Classes">'
+      + '  <div class="dig-v15-hdr">'
+      + '    <h3>&#127909; Video Classes (सभी विषय)</h3>'
+      + '    <div class="dig-v15-hdr-acts">'
+      + '      <button type="button" class="dig-v15-add-btn" id="digVidAddToggle">+ Add Video</button>'
+      + '      <button type="button" class="dig-v15-close" id="digVidClose">&#10005;</button>'
+      + '    </div>'
+      + '  </div>'
+      + '  <div class="dig-v15-subtabs" id="digVidTabs">'
+      + ALL_SUBJS.map(function (s) {
+          return '<button type="button" data-subj="' + s.id + '">' + esc(s.label) + '</button>';
+        }).join("")
+      + '  </div>'
+      + '  <div class="dig-v15-search-bar">'
+      + '    <input type="search" id="digVidSearch" placeholder="Chapter ya topic search karein...">'
+      + '  </div>'
+      + '  <div class="dig-v15-body">'
+      + '    <div class="dig-v15-player" id="digVidPlayer">'
+      + '      <div class="dig-v15-player-media" id="digVidMedia"></div>'
+      + '      <div class="dig-v15-player-bar">'
+      + '        <span id="digVidPlayerTitle">Video</span>'
+      + '        <div style="display:flex;gap:6px">'
+      + '          <a id="digVidOpenExt" href="#" target="_blank" rel="noopener">Open &#8599;</a>'
+      + '          <button type="button" id="digVidPlayerClose">Close</button>'
+      + '        </div>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div class="dig-v15-form" id="digVidForm">'
+      + '      <h4>+ Naya Video Link Add Karein (NotebookLM / YouTube / Drive)</h4>'
+      + '      <div class="dig-v15-fgrid">'
+      + '        <select id="digVfSubj">'
+      + ALL_SUBJS.slice(1).map(function (s) {
+          return '<option value="' + s.id + '">' + esc(s.label) + '</option>';
+        }).join("")
+      + '        </select>'
+      + '        <input type="text" id="digVfTopic" placeholder="Topic / Ch (e.g. Ch 1-2)">'
+      + '        <input type="text" class="full" id="digVfTitle" placeholder="Video Title (e.g. Electrostatics Part 1)">'
+      + '        <input type="url" class="full" id="digVfUrl" placeholder="NotebookLM / YouTube / Drive / MP4 URL">'
+      + '      </div>'
+      + '      <div class="dig-v15-factions">'
+      + '        <button type="button" class="cancel" id="digVfCancel">Cancel</button>'
+      + '        <button type="button" class="save" id="digVfSave">Save Video</button>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div id="digVidList"></div>'
+      + '  </div>'
+      + '</div>';
+    document.body.appendChild(ov);
+
+    ov.addEventListener("click", function (ev) { if (ev.target === ov) closeVideoModal(); });
+    document.getElementById("digVidClose").addEventListener("click", closeVideoModal);
+    document.getElementById("digVidPlayerClose").addEventListener("click", function () {
+      document.getElementById("digVidPlayer").classList.remove("show");
+      document.getElementById("digVidMedia").innerHTML = "";
+    });
+    document.getElementById("digVidAddToggle").addEventListener("click", function () {
+      var f = document.getElementById("digVidForm");
+      f.classList.toggle("show");
+      if (vidState.subj !== "all") document.getElementById("digVfSubj").value = vidState.subj;
+    });
+    document.getElementById("digVfCancel").addEventListener("click", function () {
+      document.getElementById("digVidForm").classList.remove("show");
+    });
+    document.getElementById("digVfSave").addEventListener("click", function () {
+      var subj = document.getElementById("digVfSubj").value || "physics";
+      var topic = document.getElementById("digVfTopic").value.trim() || "General";
+      var title = document.getElementById("digVfTitle").value.trim();
+      var url = document.getElementById("digVfUrl").value.trim();
+      if (!title || !url) return;
+      var info = toEmbedInfo(url);
+      var arr = loadJson(LS_VIDEOS, []);
+      arr.unshift({
+        id: "uv_" + Date.now(),
+        subject: subj,
+        topic: topic,
+        title: title,
+        url: url,
+        source: info.label || "Video"
+      });
+      saveJson(LS_VIDEOS, arr);
+      document.getElementById("digVfTitle").value = "";
+      document.getElementById("digVfTopic").value = "";
+      document.getElementById("digVfUrl").value = "";
+      document.getElementById("digVidForm").classList.remove("show");
+      renderVideos();
+    });
+    document.getElementById("digVidTabs").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-subj]");
+      if (!b) return;
+      vidState.subj = b.getAttribute("data-subj");
+      renderVideos();
+    });
+    document.getElementById("digVidSearch").addEventListener("input", function () {
+      vidState.q = this.value.trim().toLowerCase();
+      renderVideos();
+    });
+    document.getElementById("digVidList").addEventListener("click", function (ev) {
+      var playBtn = ev.target.closest("button[data-play-url]");
+      if (playBtn) {
+        openVideoInPlayer(playBtn.getAttribute("data-play-url"), playBtn.getAttribute("data-play-title"));
+        return;
+      }
+      var delBtn = ev.target.closest("button[data-del-vid]");
+      if (delBtn) {
+        var id = delBtn.getAttribute("data-del-vid");
+        var arr = loadJson(LS_VIDEOS, []).filter(function (x) { return x.id !== id; });
+        saveJson(LS_VIDEOS, arr);
+        renderVideos();
+      }
+    });
+    return ov;
+  }
+
+  function closeVideoModal() {
+    var ov = document.getElementById("digVideoOv");
+    if (ov) ov.classList.remove("open");
+    var m = document.getElementById("digVidMedia");
+    if (m) m.innerHTML = "";
+    var pl = document.getElementById("digVidPlayer");
+    if (pl) pl.classList.remove("show");
+  }
+
+  function openVideoInPlayer(url, title) {
+    var info = toEmbedInfo(url);
+    var pl = document.getElementById("digVidPlayer");
+    var media = document.getElementById("digVidMedia");
+    var ttl = document.getElementById("digVidPlayerTitle");
+    var ext = document.getElementById("digVidOpenExt");
+    if (!pl || !media) return;
+    ttl.textContent = title || "Video";
+    ext.href = url;
+    if (info.type === "iframe") {
+      media.innerHTML = '<iframe src="' + esc(info.src) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+    } else if (info.type === "video") {
+      media.innerHTML = '<video src="' + esc(info.src) + '" controls playsinline></video>';
+    } else {
+      window.open(url, "_blank", "noopener");
+      return;
+    }
+    pl.classList.add("show");
+  }
+
+  function renderVideos() {
+    document.querySelectorAll("#digVidTabs button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-subj") === vidState.subj);
+    });
+    var list = document.getElementById("digVidList");
+    if (!list) return;
+    var items = getAllVideos().filter(function (v) {
+      if (vidState.subj !== "all" && v.subject !== vidState.subj) return false;
+      if (vidState.q) {
+        var hay = ((v.title || "") + " " + (v.topic || "") + " " + (v.subject || "") + " " + (v.source || "")).toLowerCase();
+        if (hay.indexOf(vidState.q) < 0) return false;
+      }
+      return true;
+    });
+
+    if (!items.length) {
+      var label = vidState.subj === "all" ? "सभी विषयों" : vidState.subj.toUpperCase();
+      list.innerHTML = '<div class="dig-v15-empty">'
+        + '<b>&#127909; ' + esc(label) + ' के वीडियो अभी नहीं जुड़े हैं</b>'
+        + 'NotebookLM (2-4 topics), YouTube या Drive के वीडियो लिंक तैयार होते ही ऊपर <b>+ Add Video</b> दबाकर जोड़ें — या मुझे लिंक भेज दें, मैं हमेशा के लिए ऐप में जोड़ दूँगा।'
+        + '</div>';
+      return;
+    }
+
+    list.innerHTML = items.map(function (v) {
+      var info = toEmbedInfo(v.url);
+      var btnHtml = (info.type === "iframe" || info.type === "video")
+        ? '<button type="button" class="dig-v15-mini-btn" data-play-url="' + esc(v.url) + '" data-play-title="' + esc(v.title) + '">&#9654; Watch</button>'
+        : '<a class="dig-v15-mini-btn" href="' + esc(v.url) + '" target="_blank" rel="noopener">Open &#8599;</a>';
+      var delHtml = v._user
+        ? '<button type="button" class="dig-v15-mini-btn del" data-del-vid="' + esc(v.id) + '">&#128465;</button>'
+        : '';
+      return '<div class="dig-v15-item">'
+        + '<div class="v-ic">&#9654;</div>'
+        + '<div class="v-tx">'
+        + '  <b>' + esc(v.title) + '</b>'
+        + '  <small><span class="dig-v15-badge">' + esc((v.subject || "").toUpperCase()) + '</span>'
+        + '  <span class="dig-v15-badge muted">' + esc(v.source || info.label) + '</span> ' + esc(v.topic || "") + '</small>'
+        + '</div>'
+        + '<div class="dig-v15-item-acts">' + btnHtml + delHtml + '</div>'
+        + '</div>';
+    }).join("");
+  }
+
+  window.__openDigVideos = function (subj) {
+    ensureVideoModal();
+    vidState.subj = subj || detectActiveSubject() || "all";
+    renderVideos();
+    document.getElementById("digVideoOv").classList.add("open");
+  };
+
+  /* ===================== 2. PCMB NOTES PANEL ===================== */
+  var noteState = { subj: "physics", q: "" };
+
+  function getUserNotesMap() {
+    return loadJson(LS_NOTES, {});
+  }
+
+  function ensureNotesModal() {
+    var ov = document.getElementById("digNotesOv");
+    if (ov) return ov;
+    ov = document.createElement("div");
+    ov.id = "digNotesOv";
+    ov.className = "dig-v15-ov";
+    ov.innerHTML = ''
+      + '<div class="dig-v15-card" role="dialog" aria-label="PCMB Notes">'
+      + '  <div class="dig-v15-hdr">'
+      + '    <h3>&#128211; Notes (Physics, Chem, Maths, Bio)</h3>'
+      + '    <div class="dig-v15-hdr-acts">'
+      + '      <button type="button" class="dig-v15-add-btn" id="digNoteAddToggle">+ Add Note</button>'
+      + '      <button type="button" class="dig-v15-close" id="digNoteClose">&#10005;</button>'
+      + '    </div>'
+      + '  </div>'
+      + '  <div class="dig-v15-subtabs" id="digNoteTabs">'
+      + PCMB_SUBJS.map(function (s) {
+          return '<button type="button" data-subj="' + s.id + '">' + esc(s.label) + '</button>';
+        }).join("")
+      + '  </div>'
+      + '  <div class="dig-v15-search-bar">'
+      + '    <input type="search" id="digNoteSearch" placeholder="Chapter search karein...">'
+      + '  </div>'
+      + '  <div class="dig-v15-body">'
+      + '    <div class="dig-v15-form" id="digNoteForm">'
+      + '      <h4 id="digNfHeading">+ Chapter Note / PDF Link Save Karein</h4>'
+      + '      <div class="dig-v15-fgrid">'
+      + '        <select id="digNfSubj">'
+      + PCMB_SUBJS.map(function (s) {
+          return '<option value="' + s.id + '">' + esc(s.label) + '</option>';
+        }).join("")
+      + '        </select>'
+      + '        <input type="number" min="1" max="30" id="digNfCh" placeholder="Ch No. (e.g. 1)" value="1">'
+      + '        <input type="url" class="full" id="digNfPdf" placeholder="PDF / Google Drive Link (optional)">'
+      + '        <textarea class="full" id="digNfContent" placeholder="Yahan chapter ke notes paste karein..."></textarea>'
+      + '      </div>'
+      + '      <div class="dig-v15-factions">'
+      + '        <button type="button" class="cancel" id="digNfCancel">Cancel</button>'
+      + '        <button type="button" class="save" id="digNfSave">Save Note</button>'
+      + '      </div>'
+      + '    </div>'
+      + '    <div id="digNoteList"></div>'
+      + '  </div>'
+      + '</div>';
+    document.body.appendChild(ov);
+
+    ov.addEventListener("click", function (ev) { if (ev.target === ov) ov.classList.remove("open"); });
+    document.getElementById("digNoteClose").addEventListener("click", function () { ov.classList.remove("open"); });
+    document.getElementById("digNoteAddToggle").addEventListener("click", function () {
+      var f = document.getElementById("digNoteForm");
+      f.classList.toggle("show");
+      document.getElementById("digNfSubj").value = noteState.subj;
+    });
+    document.getElementById("digNfCancel").addEventListener("click", function () {
+      document.getElementById("digNoteForm").classList.remove("show");
+    });
+    document.getElementById("digNfSave").addEventListener("click", function () {
+      var subj = document.getElementById("digNfSubj").value || "physics";
+      var chNo = String(parseInt(document.getElementById("digNfCh").value, 10) || 1);
+      var pdfUrl = document.getElementById("digNfPdf").value.trim();
+      var content = document.getElementById("digNfContent").value.trim();
+      if (!pdfUrl && !content) return;
+      var mp = getUserNotesMap();
+      mp[subj + "_ch" + chNo] = { pdfUrl: pdfUrl, content: content, ts: Date.now() };
+      saveJson(LS_NOTES, mp);
+      document.getElementById("digNoteForm").classList.remove("show");
+      noteState.subj = subj;
+      renderNotes();
+    });
+    document.getElementById("digNoteTabs").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-subj]");
+      if (!b) return;
+      noteState.subj = b.getAttribute("data-subj");
+      renderNotes();
+    });
+    document.getElementById("digNoteSearch").addEventListener("input", function () {
+      noteState.q = this.value.trim().toLowerCase();
+      renderNotes();
+    });
+    document.getElementById("digNoteList").addEventListener("click", function (ev) {
+      var toggle = ev.target.closest("button[data-note-toggle]");
+      if (toggle) {
+        var key = toggle.getAttribute("data-note-toggle");
+        var body = document.getElementById("digNB_" + key);
+        if (body) body.classList.toggle("open");
+        return;
+      }
+      var edit = ev.target.closest("button[data-note-edit]");
+      if (edit) {
+        var ch = edit.getAttribute("data-note-edit");
+        var mp = getUserNotesMap();
+        var existing = mp[noteState.subj + "_ch" + ch] || {};
+        document.getElementById("digNfSubj").value = noteState.subj;
+        document.getElementById("digNfCh").value = ch;
+        document.getElementById("digNfPdf").value = existing.pdfUrl || "";
+        document.getElementById("digNfContent").value = existing.content || "";
+        document.getElementById("digNoteForm").classList.add("show");
+      }
+    });
+    return ov;
+  }
+
+  function renderNotes() {
+    document.querySelectorAll("#digNoteTabs button").forEach(function (b) {
+      b.classList.toggle("act", b.getAttribute("data-subj") === noteState.subj);
+    });
+    var list = document.getElementById("digNoteList");
+    if (!list) return;
+    var subjData = (window.PCMB_NOTES && window.PCMB_NOTES.subjects && window.PCMB_NOTES.subjects[noteState.subj]) || { chapters: [] };
+    var mp = getUserNotesMap();
+
+    var chs = (subjData.chapters || []).filter(function (c) {
+      if (!noteState.q) return true;
+      return (("ch " + c.no + " " + (c.title || "")).toLowerCase().indexOf(noteState.q) >= 0);
+    });
+
+    if (!chs.length) {
+      list.innerHTML = '<div class="dig-v15-empty"><b>Koi chapter match nahi hua</b>Search saaf karke dekhein.</div>';
+      return;
+    }
+
+    list.innerHTML = chs.map(function (c) {
+      var k = noteState.subj + "_ch" + c.no;
+      var u = mp[k] || {};
+      var content = u.content || c.content || "";
+      var pdfUrl = u.pdfUrl || c.pdfUrl || "";
+      var hasNote = !!(content || pdfUrl);
+      var badge = hasNote
+        ? '<span class="dig-v15-badge">Notes Ready</span>'
+        : '<span class="dig-v15-badge muted">Waiting for Notes</span>';
+      var acts = '';
+      if (pdfUrl) acts += '<a class="dig-v15-mini-btn" href="' + esc(pdfUrl) + '" target="_blank" rel="noopener">PDF &#8599;</a>';
+      if (content) acts += '<button type="button" class="dig-v15-mini-btn" data-note-toggle="' + esc(k) + '">Read</button>';
+      acts += '<button type="button" class="dig-v15-mini-btn sec" data-note-edit="' + esc(c.no) + '">' + (hasNote ? 'Edit' : '+ Add') + '</button>';
+      return '<div class="dig-v15-item">'
+        + '<div class="v-ic">' + esc(c.no) + '</div>'
+        + '<div class="v-tx">'
+        + '  <b>Ch ' + esc(c.no) + ': ' + esc(c.title) + '</b>'
+        + '  <small>' + badge + '</small>'
+        + '</div>'
+        + '<div class="dig-v15-item-acts">' + acts + '</div>'
+        + '</div>'
+        + (content ? '<div class="dig-v15-note-body" id="digNB_' + esc(k) + '">' + esc(content) + '</div>' : '');
+    }).join("");
+  }
+
+  window.__openDigNotes = function (subj) {
+    ensureNotesModal();
+    var d = subj || detectActiveSubject();
+    if (["physics", "chemistry", "maths", "biology"].indexOf(d) >= 0) noteState.subj = d;
+    renderNotes();
+    document.getElementById("digNotesOv").classList.add("open");
+  };
+
+  /* ===================== 3. DRAWER INJECTION ===================== */
+  function injectNativeVideoButton() {
+    document.querySelectorAll(".drawer .dig-adv-panel").forEach(function (panel) {
+      if (panel.querySelector("[data-dig-v15-native]")) return;
+      var box = document.createElement("div");
+      box.setAttribute("data-dig-v15-native", "1");
+      box.className = "dig-v15-btn-row single";
+      box.innerHTML = ''
+        + '<button type="button" class="dig-v15-pill-btn" data-v15-act="videos">'
+        + '  <span class="ic">&#127909;</span>'
+        + '  <span class="tx"><b>Video Classes</b><small>Hindi, English, Grammar &amp; PCMB Videos</small></span>'
+        + '  <span>&#8250;</span>'
+        + '</button>';
+      box.addEventListener("click", function (ev) {
+        if (!ev.target.closest("[data-v15-act='videos']")) return;
+        closeAnyDrawer();
+        window.__openDigVideos();
+      });
+      panel.appendChild(box);
+    });
+  }
+
+  function injectPcmbNotesAndVideoButtons() {
+    var body = document.getElementById("dpdBody");
+    if (!body || body.querySelector("[data-dig-v15-pcmb]")) return;
+    var box = document.createElement("div");
+    box.setAttribute("data-dig-v15-pcmb", "1");
+    box.className = "dig-v15-btn-row";
+    box.style.marginTop = "10px";
+    box.innerHTML = ''
+      + '<button type="button" class="dig-v15-pill-btn" data-v15-pcmb="notes">'
+      + '  <span class="ic">&#128211;</span>'
+      + '  <span class="tx"><b>Notes</b><small>PCMB Chapters</small></span>'
+      + '</button>'
+      + '<button type="button" class="dig-v15-pill-btn" data-v15-pcmb="videos">'
+      + '  <span class="ic">&#127909;</span>'
+      + '  <span class="tx"><b>Videos</b><small>All Subjects</small></span>'
+      + '</button>';
+    box.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-v15-pcmb]");
+      if (!b) return;
+      var act = b.getAttribute("data-v15-pcmb");
+      closeAnyDrawer();
+      if (act === "notes") window.__openDigNotes();
+      else if (act === "videos") window.__openDigVideos();
+    });
+    var v14 = body.querySelector("[data-dig-v14-dpm]");
+    if (v14) body.insertBefore(box, v14);
+    else body.appendChild(box);
+  }
+
+  function boot() {
+    injectNativeVideoButton();
+    injectPcmbNotesAndVideoButtons();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  setInterval(boot, 900);
+})();
+</script>
 </body>
 </html>
