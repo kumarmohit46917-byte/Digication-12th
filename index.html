@@ -3788,30 +3788,6 @@ html[data-dig-design="minimal"] #dpmDrawer {
   background: rgba(148,163,184,.22); color: var(--ink2, #5b6685);
 }
 </style>
-<style id="dig-v22-theme-css">
-.dig-v22-theme-chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: linear-gradient(135deg, var(--dig-acc, #4338ca), var(--dig-acc2, #6d28d9)) !important;
-  color: #fff !important; border: none !important;
-  border-radius: 999px !important; padding: 7px 14px !important;
-  font-size: 12px !important; font-weight: 800 !important;
-  cursor: pointer !important; box-shadow: 0 4px 12px rgba(67,56,202,.28) !important;
-  transition: transform .15s ease !important;
-}
-.dig-v22-theme-chip:active { transform: scale(.96) !important; }
-#digV22Fab {
-  position: fixed; right: 14px; bottom: 78px; z-index: 9990;
-  background: linear-gradient(135deg, var(--dig-acc, #4338ca), var(--dig-acc2, #6d28d9));
-  color: #fff; border: 2px solid rgba(255,255,255,.75);
-  border-radius: 999px; padding: 8px 13px;
-  font-size: 12px; font-weight: 800; letter-spacing: .01em;
-  display: inline-flex; align-items: center; gap: 5px;
-  box-shadow: 0 6px 20px rgba(15,23,42,.26);
-  cursor: pointer; user-select: none;
-}
-#digV22Fab:active { transform: scale(.95); }
-#digSettingsOv.open ~ #digV22Fab, #digSettingsOv.show ~ #digV22Fab { opacity: 0; pointer-events: none; }
-</style>
 <style id="dig-v23-pcmb-drawer-css">
 #dpmDrawer {
   background: var(--bg, #13192b) !important;
@@ -3857,6 +3833,107 @@ html[data-dig-design="minimal"] #dpmDrawer {
   border: none; border-radius: 12px; padding: 10px 18px;
   background: linear-gradient(135deg, var(--dig-acc, #6366f1), var(--dig-acc2, #7c3aed));
   color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+}
+</style>
+<style id="dig-v24-exact-drawer-css">
+/* Make PCMB #dpmDrawer use the EXACT native Hindi/English .drawer visual skin */
+#dpmDrawer {
+  background: var(--card) !important;
+  border-right: 1px solid var(--line) !important;
+  width: min(88vw, 356px) !important;
+}
+#dpmDrawer .dpd-hd {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  padding: 16px 16px 12px !important;
+  border-bottom: 1px solid var(--line) !important;
+  background: var(--card) !important;
+}
+#dpmDrawer .dpd-hd b { font-size: 16px !important; font-weight: 800 !important; color: var(--ink) !important; display: block !important; }
+#dpmDrawer .dpd-hd small { font-size: 12px !important; color: var(--ink2) !important; display: block !important; margin-top: 2px !important; }
+#dpmDrawer .dpd-body {
+  padding: 0 14px 96px !important;
+  display: block !important;
+}
+#dpmDrawer .v24-adv-wrap {
+  margin: 12px 0 8px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(13,148,136,.35);
+  background: rgba(13,148,136,.04);
+}
+#dpmDrawer .v24-adv-card {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px; border-radius: 14px;
+  background: var(--soft); border: 1px solid var(--line);
+  color: var(--ink); text-align: left; cursor: pointer;
+}
+#dpmDrawer .v24-adv-ic {
+  width: 44px; height: 44px; border-radius: 13px; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 20px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff;
+}
+#dpmDrawer .v24-adv-tx { flex: 1; min-width: 0; }
+#dpmDrawer .v24-adv-tx b { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+#dpmDrawer .v24-adv-tx small { display: block; font-size: 11.5px; color: var(--ink2); margin-top: 2px; line-height: 1.3; }
+#dpmDrawer .v24-ch-num {
+  width: 28px; height: 28px; border-radius: 8px; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  background: rgba(148,163,184,.18); color: var(--ink);
+}
+#dpmDrawer .chitem.on {
+  background: linear-gradient(135deg, var(--accent, #4f46e5), var(--accent2, #7c3aed)) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+#dpmDrawer .chitem.on .v24-ch-num {
+  background: rgba(255,255,255,.22) !important;
+  color: #fff !important;
+}
+#dpmDrawer .chitem.on small { color: rgba(255,255,255,.86) !important; }
+#dpmDrawer .chitem b { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; }
+#dpmDrawer .chitem small { display: block; font-size: 11.5px; color: var(--ink2); margin-top: 2px; }
+#dpmDrawer .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+#dpmDrawer .tiles .tile { cursor: pointer; }
+/* Hide older v20 extra block inside #dpdBody since v24 renders exact native layout */
+#dpmDrawer [data-dig-v20-vh="1"] { display: none !important; }
+</style>
+<style id="dig-v22-theme-css">
+.dig-v22-theme-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, var(--dig-acc, #4338ca), var(--dig-acc2, #6d28d9)) !important;
+  color: #fff !important; border: none !important;
+  border-radius: 12px !important; padding: 9px 14px !important;
+  font-size: 12.5px !important; font-weight: 800 !important;
+  cursor: pointer !important; box-shadow: 0 4px 12px rgba(67,56,202,.24) !important;
+  transition: transform .15s ease !important;
+}
+.dig-v22-theme-chip:active { transform: scale(.97) !important; }
+#digV22Fab { display: none !important; }
+</style>
+<style id="dig-v26-eb-sum-css">
+.eb-sum-block { margin: 8px 0 12px; }
+.eb-sum-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+  background: rgba(67,56,202,.12); color: var(--accent, #4338ca);
+}
+.eb-sum-badge.hi {
+  background: rgba(13,148,136,.12); color: #0f766e;
+}
+.eb-sum-para {
+  margin: 0 0 10px !important;
+  font-size: 13.8px !important;
+  line-height: 1.78 !important;
+  text-align: justify;
+  color: var(--ink, #1e293b);
+}
+.eb-sum-para:last-child { margin-bottom: 0 !important; }
+.eb-sum-meta {
+  font-size: 12px; line-height: 1.55;
+  padding: 9px 12px; border-radius: 11px; margin-bottom: 10px;
+  background: var(--soft, #f1f5f9); border-left: 3.5px solid var(--accent, #4338ca);
+  color: var(--ink2, #475569);
 }
 </style>
 </head>
@@ -10166,6 +10243,82 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
   setInterval(syncPcmbDrawerParity, 900);
 })();
 </script>
+<script id="dig-v24-exact-drawer-js">
+(function () {
+  "use strict";
+  function upgradeDpmDrawerClasses() {
+    var dr = document.getElementById("dpmDrawer");
+    if (!dr) return;
+    dr.classList.add("drawer");
+    var hd = dr.querySelector(".dpd-hd");
+    if (hd) hd.classList.add("dhead");
+    var body = document.getElementById("dpdBody");
+    if (!body) return;
+    body.classList.add("dbody");
+
+    // Re-skin any .dpd-sec-lbl to exact native .sect
+    body.querySelectorAll(".dpd-sec-lbl").forEach(function (el) { el.classList.add("sect"); });
+    // Re-skin chapter list & buttons to exact native .chlist / .chitem
+    var chl = body.querySelector(".dpd-ch-list");
+    if (chl) chl.classList.add("chlist");
+    body.querySelectorAll(".dpd-ch-btn").forEach(function (b) {
+      b.classList.add("chitem");
+      var num = b.querySelector(".dpd-ch-num");
+      if (num) num.classList.add("v24-ch-num");
+    });
+    // Re-skin practice set chips to exact native .setchips
+    var sz = body.querySelector(".dpd-sizes");
+    if (sz) sz.classList.add("setchips");
+    // Re-skin custom row to exact native .custom
+    var cr = body.querySelector(".v23-custom-row");
+    if (cr) cr.classList.add("custom");
+    // Re-skin progress bar to exact native .progwrap / .pt / .bar
+    var pc = body.querySelector(".v23-prog-card");
+    if (pc) {
+      pc.classList.add("progwrap");
+      var top = pc.querySelector(".v23-prog-top");
+      if (top) top.classList.add("pt");
+      var bar = pc.querySelector(".v23-prog-bar");
+      if (bar) bar.classList.add("bar");
+    }
+    // Re-skin Advanced Features top card into exact Hindi/English bordered container
+    var adv = document.getElementById("v23PcmbAdvBtn");
+    if (adv && (!adv.parentElement || !adv.parentElement.classList.contains("v24-adv-wrap"))) {
+      var wrap = document.createElement("div");
+      wrap.className = "v24-adv-wrap";
+      adv.className = "v24-adv-card";
+      var ic = adv.querySelector(".v23-adv-ic");
+      if (ic) ic.className = "v24-adv-ic";
+      var tx = adv.querySelector(".v23-adv-tx");
+      if (tx) tx.className = "v24-adv-tx";
+      adv.parentNode.insertBefore(wrap, adv);
+      wrap.appendChild(adv);
+    }
+    // Sync active .tile classes on action grid
+    var dg = body.querySelector(".dpd-grid");
+    if (dg) {
+      dg.classList.add("tiles");
+      dg.querySelectorAll(".dpd-act").forEach(function (t) {
+        t.classList.add("tile");
+        if (t.classList.contains("primary")) t.classList.add("accent");
+      });
+    }
+  }
+
+  function boot() {
+    upgradeDpmDrawerClasses();
+    var obs = null;
+    if (window.MutationObserver) {
+      obs = new MutationObserver(function () { upgradeDpmDrawerClasses(); });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+    setInterval(upgradeDpmDrawerClasses, 1000);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
 <script id="dig-v22-theme-js">
 (function () {
   "use strict";
@@ -10179,7 +10332,29 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
   }
 
   function injectButtons() {
-    // 1. Native Settings chips inside Home / Drawer (#setChips, #upWSetChips)
+    // Remove any floating on-screen pill if somehow present
+    var oldFab = document.getElementById("digV22Fab");
+    if (oldFab && oldFab.parentNode) oldFab.parentNode.removeChild(oldFab);
+
+    // 1. Place Themes & Styles button INSIDE Advanced Features panels / hubs
+    document.querySelectorAll(".dig-adv-panel, .dig-adv-hub-body, #digAdvModalBody, .dig-adv-grid").forEach(function (panel) {
+      if (panel.querySelector(".dig-v22-adv-theme")) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dig-adv-btn dig-v22-adv-theme";
+      b.style.cssText = "width:100%;margin-top:8px;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;border:1px solid var(--line,#dde3f0);background:var(--soft,#f5f7fc);color:var(--ink,#1a2233);text-align:left;cursor:pointer;";
+      b.innerHTML = '<span style="font-size:18px">&#127912;</span>'
+        + '<span style="flex:1;min-width:0"><b style="display:block;font-size:13px">Themes &amp; Styles</b><small style="display:block;font-size:11px;opacity:.75">7 Designs &middot; 4 Modes &middot; Colors &amp; Fonts</small></span>'
+        + '<span style="font-size:15px;opacity:.65">&#8250;</span>';
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openStudio();
+      });
+      panel.appendChild(b);
+    });
+
+    // 2. Also keep quick button inside Settings chips (#setChips, #upWSetChips)
     ["setChips", "upWSetChips"].forEach(function (id) {
       var box = document.getElementById(id);
       if (!box || box.querySelector(".dig-v22-theme-chip")) return;
@@ -10195,40 +10370,7 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
       box.insertBefore(b, box.firstChild);
     });
 
-    // 2. Quick Themes button inside Drawer panel
-    document.querySelectorAll(".drawer, #dpmDrawer").forEach(function (dr) {
-      if (dr.querySelector(".dig-v22-dr-theme")) return;
-      var host = dr.querySelector(".dig-adv-panel, #dpdBody") || dr;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "dig-v22-theme-chip dig-v22-dr-theme";
-      b.style.cssText = "width:calc(100% - 16px);justify-content:center;margin:8px;";
-      b.innerHTML = "&#127912; Change Theme &amp; Style (7 Designs)";
-      b.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        openStudio();
-      });
-      if (host.firstChild) host.insertBefore(b, host.firstChild);
-      else host.appendChild(b);
-    });
-
-    // 3. Always-visible quick pill button (1-tap access from anywhere)
-    if (!document.getElementById("digV22Fab")) {
-      var fab = document.createElement("button");
-      fab.id = "digV22Fab";
-      fab.type = "button";
-      fab.title = "Themes & Styles Studio";
-      fab.innerHTML = "&#127912; Theme";
-      fab.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        openStudio();
-      });
-      document.body.appendChild(fab);
-    }
-
-    // 4. Long-press / double-click on existing theme toggle opens full Studio
+    // 3. Double-click / long-press on native theme toggle also opens full Studio
     ["themeSw", "upThemeBtn", "upWThemeSw"].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el || el._digV22Bound) return;
@@ -10241,18 +10383,74 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
   function boot() {
     injectButtons();
     setTimeout(injectButtons, 1200);
-    setTimeout(injectButtons, 3500);
+    setTimeout(injectButtons, 3200);
     if (window.MutationObserver && document.body) {
-      var obsTimer = null;
+      var t = null;
       var obs = new MutationObserver(function () {
-        if (obsTimer) return;
-        obsTimer = setTimeout(function () { obsTimer = null; injectButtons(); }, 400);
+        if (t) return;
+        t = setTimeout(function () { t = null; injectButtons(); }, 450);
       });
       obs.observe(document.body, { childList: true, subtree: true });
     }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<script id="dig-v26-eb-sum-js">
+window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" is a famous essay written by Mahatma Gandhi, the Father of the Nation. In this essay, he compares Indian civilization with Western civilization and proves why Indian culture is stronger and more enduring. While ancient civilizations like Rome, Greece, and Egypt lost their glory with time, India has kept its moral foundation alive.", "Gandhiji says that true civilization is a mode of conduct that shows man the path of duty. Our ancestors preferred living in peaceful villages instead of crowded cities full of crime and greed. He calls the mind a restless bird because the more it gets, the more it wants and still remains unsatisfied. Therefore, he advises us to follow \"plain living and high thinking,\" keep our desires under control, and stay attached to our moral values rather than blindly copying Western materialism."], "hi": ["\"Indian Civilisation and Culture\" राष्ट्रपिता महात्मा गाँधी द्वारा लिखित एक प्रसिद्ध निबंध है। इस निबंध में गाँधीजी भारतीय सभ्यता की तुलना पश्चिमी सभ्यता से करते हैं और सिद्ध करते हैं कि भारतीय संस्कृति सबसे श्रेष्ठ और टिकाऊ है। रोम, यूनान और मिस्र जैसी पुरानी सभ्यताएँ समय के साथ मिट गईं, लेकिन भारत ने आज भी अपनी नैतिक नींव बचाए रखी है।", "गाँधीजी के अनुसार सच्ची सभ्यता वह आचरण है जो मनुष्य को कर्तव्य का मार्ग दिखाता है। हमारे पूर्वज अपराध और लालच से भरे शहरों की अपेक्षा शांत गाँवों में रहना पसंद करते थे। वे मन को एक बेचैन पक्षी कहते हैं, क्योंकि इसे जितना अधिक मिलता है, यह उतना ही और चाहता है तथा असंतुष्ट रहता है। इसलिए हमें \"सादा जीवन, उच्च विचार\" अपनाकर अपनी इच्छाओं पर नियंत्रण रखना चाहिए और पश्चिमी भौतिकवाद की अंधी नकल से बचना चाहिए।"]}, "1": {"en": ["\"Bharat Is My Home\" is an extract from the historic speech delivered by Dr. Zakir Hussain in 1967 after taking the oath as the third President of India. In this speech, he pledges himself to the service of the nation and gratefully acknowledges the trust placed in him by the people of India.", "Dr. Hussain declares that the whole of India is his home and all its citizens are his family members, regardless of caste, religion, or language. He reminds us that education is the prime instrument of national purpose and moral development. Highlighting two complementary aspects of work—individual self-improvement and service to society—he urges every citizen to work sincerely so that India can become a strong, prosperous, and harmonious nation."], "hi": ["\"Bharat Is My Home\" डॉ. जाकिर हुसैन द्वारा 1967 में भारत के तीसरे राष्ट्रपति के रूप में शपथ लेने के बाद दिए गए ऐतिहासिक भाषण का एक अंश है। इस भाषण में वे राष्ट्र की सेवा की प्रतिज्ञा करते हैं और भारत की जनता द्वारा दिखाए गए विश्वास के प्रति आभार व्यक्त करते हैं।", "डॉ. हुसैन घोषणा करते हैं कि पूरा भारत उनका घर है और यहाँ के सभी नागरिक बिना किसी जाति, धर्म या भाषा के भेदभाव के उनके परिवार हैं। वे शिक्षा को राष्ट्रीय विकास का सबसे बड़ा माध्यम बताते हैं। काम के दो पक्ष—व्यक्तिगत उन्नति और समाज की सेवा—का उल्लेख करते हुए वे हर नागरिक से ईमानदारी से मेहनत करने की अपील करते हैं ताकि भारत एक सशक्त और समृद्ध राष्ट्र बन सके।"]}, "2": {"en": ["\"A Pinch of Snuff\" is a humorous and adventurous short story written by Manohar Malgonkar. The story revolves around Nanukaka, the narrator's witty and clever maternal uncle, who comes to Delhi from a village to meet a powerful minister for some urgent work.", "The narrator, an under-secretary in the ministry, is nervous because meeting a minister takes weeks. However, Nanukaka uses sharp intelligence, confidence, and dramatic tricks—including borrowing a luxury car, posing as a wealthy hereditary astrologer, and pretending to handle huge wealth—to impress everyone. With every hurdle, he calmly takes a pinch of snuff and invents a new plan. In the end, the minister himself comes to meet Nanukaka, proving how wit and presence of mind can defeat bureaucratic pride."], "hi": ["\"A Pinch of Snuff\" मनोहर मालगांवकर द्वारा लिखित एक हास्यपूर्ण और रोचक कहानी है। यह कहानी कथावाचक के चतुर और समझदार मामा नानूकाका के इर्द-गिर्द घूमती है, जो एक मंत्री से मिलने के लिए गाँव से दिल्ली आते हैं।", "कथावाचक मंत्रालय में अंडर-सेक्रेटरी हैं और उन्हें चिंता है कि मंत्री से मिलना बहुत कठिन है। लेकिन नानूकाका अपनी तेज बुद्धि, आत्मविश्वास और नाटकीय तरकीबों—जैसे महँगी कार उधार लेना और खुद को एक धनी राज-ज्योतिषी बताना—से सबको प्रभावित कर देते हैं। हर मुश्किल में वे चुटकी भर नसवार (snuff) लेकर नई योजना बना लेते हैं। अंततः मंत्री खुद उनसे मिलने घर आ जाते हैं, जो यह दर्शाता है कि सूझबूझ से बड़ी से बड़ी बाधा भी पार की जा सकती है।"]}, "3": {"en": ["\"I Have a Dream\" is an inspiring speech delivered by Dr. Martin Luther King Jr. on 28 August 1963 at the Lincoln Memorial in Washington, D.C. It was addressed to thousands of people fighting for the civil rights and equal treatment of Black Americans in the United States.", "Martin Luther King Jr. expresses deep pain that even a hundred years after the abolition of slavery, Black citizens still face racial discrimination and injustice. Yet he encourages his people to protest peacefully without hatred or violence. He shares his famous dream of an America where people will be judged by the content of their character rather than the color of their skin, and where freedom, equality, and brotherhood will ring from every corner of the nation."], "hi": ["\"I Have a Dream\" डॉ. मार्टिन लूथर किंग जूनियर द्वारा 28 अगस्त 1963 को वाशिंगटन डी.सी. के लिंकन मेमोरियल में दिया गया एक प्रेरणादायक भाषण है। यह भाषण अमेरिका में अश्वेत नागरिकों के समान अधिकार और न्याय के लिए चल रहे आंदोलन को संबोधित था।", "उन्होंने इस बात पर दुख जताया कि गुलामी खत्म होने के सौ साल बाद भी अश्वेत लोग रंगभेद और अन्याय के शिकार हैं। फिर भी वे अपने लोगों से हिंसा और नफरत के बिना शांतिपूर्ण संघर्ष करने की अपील करते हैं। वे अपने प्रसिद्ध सपने को साझा करते हैं कि एक दिन अमेरिका में लोगों की पहचान उनके रंग से नहीं बल्कि उनके चरित्र से होगी और हर जगह स्वतंत्रता तथा भाईचारा गूंजेगा।"]}, "4": {"en": ["\"Ideas That Have Helped Mankind\" is a thoughtful essay by the British philosopher and Nobel laureate Bertrand Russell. In this essay, Russell discusses the key ideas that helped human beings progress from primitive cave life to modern civilization.", "He divides helpful human ideas into two main groups: those that increased knowledge and technical skill, and those that promoted moral values and happiness. Early breakthroughs such as the use of language, fire, agriculture, domesticating animals, and the art of writing allowed humans to grow in number and cooperate. However, Russell warns that scientific progress alone is not enough; without love, sympathy, and self-control, modern knowledge can bring destruction instead of true happiness."], "hi": ["\"Ideas That Have Helped Mankind\" प्रसिद्ध दार्शनिक और नोबेल पुरस्कार विजेता बर्ट्रेंड रसेल का एक विचारशील निबंध है। इसमें उन्होंने उन मुख्य विचारों का वर्णन किया है जिन्होंने मनुष्य को आदिम जीवन से निकालकर आधुनिक सभ्यता तक पहुँचाया।", "वे मानव प्रगति में सहायक विचारों को दो वर्गों में बाँटते हैं—पहला जो ज्ञान और तकनीक बढ़ाता है, और दूसरा जो नैतिक मूल्यों तथा सुख को बढ़ावा देता है। भाषा, आग, खेती, पशुपालन और लेखन कला जैसी खोजों ने मनुष्य की संख्या और सहयोग को बढ़ाया। लेकिन रसेल चेतावनी देते हैं कि केवल वैज्ञानिक प्रगति पर्याप्त नहीं है; यदि प्रेम, सहानुभूति और आत्मसंयम न हो तो यही ज्ञान विनाश का कारण भी बन सकता है।"]}, "5": {"en": ["\"The Artist\" is a touching short story written by the Japanese writer Shiga Naoya. It highlights how rigid adult attitudes and the traditional education system often crush the natural talent and creativity of young children.", "The central character is Seibei, a twelve-year-old schoolboy who is deeply passionate about collecting and polishing gourds. He even buys a rare, symmetrical gourd for a few sen and cares for it with great dedication. One day, his ethics teacher catches him polishing it in class, furiously confiscates the gourd, and complains to Seibei's father, who smashes all his gourds. Ironically, the confiscated gourd is later sold by a curio dealer for six hundred yen, showing how society fails to recognize a child's true genius."], "hi": ["\"The Artist\" जापानी लेखक शिगा नाओया द्वारा रचित एक मार्मिक कहानी है। यह कहानी दर्शाती है कि बड़ों की कठोर मानसिकता और पारंपरिक शिक्षा व्यवस्था किस तरह बच्चों की स्वाभाविक प्रतिभा और रचनात्मकता को नष्ट कर देती है।", "कहानी का मुख्य पात्र बारह वर्षीय स्कूली लड़का सेइबी (Seibei) है, जिसे लौकी (gourds) इकट्ठा करने और उन्हें चमकाने का बहुत शौक है। एक दिन कक्षा में लौकी पॉलिश करते देख उसका शिक्षक नाराज होकर उसे छीन लेता है और घर शिकायत कर देता है, जिसके बाद उसके पिता उसकी सारी लौकियाँ तोड़ देते हैं। विडंबना यह है कि वही छीनी गई लौकी बाद में एक दुकानदार को छह सौ येन में बेची जाती है—जो दिखाता है कि समाज बच्चों की असली कला को पहचानने में असफल रहता है।"]}, "6": {"en": ["\"A Child Is Born\" is an insightful essay by the feminist writer Germaine Greer, taken from her book \"Sex and Destiny.\" In this essay, she compares childbirth practices in traditional societies like India and Bangladesh with those in modern Western countries.", "Greer explains that in traditional societies, pregnancy and childbirth are celebrated as joyful family and community events where the expectant mother receives love, care, and emotional support from relatives. In contrast, Western childbirth is overly medicalized and lonely, leaving mothers isolated under strict hospital rules. Though traditional societies may face higher risks due to limited medical facilities, Greer emphasizes that their warmth, bonding, and respect for motherhood offer great comfort and dignity to women."], "hi": ["\"A Child Is Born\" प्रसिद्ध लेखिका जर्मेन ग्रियर का एक रोचक निबंध है, जो उनकी पुस्तक \"Sex and Destiny\" से लिया गया है। इसमें वे भारत और बांग्लादेश जैसे पारंपरिक समाजों तथा आधुनिक पश्चिमी देशों में बच्चे के जन्म से जुड़ी परंपराओं की तुलना करती हैं।", "लेखिका बताती हैं कि पारंपरिक समाजों में गर्भावस्था और बच्चे के जन्म को पूरे परिवार और समाज के उत्सव के रूप में मनाया जाता है, जहाँ माँ को भरपूर प्यार और देखभाल मिलती है। इसके विपरीत पश्चिमी देशों में यह प्रक्रिया पूरी तरह अस्पतालों और नियमों तक सीमित होने के कारण माँ अकेलापन महसूस करती है। यद्यपि आधुनिक चिकित्सा सुविधाएँ आवश्यक हैं, फिर भी लेखिका मानती हैं कि पारंपरिक समाजों का अपनापन और सम्मान माँ को अद्भुत मानसिक संबल देता है।"]}, "7": {"en": ["\"How Free Is The Press\" is a sharp and critical essay written by Dorothy L. Sayers. In this essay, she examines the real freedom of the press in democratic countries and exposes the hidden forces that control what newspapers publish.", "Sayers explains that true democracy needs a free press, yet in practice, newspapers are heavily influenced by two main factors: wealthy advertisers who supply revenue and rich proprietors who own the press. Because of this, editors often avoid printing unpleasant truths that might upset sponsors or owners. She also points out how journalists sometimes distort facts, misquote people, or create sensational headlines. Thus, the essay teaches readers to think critically rather than blindly believing everything printed in newspapers."], "hi": ["\"How Free Is The Press\" डोरोथी एल. सेयर्स द्वारा लिखा गया एक विचारोत्तेजक निबंध है। इसमें लेखिका लोकतांत्रिक देशों में प्रेस की वास्तविक स्वतंत्रता का विश्लेषण करती हैं और उन अदृश्य दबावों को उजागर करती हैं जो अखबारों की खबरों को नियंत्रित करते हैं।", "सेयर्स बताती हैं कि लोकतंत्र के लिए स्वतंत्र प्रेस आवश्यक है, परंतु वास्तव में अखबार दो बड़ी शक्तियों—बड़े विज्ञापनदाताओं और अमीर मालिकों—के प्रभाव में रहते हैं। इसी कारण संपादक अक्सर ऐसी सच्चाइयाँ छापने से बचते हैं जो उनके हितों के खिलाफ हों। इसके अलावा कई बार पत्रकार खबरों को तोड़-मरोड़कर या सनसनीखेज बनाकर पेश करते हैं। इसलिए पाठकों को हर छपी हुई बात पर आँख मूँदकर भरोसा करने के बजाय विवेक से काम लेना चाहिए।"]}, "8": {"en": ["\"The Earth\" is a realistic short story written by H. E. Bates. It tells the tragic story of an old farming couple, Johnson and his wife, and their simple-minded son Benjy, who gradually grows selfish and ungrateful toward his loving parents.", "Following a doctor's advice to keep Benjy engaged, Johnson buys him a few hens. Benjy works hard, expands his poultry business, and secretly deposits his earnings in a passbook opened by his father. Over time, Benjy becomes prosperous and greedy, marries a practical woman named Florence, and begins treating his aging parents like strangers. In the end, Benjy cruelly throws his own parents out of the house and takes complete possession of the land, highlighting how greed destroys family love and gratitude."], "hi": ["\"The Earth\" एच. ई. बेट्स द्वारा रचित एक यथार्थवादी और मार्मिक कहानी है। यह कहानी एक बूढ़े किसान दंपत्ति (जॉनसन और उनकी पत्नी) तथा उनके सरल स्वभाव वाले बेटे बेंजी (Benjy) की है, जो धीरे-धीरे बेहद स्वार्थी और कृतघ्न बन जाता है।", "डॉक्टर की सलाह पर जॉनसन बेंजी को व्यस्त रखने के लिए कुछ मुर्गियाँ लाकर देते हैं। बेंजी मेहनत करके मुर्गी-पालन बढ़ाता है और पैसे बैंक में जमा करता जाता है। समय के साथ वह अमीर होने के साथ लालची भी हो जाता है और फ्लोरेंस से शादी के बाद अपने ही माता-पिता को बोझ समझने लगता है। अंत में वह उन्हें घर से निकाल देता है और सारी जमीन हड़प लेता है। यह कहानी दिखाती है कि अत्यधिक लालच किस प्रकार पारिवारिक रिश्तों और कर्तव्य को नष्ट कर देता है।"]}, "9": {"en": ["\"India Through a Traveller's Eyes\" is an engaging essay and travelogue written by the Nobel Prize-winning author Pearl S. Buck. Having spent much of her childhood in Asia, she shares her heartfelt impressions of India, its people, and its culture during British rule.", "Buck praises India's rich spiritual heritage, warm hospitality, and deep sense of family devotion. She visits both educated Indians in cities and poor farmers in villages, admiring their patience, dignity, and thirst for freedom even in poverty. She also strongly criticizes British colonial exploitation and notes that the Indian independence movement was led with remarkable moral strength by Mahatma Gandhi. Ultimately, she describes India as a country of deep humanity, faith, and inner strength."], "hi": ["\"India Through a Traveller's Eyes\" नोबेल पुरस्कार विजेता लेखिका पर्ल एस. बक का एक रोचक यात्रा-वृत्तांत और निबंध है। वे ब्रिटिश शासन के दौरान भारत की यात्रा करती हैं और भारतीय जीवन, संस्कृति तथा लोगों के प्रति अपने सच्चे अनुभव साझा करती हैं।", "बक भारत की समृद्ध आध्यात्मिक विरासत, आतिथ्य-सत्कार और मजबूत पारिवारिक मूल्यों की प्रशंसा करती हैं। वे शहरों के शिक्षित लोगों और गाँवों के गरीब किसानों दोनों से मिलकर उनकी सादगी, धैर्य और स्वतंत्रता की ललक को देखती हैं। वे ब्रिटिश उपनिवेशवाद की कड़ी आलोचना करती हैं और महात्मा गाँधी के नैतिक नेतृत्व की सराहना करती हैं। अंततः वे भारत को गहरी मानवीयता, आस्था और आत्मिक शक्ति वाला देश बताती हैं।"]}, "10": {"en": ["\"A Marriage Proposal\" is a lively one-act comedy written by the Russian dramatist Anton Chekhov. The play pokes gentle fun at wealthy landowners who treat marriage more like a business deal than a relationship based on love.", "The three characters are Chubukov, his quarrelsome daughter Natalia, and their nervous neighbor Lomov. Lomov comes to Chubukov's house dressed formally to propose to Natalia. However, instead of expressing love, Lomov and Natalia end up fighting fiercely over trivial matters—first about the ownership of Oxen Meadows and later about whose hunting dog is better. Despite repeated arguments and Lomov fainting from stress, Chubukov finally pushes their hands together, turning the whole proposal into a funny mockery of stubborn pride."], "hi": ["\"A Marriage Proposal\" रूसी नाटककार अंतोन चेखव का एक मजेदार एकांकी हास्य नाटक है। इसमें लेखक उन अमीर जमींदारों पर व्यंग्य करते हैं जो विवाह को प्रेम के बजाय एक सौदे के रूप में देखते हैं।", "नाटक के तीन प्रमुख पात्र हैं—चुबुकोव, उसकी झगड़ालू बेटी नतालिया, और उनका घबराया हुआ पड़ोसी लोमोव। लोमोव नतालिया के सामने विवाह का प्रस्ताव रखने आता है, लेकिन बात आगे बढ़ने के बजाय वे दोनों छोटी-छोटी बातों—पहले 'ऑक्सन मीडोज़' की जमीन के मालिकाना हक और फिर अपने-अपने शिकारी कुत्तों की श्रेष्ठता—पर जमकर झगड़ने लगते हैं। तनाव में लोमोव बेहोश तक हो जाता है, फिर भी चुबुकोव किसी तरह दोनों की सगाई करवा देता है, जो मानवीय जिद और अहंकार पर करारा हास्य प्रस्तुत करता है।"]}, "11": {"en": ["\"Sweetest Love, I Do Not Goe\" is a moving metaphysical love lyric composed by John Donne, the pioneer of metaphysical poetry. In this poem, the poet consoles his beloved wife as he prepares to go on a temporary journey.", "Donne lovingly assures her that he is not leaving because he is tired of her or hopes to find someone better, but because one day death must separate them, and brief partings are like rehearsals for that final moment. Comparing himself to the sun, he promises to return even faster because he has strong desires and wings of love. He tells her not to sigh or weep, since lovers who stay truly united in spirit are never truly parted."], "hi": ["\"Sweetest Love, I Do Not Goe\" मेटाफिजिकल कविता के प्रवर्तक जॉन डन द्वारा रचित एक भावुक प्रेम गीत है। इस कविता में कवि एक अस्थायी यात्रा पर जाने से पहले अपनी प्रिय पत्नी को सांत्वना देते हैं।", "कवि उसे प्यार से समझाते हैं कि वे उससे ऊबकर या किसी बेहतर साथी की तलाश में नहीं जा रहे हैं, बल्कि एक दिन मृत्यु सबको अलग करेगी इसलिए ये छोटे वियोग उसी अंतिम समय का अभ्यास हैं। अपनी तुलना सूर्य से करते हुए वे वादा करते हैं कि प्रेम के पंखों के कारण वे और भी तेजी से लौट आएंगे। वे उसे रोने या आह भरने से मना करते हैं, क्योंकि सच्चे प्रेमी आत्मा से जुड़े रहते हैं और कभी अलग नहीं होते।"]}, "12": {"en": ["\"Song of Myself\" is an iconic free-verse poem by the American poet Walt Whitman, taken from his famous collection \"Leaves of Grass.\" In this poem, the poet celebrates individuality, universal brotherhood, and the deep unity between all human beings.", "Whitman declares that what he assumes, others shall assume too, because every atom belonging to him also belongs to every other person. He observes the simple beauty of nature—especially a spear of summer grass—and invites his soul to rest in harmony with the universe. At the age of thirty-seven and in perfect health, he rejects rigid religious disputes and promises to speak freely about life, nature, and equality until his last breath."], "hi": ["\"Song of Myself\" अमेरिकी कवि वॉल्ट व्हिटमैन की एक प्रसिद्ध मुक्त-छंद कविता है, जो उनके संग्रह \"Leaves of Grass\" से ली गई है। इसमें कवि व्यक्तिगत स्वतंत्रता, विश्व-बंधुत्व और सभी मनुष्यों की आंतरिक एकता का उत्सव मनाते हैं।", "कवि कहते हैं कि जो कुछ उनका है वही हर दूसरे मनुष्य का भी है, क्योंकि हर आत्मा एक ही परमाणुओं से बनी है। वे प्रकृति के साधारण सौंदर्य—जैसे गर्मी की घास की पत्ती—को निहारते हुए जीवन से सामंजस्य बनाने का संदेश देते हैं। सैंतीस वर्ष की उम्र में वे पूर्ण स्वस्थ रहकर जीवन भर प्रेम, समानता और सत्य के गीत गाने का संकल्प लेते हैं।"]}, "13": {"en": ["\"Now the Leaves Are Falling Fast\" is a modernist lyric written by W. H. Auden. Using the image of falling leaves in autumn, the poet reflects on human mortality, loneliness, and the silent frustrations of modern life.", "Auden says that just as leaves fall fast from trees, human lives pass quickly toward death, and the \"whispering neighbours\" (messengers of death) slowly freeze our joy and activity. He laments that people have become cold, selfish, and unfeeling toward one another. Yet the poem ends on a note of quiet hope: white waterfalls bless travelers on their final journey, symbolizing peace, comfort, and eternal rest beyond earthly sorrow."], "hi": ["\"Now the Leaves Are Falling Fast\" डब्ल्यू. एच. ऑडेन की एक आधुनिक कविता है। पतझड़ में तेजी से गिरते पत्तों के प्रतीक द्वारा कवि मानव जीवन की नश्वरता, अकेलेपन और आधुनिक समाज की उदासीनता का चित्रण करते हैं।", "कवि कहते हैं कि जिस तरह पेड़ों से पत्ते तेजी से गिरते हैं, उसी प्रकार मनुष्य भी तेजी से मृत्यु की ओर बढ़ रहा है और लोग आपस में संवेदनहीन तथा स्वार्थी हो गए हैं। अंत में कविता आशा और शांति का संदेश देती है, जहाँ पहाड़ों से गिरते सफेद झरने अंतिम यात्रा पर निकले पथिकों को आशीर्वाद और सुकून प्रदान करते हैं।"]}, "14": {"en": ["\"Ode to Autumn\" is one of the finest romantic odes written by the English poet John Keats. In three rich stanzas, Keats celebrates the beauty, abundance, and gentle music of the autumn season instead of mourning the end of spring.", "In the first stanza, autumn is shown as a close friend of the maturing sun, filling orchards with ripe fruits, vines with sweet grapes, and gardens with blooming flowers. In the second stanza, autumn is personified as a harvester sitting calmly on a granary floor or watching cider press drop by drop. In the final stanza, Keats reminds us that autumn has its own music—the buzzing of gnats, the bleating of lambs, and the singing of crickets and birds—proving every stage of nature has unique beauty."], "hi": ["\"Ode to Autumn\" अंग्रेजी कवि जॉन कीट्स द्वारा रचित एक सर्वश्रेष्ठ रोमांटिक कविता (ओड) है। तीन सुंदर छंदों में कवि शरद ऋतु की समृद्धि, कोमल सुंदरता और उसके अपने संगीत की प्रशंसा करते हैं।", "पहले छंद में शरद ऋतु को सूर्य की घनिष्ठ मित्र बताया गया है जो पेड़ों को मीठे फलों और खेतों को फसलों से भर देती है। दूसरे छंद में उसे एक शांत किसान या श्रमिक के रूप में चित्रित किया गया है। तीसरे छंद में कवि कहते हैं कि केवल वसंत ही नहीं, बल्कि शरद ऋतु का भी अपना मधुर संगीत है—झींगुरों की झंकार, मेमनों की मिमियाहट और पक्षियों का कलरव—जो सिखाता है कि प्रकृति की हर अवस्था अपने आप में सुंदर है।"]}, "15": {"en": ["\"An Epitaph\" is a short, melancholic poem written by Walter de la Mare. Standing near a tombstone, the poet remembers the most beautiful woman who ever lived in the West Country, who now lies buried beneath the grave.", "The poet praises her matchless beauty, yet reflects sorrowfully that physical beauty is temporary and fades with time. Though he loves and remembers her deeply, he wonders who will remember her after he himself passes away. Through these quiet, emotional lines, the poem conveys a deep truth: outward beauty eventually vanishes, and only true love and memory give it fleeting life."], "hi": ["\"An Epitaph\" वाल्टर डी ला मेयर की एक छोटी और भावुक शोक-कविता है। एक कब्र के पास खड़े होकर कवि पश्चिमी देश की एक अत्यंत सुंदर महिला को याद करते हैं, जो अब उस कब्र में दफन है।", "कवि उसकी अनुपम सुंदरता की प्रशंसा करते हैं, लेकिन साथ ही दुख प्रकट करते हैं कि शारीरिक सुंदरता क्षणभंगुर होती है और समय के साथ मिट जाती है। वे सोचते हैं कि जब वे स्वयं नहीं रहेंगे तो उस महिला को कौन याद रखेगा। इस प्रकार यह कविता सिखाती है कि बाहरी रूप-रंग स्थायी नहीं होता, केवल सच्चा प्रेम और स्मृतियाँ ही अमर रहती हैं।"]}, "16": {"en": ["\"The Soldier\" is a famous patriotic war sonnet composed by Rupert Brooke during the First World War. Unlike poems that highlight the horror of war, this poem expresses deep love, gratitude, and pride for one's motherland.", "The poet imagines his own death on a foreign battlefield and says that if he dies there, that corner of a foreign field will become forever England, because his English body is buried in it. He gratefully recalls how England shaped him, giving him air, rivers, sun, flowers, and joyful memories of friends. He believes that after death, his purified heart will return eternal peace and gentleness to his beloved homeland."], "hi": ["\"The Soldier\" रूपर्ट ब्रुक द्वारा प्रथम विश्व युद्ध के दौरान लिखा गया एक प्रसिद्ध देशभक्ति सॉनेट है। इसमें युद्ध के भय के बजाय मातृभूमि के प्रति गहरा प्रेम, गर्व और समर्पण व्यक्त किया गया है।", "कवि कल्पना करते हैं कि यदि वे किसी विदेशी युद्धभूमि में मारे जाएँ, तो धरती का वह छोटा-सा हिस्सा हमेशा के लिए इंग्लैंड बन जाएगा क्योंकि वहाँ एक सच्चा अंग्रेज सैनिक दफन होगा। वे इंग्लैंड की नदियों, हवा, फूलों और मित्रता के प्रति आभार जताते हैं तथा मानते हैं कि मृत्यु के बाद भी उनकी आत्मा अपनी मातृभूमि को शांति और प्रेम लौटाएगी।"]}, "17": {"en": ["\"Macavity: The Mystery Cat\" is a humorous mock-heroic poem written by T. S. Eliot. The poet describes a clever and notorious fictional cat named Macavity, whom he calls the \"Hidden Paw\" and the \"Napoleon of Crime.\"", "Macavity is a master criminal who breaks every law, including the law of gravity, yet never leaves behind any trace or fingerprint. Whenever the police reach the scene of a crime—whether stealing milk, breaking glass, or looting a pantry—Macavity is mysteriously nowhere to be found. He looks thin, tall, and sly, with deeply sunken eyes and dusty whiskers. Through witty humor and lively rhythm, Eliot turns a mischievous cat into an unforgettable comic detective-story villain."], "hi": ["\"Macavity: The Mystery Cat\" टी. एस. एलियट की एक बेहद रोचक और हास्यपूर्ण कविता है। कवि इसमें मैकाविटी नामक एक चालाक और रहस्यमयी बिल्ली का वर्णन करते हैं, जिसे वे \"Hidden Paw\" और \"अपराध का नेपोलियन\" कहते हैं।", "मैकाविटी हर कानून तोड़ती है, यहाँ तक कि गुरुत्वाकर्षण के नियम को भी मात देती है, फिर भी मौके पर कोई सबूत नहीं छोड़ती। जब भी पुलिस अपराध स्थल पर पहुँचती है, मैकाविटी गायब मिलती है। लंबी, पतली और धूर्त आँखों वाली इस बिल्ली के जरिए कवि ने मजेदार व्यंग्य और लय के साथ एक यादगार काल्पनिक खलनायक की तस्वीर खींची है।"]}, "18": {"en": ["\"Fire-Hymn\" is an evocative poem by the Parsi Indian poet Keki N. Daruwalla. The poem reflects on a childhood incident when the poet and his father walked past a burning cremation ghat at night, witnessing the terrifying yet purifying power of fire.", "The poet notices half-burnt limbs left behind in the embers and feels shocked by the carelessness of the fire that sometimes forgets its duty to consume the dead completely. Later, as a Parsi whose religion traditionally leaves the dead at the Tower of Silence, he feels guilty when he has to consign his own newborn child to flames because the nearest Tower was far away. In the end, he swears to forgive fire and never let it forget its sacred responsibility again."], "hi": ["\"Fire-Hymn\" पारसी भारतीय कवि केकी एन. दारूवाला की एक प्रभावशाली कविता है। यह कविता उनके बचपन की एक घटना पर आधारित है जब वे अपने पिता के साथ रात में एक श्मशान घाट से गुजरे और अग्नि की भयानक किंतु पवित्र शक्ति को देखा।", "कवि को अधजले अंगों को देखकर दुख होता है और लगता है कि कभी-कभी आग अपना कर्तव्य भूल जाती है। आगे चलकर पारसी धर्म की परंपरा के विपरीत मजबूरी में उन्हें अपने नवजात शिशु को भी अग्नि को समर्पित करना पड़ा, जिससे वे अपराधबोध से भर गए। अंत में कवि अग्नि को क्षमा करने और उसके प्रति सचेत रहने की प्रतिज्ञा करते हैं।"]}, "19": {"en": ["\"Snake\" is a narrative free-verse poem by D. H. Lawrence. On a hot Sicilian afternoon, the poet goes to his water-trough in pyjamas and sees a golden-brown snake calmly drinking water before him.", "Instinctively, Lawrence admires the snake like a royal guest and waits patiently for his turn. However, the voice of human education tells him that golden snakes in Sicily are venomous and must be killed. Conflicted between natural respect and taught fear, he throws a clumsy log at the snake as it retreats into a dark hole. Immediately, he feels deep regret and shame for his cowardly act, realizing he missed a rare chance to honor one of the noble lords of life."], "hi": ["\"Snake\" डी. एच. लॉरेंस द्वारा लिखित एक विचारपूर्ण कविता है। एक गर्म दोपहर को जब कवि अपने जल-कुंड (water-trough) पर पानी लेने जाते हैं, तो वहाँ एक सुनहरा-भूरा साँप शांत होकर पानी पी रहा होता है।", "कवि स्वाभाविक रूप से उसका सम्मान करते हैं और अपनी बारी की प्रतीक्षा करते हैं। लेकिन समाज और शिक्षा की आवाज उनके मन में डर पैदा करती है कि जहरीले साँप को मार देना चाहिए। अंततः साँप के बिल में लौटते समय वे उस पर एक लकड़ी फेंक देते हैं, और तुरंत अपने इस कायरतापूर्ण काम पर गहरा पछतावा महसूस करते हैं।"]}, "20": {"en": ["\"My Grandmother's House\" is an emotional autobiographical lyric by Kamala Das. In this poem, the poet remembers the warm, unconditional love she received in her grandmother's house during her innocent childhood.", "After her grandmother's death, the house became completely silent, dark, and deserted, with snakes creeping among dusty books. Having grown up and moved far away, Kamala Das longs to return to that peaceful home just to peek through the blind eyes of its windows. Feeling unfulfilled in her adult life, she heartbreakingly notes that she now begs for love at strangers' doors—even in small change—highlighting the irreplaceable comfort of childhood love."], "hi": ["\"My Grandmother's House\" कमला दास द्वारा रचित एक आत्मकथात्मक और मार्मिक कविता है। इसमें कवयित्री अपने बचपन के उस सुनहरे समय को याद करती हैं जब उन्हें दादी के घर में निस्वार्थ और भरपूर प्रेम मिलता था।", "दादी की मृत्यु के बाद वह घर सुनसान, अँधेरा और वीरान हो गया तथा किताबों के बीच साँप रेंगने लगे। बड़े होने और दूर चले जाने के बाद भी कवयित्री उस घर के शांत प्रेम को तरसती हैं। वे दुखी होकर कहती हैं कि आज के जीवन में वे अजनबियों के दरवाजों पर थोड़ा-सा प्यार माँगने को मजबूर हैं, जो बचपन के निस्वार्थ स्नेह की कमी को गहराई से दर्शाता है।"]}, "21": {"hi": ["\"बातचीत\" शीर्षक ललित निबंध आधुनिक हिंदी के प्रसिद्ध साहित्यकार बालकृष्ण भट्ट द्वारा रचित है। इस निबंध में लेखक ने मनुष्य के जीवन में वाक्-शक्ति (बोलने की शक्ति) और बातचीत के महत्व को बहुत ही रोचक ढंग से समझाया है। लेखक कहते हैं कि यदि मनुष्य में बोलने की शक्ति न होती तो यह सृष्टि गूँगी हो जाती और लोग अपने सुख-दुख किसी के साथ बाँट नहीं पाते।", "भट्ट जी बताते हैं कि बातचीत से मन का मैल धुल जाता है और चित्त हल्का व स्वच्छ हो जाता है। एडिसन का मत उद्धृत करते हुए वे कहते हैं कि असल बातचीत सिर्फ दो व्यक्तियों के बीच ही हो सकती है; तीन लोगों के आने से बात में बनावट आ जाती है और चार के होते ही वह केवल औपचारिक राम-रमौवल बन जाती है। अंततः वे बताते हैं कि सबसे उत्तम बातचीत वही है जिसमें मनुष्य स्वयं से (आत्मालाप) संवाद कर सके।"]}, "22": {"hi": ["\"उसने कहा था\" हिंदी साहित्य की एक कालजयी और कर्म-प्रधान कहानी है, जिसके लेखक चंद्रधर शर्मा 'गुलेरी' हैं। यह कहानी शुद्ध प्रेम, त्याग और वचन-पालन की अमर गाथा प्रस्तुत करती है। कहानी की शुरुआत अमृतसर के भीड़भाड़ वाले बाजार से होती है, जहाँ आठ वर्षीय बालक लहना सिंह और एक सिख लड़की के बीच \"तेरी कुड़माई हो गई?\" का निश्छल संवाद होता है।", "पच्चीस वर्ष बाद लहना सिंह प्रथम विश्व युद्ध में फ्रांस के मोर्चे पर जमादार के रूप में तैनात है। वहाँ वह सूबेदारनी के रूप में उसी लड़की को पहचानता है, जो उससे अपने पति और बेटे बोधा सिंह की रक्षा करने का वचन माँगती है। लहना सिंह अपने वचन को निभाते हुए खुद गंभीर रूप से घायल होकर भी दोनों की जान बचा लेता है और अंत में बलिदान दे देता है। यह कहानी सच्चे प्रेम और कर्तव्यनिष्ठा का सर्वश्रेष्ठ उदाहरण है।"]}, "23": {"hi": ["\"संपूर्ण क्रांति\" लोकनायक जयप्रकाश नारायण द्वारा 5 जून 1974 को पटना के गांधी मैदान में दिया गया एक ऐतिहासिक भाषण है। इस भाषण में उन्होंने भ्रष्टाचार, महँगाई, बेरोजगारी और तानाशाही के विरुद्ध देश के युवाओं का आह्वान किया था।", "जयप्रकाश नारायण ने छात्रों से कहा कि वे केवल राजनीतिक परिवर्तन नहीं बल्कि सामाजिक, आर्थिक, नैतिक और शैक्षणिक—अर्थात संपूर्ण क्रांति—के लिए आगे आएँ। उन्होंने स्पष्ट किया कि वे किसी व्यक्ति के खिलाफ नहीं बल्कि गलत व्यवस्था के खिलाफ हैं। अंत में वे युवाओं से अनुशासित रहकर लोकतंत्र की रक्षा करने और निस्वार्थ भाव से देश निर्माण में जुटने की अपील करते हैं।"]}, "24": {"hi": ["\"अर्धनारीश्वर\" राष्ट्रकवि रामधारी सिंह 'दिनकर' द्वारा रचित एक वैचारिक निबंध है। अर्धनारीश्वर का अर्थ है भगवान शिव और पार्वती का संयुक्त रूप—जिसका आधा भाग पुरुष और आधा भाग नारी का है। इस प्रतीक के माध्यम से दिनकर जी स्पष्ट करते हैं कि स्त्री और पुरुष एक-दूसरे के पूरक हैं, न कि एक-दूसरे से छोटे या बड़े।", "लेखक समाज में नारी के प्रति फैले भेदभाव और असमानता की आलोचना करते हैं। वे बताते हैं कि पुरुष में दया, कोमलता और करुणा जैसे नारी गुण होने चाहिए तथा नारी में साहस और कर्मठता जैसे पुरुष गुण। जब दोनों एक-दूसरे के गुणों को अपनाकर समान भागीदारी से जीवन जीते हैं, तभी परिवार और समाज का संतुलित विकास संभव है।"]}, "25": {"hi": ["\"रोज\" सच्चिदानंद हीरानंद वात्स्यायन 'अज्ञेय' द्वारा लिखित एक प्रसिद्ध मनोवैज्ञानिक कहानी है, जिसका पुराना नाम 'गैंग्रीन' था। यह कहानी एक मध्यवर्गीय गृहिणी मालती के नीरस, यांत्रिक और एकाकी जीवन का यथार्थ चित्रण करती है।", "कथावाचक जब चार साल बाद अपनी दूर की बहन मालती से मिलने उसके घर पहुँचता है, तो देखता है कि वह शादी के बाद पहले जैसी चंचल नहीं रही। उसके डॉक्टर पति महेश्वर सुबह अस्पताल चले जाते हैं और शाम को लौटते हैं, और वे रोज गैंग्रीन के मरीजों का इलाज करते हैं। घर में मालती दिन भर अकेली, उदास और मशीन की तरह एक ही ढर्रे पर काम करती रहती है। अंततः यह कहानी समाज में महिलाओं की सीमित और घुटनभरी दिनचर्या को गहरी संवेदना के साथ उजागर करती है।"]}, "26": {"hi": ["\"एक लेख और एक पत्र\" अमर शहीद भगत सिंह की क्रांतिकारी सोच और देशप्रेम को दर्शाने वाली रचना है। इसमें पहला भाग एक लेख ('विद्यार्थी और राजनीति') है और दूसरा भाग सुखदेव के नाम लिखा एक ऐतिहासिक पत्र है।", "लेख में भगत सिंह कहते हैं कि विद्यार्थियों को केवल किताबी पढ़ाई तक सीमित नहीं रहना चाहिए, बल्कि उन्हें देश की राजनीतिक और सामाजिक परिस्थितियों को समझना चाहिए ताकि समय आने पर वे राष्ट्र का नेतृत्व कर सकें। सुखदेव के नाम पत्र में वे आत्महत्या को कायरता बताते हैं और स्पष्ट करते हैं कि एक सच्चे क्रांतिकारी का जीवन देश की आजादी और मानवता की सेवा के लिए समर्पित होता है।"]}, "27": {"hi": ["\"ओ सदानीरा\" जगदीशचंद्र माथुर का एक प्रसिद्ध ललित निबंध है, जो उनकी पुस्तक 'बोलते क्षण' से लिया गया है। इसमें लेखक बिहार की गंडक नदी (सदानीरा), उसके तट पर बसे चंपारण क्षेत्र के इतिहास, संस्कृति और प्राकृतिक सौंदर्य का सजीव वर्णन करते हैं।", "लेखक बताते हैं कि गंडक नदी के किनारे अनेक सभ्यताओं का विकास हुआ है, लेकिन वनों की कटाई के कारण बाढ़ की समस्या बढ़ गई। वे चंपारण में निलहे अंग्रेजों के अत्याचार, महात्मा गाँधी के सत्याग्रह आंदोलन और उनके द्वारा शुरू की गई शिक्षा व्यवस्था का भी उल्लेख करते हैं। यह निबंध प्रकृति-संरक्षण, लोक-संस्कृति और सामाजिक जागरूकता का संदेश देता है।"]}, "28": {"hi": ["\"सिपाही की माँ\" मोहन राकेश द्वारा रचित एक मार्मिक एकांकी है, जो मध्यमवर्गीय परिवार पर युद्ध के दर्दनाक प्रभाव को दर्शाती है। इसका मुख्य पात्र बिशनी है, जिसका इकलौता बेटा मानक द्वितीय विश्व युद्ध में बर्मा के मोर्चे पर गया है।", "बिशनी अपने बेटे की चिट्ठी और घर वापसी की बेसब्री से प्रतीक्षा करती है तथा बेटी मुन्नी के विवाह के लिए चिंतित रहती है। रात में वह स्वप्न देखती है कि मानक घायल अवस्था में लौटकर एक दुश्मन सिपाही को मारने की बात कर रहा है, तब बिशनी कहती है कि वह सिपाही भी किसी माँ का बेटा है। इस एकांकी में लेखक ने एक माँ की ममता और युद्ध की विभीषिका को अत्यंत संवेदनशील ढंग से उजागर किया है।"]}, "29": {"hi": ["\"प्रगीत और समाज\" प्रसिद्ध आलोचक नामवर सिंह का एक आलोचनात्मक निबंध है। इस निबंध में लेखक हिंदी साहित्य में प्रगीत (गीतात्मक कविता) और समाज के संबंध पर गंभीर विचार प्रस्तुत करते हैं।", "नामवर सिंह इस धारणा का खंडन करते हैं कि प्रगीत केवल व्यक्तिगत भावनाओं की अभिव्यक्ति है और उसका समाज से कोई संबंध नहीं होता। वे कबीर, सूर, तुलसी से लेकर मुक्तिबोध और शमशेर तक के उदाहरण देकर सिद्ध करते हैं कि श्रेष्ठ प्रगीतात्मक कविताओं में भी सामाजिक पीड़ा, संघर्ष और जन-जीवन की गूँज गहराई से समाहित होती है।"]}, "30": {"hi": ["\"जूठन\" ओमप्रकाश वाल्मीकि की प्रसिद्ध दलित आत्मकथा का एक अंश है। इसमें लेखक ने भारतीय समाज में व्याप्त जातिगत भेदभाव, छुआछूत और शोषण के अपने कटु व्यक्तिगत अनुभवों को ईमानदारी से प्रस्तुत किया है।", "बचपन में लेखक को स्कूल में झाड़ू लगाने और अपमान सहने के लिए मजबूर किया जाता था। गाँव के उच्च वर्ग के घरों से शादी-विवाह के बाद बची जूठन इकट्ठा करने की पीड़ा उनके आत्मसम्मान को झकझोर देती थी। यह रचना बताती है कि शिक्षा और आत्मसंघर्ष ही सामाजिक अन्याय के विरुद्ध सबसे बड़ी ताकत हैं।"]}, "31": {"hi": ["\"हँसते हुए मेरा अकेलापन\" मलयज (भरतजी श्रीवास्तव) की डायरी के अंशों पर आधारित रचना है। इसमें लेखक ने एक संवेदनशील रचनाकार के मानसिक संघर्ष, अकेलेपन और दैनिक जीवन के यथार्थ को गहराई से दर्ज किया है।", "मलयज बताते हैं कि दुनिया को देखने और शब्दों में ढालने की प्रक्रिया अत्यंत कठिन होती है। हर व्यक्ति अपने भीतर किसी न किसी अकेलेपन को जीता है, लेकिन रचनात्मक सोच उसे नई ऊर्जा और सार्थकता देती है। यह डायरी ईमानदारी से जीने और हर परिस्थिति का सामना करने की प्रेरणा देती है।"]}, "32": {"hi": ["\"तिरिछ\" उदय प्रकाश द्वारा रचित एक प्रसिद्ध उत्तर-आधुनिक कहानी है। 'तिरिछ' एक विषैले छिपकली जैसे जीव को कहा जाता है, जिसे लोक-विश्वास में अत्यंत खतरनाक माना जाता है।", "कहानी में लेखक के पिता को तिरिछ काट लेता है और वे उपचार के लिए शहर जाते हैं, लेकिन आधुनिक शहर की संवेदनहीनता, पुलिस और बैंक कर्मचारियों के अमानवीय व्यवहार के कारण उनकी मृत्यु हो जाती है। इस प्रतीकात्मक कथा के माध्यम से लेखक ने शहरी समाज की क्रूरता और आम आदमी की बेबसी को उजागर किया है।"]}, "33": {"hi": ["\"शिक्षा\" महान दार्शनिक और विचारक जे. कृष्णमूर्ति के एक संभाषण का अंश है। इसमें वे स्पष्ट करते हैं कि वास्तविक शिक्षा का अर्थ केवल नौकरी पाना या परीक्षा पास करना नहीं है, बल्कि संपूर्ण जीवन को समझना है।", "कृष्णमूर्ति कहते हैं कि सच्ची शिक्षा वह है जो मनुष्य को भय, अंधविश्वास और नकल से मुक्त करे। जहाँ भय है, वहाँ सच्चा प्रेम और स्वतंत्रता नहीं हो सकती। इसलिए शिक्षा का मुख्य उद्देश्य बच्चों में स्वतंत्र चिंतन, संवेदनशीलता और रचनात्मकता का विकास करना होना चाहिए।"]}, "34": {"hi": ["\"रस्सी का टुकड़ा\" फ्रांसीसी कथाकार गाइ-डि मोपासाँ की एक यथार्थवादी लघु कहानी है। इसमें होशब्रेन (ओशब्रेन) नामक एक गरीब किसान की कहानी है, जिसे बाजार में एक साधारण-सी रस्सी का टुकड़ा जमीन पर पड़ा मिलता है।", "उसी दिन किसी व्यक्ति का बटुआ गुम हो जाता है और उसका दुश्मन मालाँदे उस पर बटुआ चुराने का झूठा आरोप लगा देता है। बटुआ मिल जाने के बाद भी लोग ओशब्रेन पर से शक नहीं हटाते। अपनी बेगुनाही साबित करने की चिंता में घुल-घुलकर अंततः उसकी मृत्यु हो जाती है। यह कहानी दिखाती है कि झूठी बदनामी और समाज की संवेदनहीनता किसी निर्दोष का जीवन भी समाप्त कर सकती है।"]}, "35": {"hi": ["\"क्लर्क की मौत\" रूसी लेखक अंतोन चेखव की एक प्रसिद्ध व्यंग्यात्मक कहानी है। कहानी का मुख्य पात्र एक साधारण क्लर्क इवान चेरव्याकोव है, जो नाटक देखते समय गलती से एक बड़े अधिकारी जनरल ब्रिजालोव के ऊपर छींक देता है।", "जनरल उसे माफ कर देते हैं, लेकिन चेरव्याकोव के मन में इतना गहरा डर बैठ जाता है कि वह बार-बार माफी माँगने अधिकारी के घर और दफ्तर पहुँच जाता है। अंत में अधिकारी के गुस्से से वह बुरी तरह डरकर घर लौटता है और सोफे पर लेटे-लेटे ही उसके प्राण निकल जाते हैं। यह कहानी नौकरशाही के प्रति अत्यधिक भय और आत्मविश्वास की कमी को उजागर करती है।"]}, "36": {"hi": ["\"पेशगी\" अफ्रीकी लेखक हेनरी लोपेज की एक मानवीय और यथार्थवादी कहानी है। कहानी की मुख्य पात्र कारमेन एक गरीब और ईमानदार घरेलू नौकरानी है, जो अपने छोटे बेटे की देखभाल और परिवार चलाने के लिए बहुत मेहनत करती है।", "अपने बच्चे की तबीयत या जरूरी खर्च के लिए उसे अपने मालिक से पेशगी (एडवांस पैसा) माँगनी पड़ती है। यह कहानी गरीब मजदूरों की विवशता, आत्मसम्मान और उनके संघर्षमय जीवन को बहुत ही सरल और मार्मिक ढंग से प्रस्तुत करती है।"]}, "37": {"hi": ["\"कड़बक\" भक्तिकाल के महान सूफी कवि मलिक मुहम्मद जायसी की अमर रचना 'पद्मावत' से लिया गया है। पहले कड़बक में कवि अपनी शारीरिक कमी (एक आँख और एक कान न होने) को स्वीकार करते हुए कहते हैं कि व्यक्ति की पहचान रूप-रंग से नहीं, बल्कि उसके गुणों से होती है।", "कवि चंद्रमा और आम के वृक्ष के उदाहरण से स्पष्ट करते हैं कि जैसे दाग होने पर भी चंद्रमा जग को उजाला देता है और कोयली होने पर भी आम में मिठास आती है, वैसे ही गुण ही मनुष्य को महान बनाते हैं। दूसरे कड़बक में वे इस प्रेमकथा की रचना का उद्देश्य बताते हुए कहते हैं कि शरीर तो नश्वर है, पर कवि की यश-कीर्ति और रचना संसार में सदा अमर रहती है।"]}, "38": {"hi": ["\"पद\" शीर्षक कविता कृष्णभक्ति धारा के सर्वश्रेष्ठ कवि सूरदास के 'सूरसागर' से संकलित है। पहले पद में माता यशोदा बालकृष्ण को बड़े प्रेम और दुलार से सुबह जगाती हैं—वे कहती हैं कि मुर्गे बोलने लगे हैं, पक्षी चहचहा रहे हैं और कमल खिल उठे हैं।", "दूसरे पद में कवि नंदबाबा की गोद में बैठकर भोजन करते बालकृष्ण का मनोहारी वर्णन करते हैं। कृष्ण कुछ खाते हैं और कुछ धरती पर गिरा देते हैं, तथा उनकी इस बाल-लीला को देखकर माता यशोदा अत्यंत प्रसन्न होती हैं। दोनों पद वात्सल्य रस की अद्भुत झलक प्रस्तुत करते हैं।"]}, "39": {"hi": ["\"पद\" शीर्षक रचना गोस्वामी तुलसीदास द्वारा रचित रामभक्ति काव्य का उत्कृष्ट उदाहरण है। पहले पद में तुलसीदास माता सीता से प्रार्थना करते हैं कि वे उचित अवसर देखकर प्रभु श्रीराम के सामने इस दीन-हीन भक्त का स्मरण करा दें और कृपा प्राप्त करवा दें।", "दूसरे पद में वे स्वयं को अत्यंत दीन, असहाय और संसार के कष्टों से पीड़ित बताते हुए सीधे श्रीराम के द्वार पर खड़े होकर केवल उनकी कृपा और भक्ति की भिक्षा माँगते हैं। दोनों पदों में कवि की गहरी विनयशीलता, आत्मसमर्पण और अटूट राम-भक्ति झलकती है।"]}, "40": {"hi": ["\"छप्पय\" भक्तिकाल के प्रसिद्ध कवि नाभादास की रचना 'भक्तमाल' से लिया गया है। इन छप्पयों में कवि ने भक्त कवि कबीर और सूरदास की महानता व गुणों का निष्पक्ष वर्णन किया है।", "कबीर के बारे में नाभादास लिखते हैं कि उन्होंने बिना किसी पक्षपात के धर्म, जाति और बाहरी आडंबरों से ऊपर उठकर सत्य और भक्ति का मार्ग दिखाया। सूरदास के लिए वे कहते हैं कि उनकी कविता में अद्भुत वाणी-चमत्कार, प्रेम और भक्ति की मधुरता है जिसे सुनकर कोई भी मुग्ध हुए बिना नहीं रह सकता।"]}, "41": {"hi": ["\"कवित्त\" रीतिकाल के वीर रस के अमर कवि भूषण द्वारा रचित है। इन कवित्तों में कवि ने छत्रपति शिवाजी और महाराज छत्रसाल के अदम्य साहस, शौर्य और पराक्रम का ओजस्वी चित्रण किया है।", "भूषण कहते हैं कि जिस तरह जंगल में शेर, बादलों में बिजली और कृष्ण कंस पर भारी पड़ते हैं, उसी प्रकार शिवाजी अन्यायी मुगल सेनाओं पर भारी पड़ते हैं। छत्रसाल की तलवार की तेजी देखकर शत्रु थर-थर काँप उठते हैं। यह कविता स्वाभिमान, वीरता और राष्ट्रीय चेतना की भावना जगाती है।"]}, "42": {"hi": ["\"तुमुल कोलाहल कलह में\" छायावाद के आधार स्तंभ जयशंकर प्रसाद के महाकाव्य 'कामायनी' से संकलित है। इस गीत में श्रद्धा, संसार की अशांति, शोर और दुःख से घिरे मनुष्य के लिए शांति, करुणा और आशा का संदेश देती हैं।", "कवयित्री (श्रद्धा) स्वयं को मलयज की शीतल हवा, चाँदनी की किरण और उजाले की प्रतीक बताती हैं। कवि का मुख्य भाव यह है कि जीवन चाहे जितना भी कठिन और कोलाहल से भरा हो, सच्ची सहानुभूति, प्रेम और धैर्य से मनुष्य को शांति और नई दिशा मिल जाती है।"]}, "43": {"hi": ["\"पुत्र वियोग\" सुभद्रा कुमारी चौहान की एक अत्यंत मार्मिक और करुण कविता है। इसमें एक माँ अपने असमय खोए हुए प्रिय पुत्र की स्मृति में फूट-फूटकर विलाप करती है।", "कवयित्री कहती हैं कि आज चारों ओर खुशियाँ और उत्सव हैं, किंतु उनका घर सूना है क्योंकि उनका लाडला छौना उनसे हमेशा के लिए छिन गया है। उन्होंने उसे ठंड से बचाने और हर सुख देने का प्रयास किया, पर फिर भी वे उसे बचा न सकीं। यह कविता मातृत्व की गहरी पीड़ा और वात्सल्य के सबसे संवेदनशील रूप को व्यक्त करती है।"]}, "44": {"hi": ["\"उषा\" प्रयोगवादी कवि शमशेर बहादुर सिंह की एक सुंदर बिंबधर्मी कविता है। इसमें कवि ने सूर्योदय से ठीक पहले के प्रातःकालीन आकाश के बदलते रंगों और प्राकृतिक सौंदर्य का अनोखा चित्रण किया है।", "कवि सुबह के आसमान की तुलना नीले शंख, राख से लिपे चौके, लाल केसर से धुली काली सिल और नीले जल में झिलमिलाती गौर देह से करते हैं। जैसे ही सूर्योदय होता है, यह सारा जादू टूट जाता है। यह कविता साधारण ग्रामीण प्रतीकों के माध्यम से प्रकृति की दिव्य सुंदरता दिखाती है।"]}, "45": {"hi": ["\"जन-जन का चेहरा एक\" गजानन माधव मुक्तिबोध की एक ओजस्वी और प्रगतिशील कविता है। इसमें कवि स्पष्ट करते हैं कि चाहे कोई भी देश हो—भारत, अमेरिका, एशिया या यूरोप—हर जगह के शोषित और मेहनतकश लोगों की पीड़ा, संघर्ष और चेहरा एक जैसा होता है।", "कवि कहते हैं कि विश्व भर के मजदूरों और आम जनों के भीतर अन्याय के खिलाफ जलने वाली क्रांति की ज्वाला भी एक है। यह कविता विश्व-बंधुत्व, समानता और शोषण के विरुद्ध सामूहिक एकजुटता का सशक्त संदेश देती है।"]}, "46": {"hi": ["\"अधिनायक\" रघुवीर सहाय की एक तीखी व्यंग्यात्मक कविता है, जो भारतीय लोकतंत्र के भीतर पनप रहे सामंती रवैये और आम जनता की बदहाली पर सवाल उठाती है।", "कवि एक गरीब, फटेहाल लड़के 'हरचरना' का उदाहरण देते हैं जो राष्ट्रीय त्योहार पर फटा सुथन्ना पहनकर भी 'जन-गण-मन' गाता है और उस 'अधिनायक' का गुणगान करता है जो वास्तव में केवल अपनी सत्ता और ठाट-बाट में मस्त है। कविता पूछती है कि आजादी के बाद भी आम आदमी की स्थिति क्यों नहीं बदली और असली 'भाग्यविधाता' कौन है।"]}, "47": {"hi": ["\"प्यारे नन्हे बेटे को\" विनोद कुमार शुक्ल की एक संवेदनशील समकालीन कविता है। इसमें एक पिता अपनी नन्ही बेटी से बड़े प्यार से पूछता है कि उसके आसपास लोहा कहाँ-कहाँ है।", "बेटी घर की रोजमर्रा की वस्तुओं—चिमटा, तवा, साइकिल, चाकू—से लोहा ढूँढ़कर बताती है। यहाँ 'लोहा' केवल एक धातु नहीं बल्कि हर मेहनतकश व्यक्ति, किसान, मजदूर और नारी की शक्ति का प्रतीक है। यह कविता श्रम के सम्मान और अगली पीढ़ी में जागरूकता जगाने का सुंदर संदेश देती है।"]}, "48": {"hi": ["\"हार-जीत\" अशोक वाजपेयी द्वारा लिखित एक गद्य-कविता है। इसमें एक ऐसे नगर का वर्णन है जहाँ राजा की सेना के लौटने पर जीत का बड़ा उत्सव मनाया जा रहा है, लेकिन किसी को यह नहीं पता कि युद्ध किससे हुआ और उसमें वास्तव में किसकी हार या जीत हुई।", "सड़क सींचता हुआ एक बूढ़ा मशकवाला जानता है कि सत्ताधारी हमेशा अपनी जीत का ढोल पीटते हैं और असली हार-जीत की चिंता आम नागरिक को होती है। यह कविता अंधभक्ति और बनावटी उत्सवों से ऊपर उठकर सच को परखने की सीख देती है।"]}, "49": {"hi": ["\"गाँव का घर\" ज्ञानेंद्रपति की एक आत्मीय और यथार्थवादी कविता है। इसमें कवि बदलते समय में भारतीय गाँवों की खोती हुई परंपराओं, सादगी और पंचायती मूल्यों के प्रति गहरी चिंता व्यक्त करते हैं।", "कवि याद करते हैं कि पहले गाँव के घरों की चौखटों पर अपनापन, दादी-नानी की कहानियाँ, लोकगीत और आपसी भाईचारा बसता था। आज बिजली, शहरीकरण और आधुनिकता की चकाचौंध में गाँव का वह सरल चेहरा धीरे-धीरे खोता जा रहा है। यह कविता हमें अपनी जड़ों और सांस्कृतिक पहचान को बचाए रखने की प्रेरणा देती है।"]}};
+</script>
+<script id="dig-v26-eb-sum-enh">
+(function(){
+  "use strict";
+  function upgradeCards(){
+    var list = document.getElementById("upSumList");
+    if(!list || !window.__DIG_EB_SUMMARIES) return;
+    var cards = list.querySelectorAll(".up-sum-card");
+    if(!cards.length) return;
+    cards.forEach(function(card, idx){
+      if(card.getAttribute("data-eb-done")) return;
+      var body = card.querySelector(".up-sum-body");
+      if(!body) return;
+      var titleEl = card.querySelector(".up-sum-hd b");
+      var t = titleEl ? titleEl.textContent : "";
+      var eb = window.__DIG_EB_SUMMARIES[idx];
+      if(!eb) return;
+      // Preserve Exam & PYQ Highlights section if present
+      var keepExam = "";
+      body.querySelectorAll(".up-sum-sec").forEach(function(sec){
+        var h4 = sec.querySelector("h4");
+        if(h4 && /exam|pyq/i.test(h4.textContent)) keepExam = sec.outerHTML;
+      });
+      var out = "";
+      if(eb.en && eb.en.length){
+        out += '<div class="eb-sum-block"><span class="eb-sum-badge">&#128221; English Summary (5-Mark Exam Format)</span>';
+        eb.en.forEach(function(p){ out += '<p class="eb-sum-para">' + p.replace(/</g,"&lt;") + '</p>'; });
+        out += '</div>';
+      }
+      if(eb.hi && eb.hi.length){
+        out += '<div class="eb-sum-block"><span class="eb-sum-badge hi">&#128214; ' + (eb.en ? "हिंदी सारांश (सरल अनुवाद)" : "सारांश (5 अंक परीक्षा-उपयोगी प्रारूप)") + '</span>';
+        eb.hi.forEach(function(p){ out += '<p class="eb-sum-para">' + p.replace(/</g,"&lt;") + '</p>'; });
+        out += '</div>';
+      }
+      body.innerHTML = out + keepExam;
+      card.setAttribute("data-eb-done", "1");
+    });
+  }
+  function boot(){
+    upgradeCards();
+    if(window.MutationObserver){
+      var t = null;
+      var obs = new MutationObserver(function(){
+        if(t) return;
+        t = setTimeout(function(){ t = null; upgradeCards(); }, 180);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+    setInterval(upgradeCards, 1500);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
 </script>
