@@ -1,6 +1,92 @@
 <!DOCTYPE html>
 <html lang="hi" data-theme="light" data-fs="2">
 <head>
+<script id="dig-v21-camera-guard">
+(function () {
+  "use strict";
+  // Safe Camera Controller: prevents auto-camera lag & lets any student stop camera in 1 tap!
+  window.__digActiveStreams = window.__digActiveStreams || [];
+  var lastUserGestureAt = 0;
+
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { lastUserGestureAt = Date.now(); }, true);
+  });
+
+  function showCamPill(show) {
+    var p = document.getElementById("digCamStopPill");
+    if (!show) { if (p) p.style.display = "none"; return; }
+    if (!p && document.body) {
+      p = document.createElement("button");
+      p.id = "digCamStopPill";
+      p.type = "button";
+      p.textContent = "\uD83D\uDCF7 Camera ON \u2022 Tap to Stop";
+      p.style.cssText = "position:fixed;top:10px;right:10px;z-index:100005;border:none;border-radius:99px;background:#dc2626;color:#fff;font-size:11.5px;font-weight:800;padding:7px 12px;box-shadow:0 6px 18px rgba(220,38,38,.45);cursor:pointer;";
+      p.addEventListener("click", function () { window.__digStopAllCameras(); });
+      document.body.appendChild(p);
+    }
+    if (p) p.style.display = "inline-flex";
+  }
+
+  window.__digStopAllCameras = function () {
+    var list = window.__digActiveStreams || [];
+    list.forEach(function (st) {
+      try {
+        if (st && st.getTracks) {
+          st.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+        }
+      } catch (e) {}
+    });
+    window.__digActiveStreams = [];
+    try {
+      document.querySelectorAll("video").forEach(function (v) {
+        if (v.srcObject && v.srcObject.getTracks) {
+          v.srcObject.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+          v.srcObject = null;
+        }
+      });
+    } catch (e) {}
+    try {
+      if (typeof window.__stopDigEyeGuard === "function") window.__stopDigEyeGuard();
+    } catch (e) {}
+    showCamPill(false);
+  };
+
+  if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === "function") {
+    var origGUM = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = function (constraints) {
+      var wantsVideo = !!(constraints && constraints.video);
+      if (wantsVideo && (Date.now() - lastUserGestureAt > 15000)) {
+        return Promise.reject(new DOMException("Camera blocked until user taps button", "NotAllowedError"));
+      }
+      return origGUM(constraints).then(function (stream) {
+        if (wantsVideo) {
+          window.__digActiveStreams.push(stream);
+          showCamPill(true);
+          stream.getTracks().forEach(function (t) {
+            t.addEventListener("ended", function () {
+              var anyLive = window.__digActiveStreams.some(function (s) {
+                return s && s.getVideoTracks && s.getVideoTracks().some(function (vt) { return vt.readyState === "live"; });
+              });
+              if (!anyLive) showCamPill(false);
+            });
+          });
+        }
+        return stream;
+      });
+    };
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) window.__digStopAllCameras();
+  });
+  window.addEventListener("pagehide", function () { window.__digStopAllCameras(); });
+
+  try {
+    localStorage.setItem("dig_hand_auto", "0");
+    localStorage.setItem("dig_eg_auto", "0");
+  } catch (e) {}
+})();
+</script>
 <script id="dig-sec-dec">window.__digK=String.fromCharCode(97,54,54,49,52,52,56,49,101,56,101,54,56,49,102,54,55,97,102,49,97,101,101,99,102,97,97,56,55,54,50,98),window.__decD=function(e,r){for(var n=atob(e),o=n.length,t=new Uint8Array(o),d=r.length,a=0;a<o;a++)t[a]=n.charCodeAt(a)^r.charCodeAt(a%d);return JSON.parse(new TextDecoder("utf-8").decode(t))};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3700,6 +3786,77 @@ html[data-dig-design="minimal"] #dpmDrawer {
 .dig-v20-adv-list .dig-adv-pill {
   font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px;
   background: rgba(148,163,184,.22); color: var(--ink2, #5b6685);
+}
+</style>
+<style id="dig-v22-theme-css">
+.dig-v22-theme-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, var(--dig-acc, #4338ca), var(--dig-acc2, #6d28d9)) !important;
+  color: #fff !important; border: none !important;
+  border-radius: 999px !important; padding: 7px 14px !important;
+  font-size: 12px !important; font-weight: 800 !important;
+  cursor: pointer !important; box-shadow: 0 4px 12px rgba(67,56,202,.28) !important;
+  transition: transform .15s ease !important;
+}
+.dig-v22-theme-chip:active { transform: scale(.96) !important; }
+#digV22Fab {
+  position: fixed; right: 14px; bottom: 78px; z-index: 9990;
+  background: linear-gradient(135deg, var(--dig-acc, #4338ca), var(--dig-acc2, #6d28d9));
+  color: #fff; border: 2px solid rgba(255,255,255,.75);
+  border-radius: 999px; padding: 8px 13px;
+  font-size: 12px; font-weight: 800; letter-spacing: .01em;
+  display: inline-flex; align-items: center; gap: 5px;
+  box-shadow: 0 6px 20px rgba(15,23,42,.26);
+  cursor: pointer; user-select: none;
+}
+#digV22Fab:active { transform: scale(.95); }
+#digSettingsOv.open ~ #digV22Fab, #digSettingsOv.show ~ #digV22Fab { opacity: 0; pointer-events: none; }
+</style>
+<style id="dig-v23-pcmb-drawer-css">
+#dpmDrawer {
+  background: var(--bg, #13192b) !important;
+  color: var(--ink, #e5e9f5) !important;
+}
+#dpdBody {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 12px 14px 90px !important;
+}
+.v23-adv-card {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 14px 15px; border-radius: 18px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(148,163,184,.24);
+  color: inherit; text-align: left; cursor: pointer;
+}
+.v23-adv-ic {
+  width: 44px; height: 44px; border-radius: 14px; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 20px;
+  background: linear-gradient(135deg, #2563eb, #14b8a6);
+  color: #fff;
+}
+.v23-adv-tx { flex: 1; min-width: 0; }
+.v23-adv-tx b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+.v23-adv-tx small { display: block; font-size: 11.5px; opacity: .78; margin-top: 2px; line-height: 1.3; }
+.v23-adv-arr { font-size: 18px; opacity: .7; }
+.v23-prog-card {
+  padding: 13px 14px; border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(148,163,184,.22);
+}
+.v23-prog-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 8px; }
+.v23-prog-top b { font-weight: 800; }
+.v23-prog-bar { height: 7px; border-radius: 999px; background: rgba(148,163,184,.22); overflow: hidden; }
+.v23-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--dig-acc, #6366f1), var(--dig-acc2, #7c3aed)); transition: width .25s ease; }
+.v23-custom-row { display: flex; gap: 8px; margin-top: 9px; align-items: center; }
+.v23-custom-in {
+  flex: 1; min-width: 0; border-radius: 12px; padding: 10px 12px;
+  border: 1px solid rgba(148,163,184,.3); background: rgba(15,23,42,.35);
+  color: inherit; font-size: 13px;
+}
+.v23-custom-go {
+  border: none; border-radius: 12px; padding: 10px 18px;
+  background: linear-gradient(135deg, var(--dig-acc, #6366f1), var(--dig-acc2, #7c3aed));
+  color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
 }
 </style>
 </head>
@@ -7762,7 +7919,7 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
         + '</button>';
     }).join("");
 
-    var sizeHtml = [10, 20, 30, 50, "all"].map(function(n){
+    var sizeHtml = [10, 20, 30, 50, 100, "all"].map(function(n){
       var lbl = n === "all" ? "All" : String(n);
       return '<button type="button" class="dpd-sz ' + (setSize === n ? "on" : "") + '" data-dsz="' + n + '">' + lbl + '</button>';
     }).join("");
@@ -7783,9 +7940,35 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
       }
     }
 
+    var activeChObj = (s.chapters || [])[curChIdx] || (s.chapters || [])[0] || {};
+    var activeChTotal = (activeChObj.qs || []).length;
+    var activeChDone = 0;
+    if (palHost) {
+      activeChDone = palHost.querySelectorAll("button.ok, button.bad").length;
+    }
+    var progPct = activeChTotal > 0 ? Math.min(100, Math.round((activeChDone / activeChTotal) * 100)) : 0;
+    var advCardHtml =
+      '<button type="button" class="v23-adv-card" id="v23PcmbAdvBtn">'
+      + '  <span class="v23-adv-ic">&#9889;</span>'
+      + '  <span class="v23-adv-tx"><b>Advanced Features</b><small>Voice &middot; Hand &middot; Study-Gate &middot; EyeGuard</small></span>'
+      + '  <span class="v23-adv-arr">&#8250;</span>'
+      + '</button>';
+    var progHtml =
+      '<div class="v23-prog-card">'
+      + '  <div class="v23-prog-top"><span>This practice set</span><b>' + activeChDone + ' / ' + activeChTotal + ' answered</b></div>'
+      + '  <div class="v23-prog-bar"><div class="v23-prog-fill" style="width:' + progPct + '%"></div></div>'
+      + '</div>';
+    var customHtml =
+      '<div class="v23-custom-row">'
+      + '  <input type="number" min="1" max="500" class="v23-custom-in" id="v23CustomSetIn" placeholder="Custom number">'
+      + '  <button type="button" class="v23-custom-go" id="v23CustomSetBtn">Start</button>'
+      + '</div>';
+
     body.innerHTML =
-      '<div><div class="dpd-sec-lbl">Chapters &mdash; Tap to Switch</div><div class="dpd-ch-list">' + chHtml + '</div></div>'
-      + '<div><div class="dpd-sec-lbl">Practice Set Size</div><div class="dpd-sizes">' + sizeHtml + '</div></div>'
+      advCardHtml
+      + '<div><div class="dpd-sec-lbl">Chapters &mdash; Tap to Switch</div><div class="dpd-ch-list">' + chHtml + '</div></div>'
+      + progHtml
+      + '<div><div class="dpd-sec-lbl">Practice Set &mdash; Choose How Many Questions</div><div class="dpd-sizes">' + sizeHtml + '</div>' + customHtml + '</div>'
       + '<div><div class="dpd-sec-lbl">Actions</div><div class="dpd-grid">'
       + '  <button type="button" class="dpd-act primary" data-dact="home"><b>&#127968; Home</b><small>Dashboard</small></button>'
       + '  <button type="button" class="dpd-act" data-dact="mindmap"><b>&#129504; Mind Map</b><small>Visual Diagram</small></button>'
@@ -7798,6 +7981,31 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
       + '</div></div>'
       + palHtml;
 
+    var v23AdvBtn = $("v23PcmbAdvBtn");
+    if (v23AdvBtn) {
+      v23AdvBtn.onclick = function() {
+        closeDrawer();
+        var natAdv = document.querySelector(".drawer .dig-adv-open, [data-dig-adv-open], #digAdvOpenBtn");
+        if (natAdv) { natAdv.click(); return; }
+        if (typeof window.__openDigAdvHub === "function") { window.__openDigAdvHub(); return; }
+        if (typeof window.__openDigSettings === "function") { window.__openDigSettings("design"); return; }
+        var natDr = document.querySelector(".drawer");
+        if (natDr) natDr.classList.add("open");
+      };
+    }
+    var v23CustomBtn = $("v23CustomSetBtn");
+    if (v23CustomBtn) {
+      v23CustomBtn.onclick = function() {
+        var inp = $("v23CustomSetIn");
+        var n = inp ? parseInt(inp.value, 10) : 0;
+        if (n && n > 0) {
+          setSize = n;
+          startChapterQuiz(curChIdx);
+        } else {
+          startChapterQuiz(curChIdx);
+        }
+      };
+    }
     body.querySelectorAll("[data-dch]").forEach(function(b){
       b.onclick = function(){ startChapterQuiz(parseInt(this.getAttribute("data-dch"), 10)); };
     });
@@ -9956,6 +10164,96 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncPcmbDrawerParity);
   else syncPcmbDrawerParity();
   setInterval(syncPcmbDrawerParity, 900);
+})();
+</script>
+<script id="dig-v22-theme-js">
+(function () {
+  "use strict";
+  function openStudio() {
+    if (typeof window.__openDigSettings === "function") {
+      window.__openDigSettings("design");
+      return;
+    }
+    var ov = document.getElementById("digSettingsOv");
+    if (ov) { ov.classList.add("open"); ov.classList.add("show"); ov.style.display = "flex"; }
+  }
+
+  function injectButtons() {
+    // 1. Native Settings chips inside Home / Drawer (#setChips, #upWSetChips)
+    ["setChips", "upWSetChips"].forEach(function (id) {
+      var box = document.getElementById(id);
+      if (!box || box.querySelector(".dig-v22-theme-chip")) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dig-v22-theme-chip";
+      b.innerHTML = "&#127912; Themes &amp; Styles";
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openStudio();
+      });
+      box.insertBefore(b, box.firstChild);
+    });
+
+    // 2. Quick Themes button inside Drawer panel
+    document.querySelectorAll(".drawer, #dpmDrawer").forEach(function (dr) {
+      if (dr.querySelector(".dig-v22-dr-theme")) return;
+      var host = dr.querySelector(".dig-adv-panel, #dpdBody") || dr;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dig-v22-theme-chip dig-v22-dr-theme";
+      b.style.cssText = "width:calc(100% - 16px);justify-content:center;margin:8px;";
+      b.innerHTML = "&#127912; Change Theme &amp; Style (7 Designs)";
+      b.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openStudio();
+      });
+      if (host.firstChild) host.insertBefore(b, host.firstChild);
+      else host.appendChild(b);
+    });
+
+    // 3. Always-visible quick pill button (1-tap access from anywhere)
+    if (!document.getElementById("digV22Fab")) {
+      var fab = document.createElement("button");
+      fab.id = "digV22Fab";
+      fab.type = "button";
+      fab.title = "Themes & Styles Studio";
+      fab.innerHTML = "&#127912; Theme";
+      fab.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openStudio();
+      });
+      document.body.appendChild(fab);
+    }
+
+    // 4. Long-press / double-click on existing theme toggle opens full Studio
+    ["themeSw", "upThemeBtn", "upWThemeSw"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el._digV22Bound) return;
+      el._digV22Bound = true;
+      el.addEventListener("dblclick", function (ev) { ev.preventDefault(); openStudio(); });
+      el.addEventListener("contextmenu", function (ev) { ev.preventDefault(); openStudio(); });
+    });
+  }
+
+  function boot() {
+    injectButtons();
+    setTimeout(injectButtons, 1200);
+    setTimeout(injectButtons, 3500);
+    if (window.MutationObserver && document.body) {
+      var obsTimer = null;
+      var obs = new MutationObserver(function () {
+        if (obsTimer) return;
+        obsTimer = setTimeout(function () { obsTimer = null; injectButtons(); }, 400);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
 </script>
 </body>
