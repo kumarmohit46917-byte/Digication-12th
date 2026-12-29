@@ -1,4 +1,4 @@
-const CACHE = "digication-class12-mega-v15";
+const CACHE = "digication-class12-mega-v20";
 const ASSETS = [
   "./",
   "./index.html",
