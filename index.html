@@ -4131,6 +4131,23 @@ html[data-theme="light"] #upEnGrmTabs.up-tabs-row button.on{background:linear-gr
 html[data-theme="light"] #upEnGrmBody .grm-rule-list li{background:#f8fafc;color:#1e293b}
 </style>
 
+
+<style id="digPadyaFullReadCss">
+/* Clean hidden scrollbar on #upPadyaTabs */
+#upPadyaTabs{scrollbar-width:none;-ms-overflow-style:none}
+#upPadyaTabs::-webkit-scrollbar{display:none}
+/* Smooth auto-hide header + chapter bar when reading/scrolling down */
+#upPadyaOv .up-top,
+#upPadyaOv #upPadyaTabs{transition:max-height .24s ease,opacity .2s ease,padding .24s ease,border-width .24s ease;overflow:hidden}
+#upPadyaOv.padya-reading .up-top,
+#upPadyaOv.padya-reading #upPadyaTabs{max-height:0 !important;padding-top:0 !important;padding-bottom:0 !important;opacity:0 !important;border-bottom-width:0 !important;pointer-events:none !important}
+#digPadyaShowBarBtn{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:165;display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.88);backdrop-filter:blur(8px);color:#f8fafc;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#upPadyaOv.padya-reading #digPadyaShowBarBtn{display:inline-flex}
+html[data-theme="light"] #digPadyaShowBarBtn{background:rgba(255,255,255,.92);color:#0f172a;border-color:#cbd5e1}
+/* Floating Mic Icon opt-in class */
+#digVoiceFab.fab-allowed{display:inline-flex !important}
+</style>
+
 </head>
 <body>
 
@@ -11230,6 +11247,95 @@ window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" i
     document.addEventListener("DOMContentLoaded", init);
   } else {
     init();
+  }
+})();
+</script>
+
+
+<script id="digPadyaFullReadJs">
+(function(){
+  function syncVoiceFabPref(){
+    var fab = document.getElementById("digVoiceFab");
+    var allow = false;
+    try{ allow = localStorage.getItem("digShowVoiceFab") === "1"; }catch(e){}
+    if(fab){
+      fab.classList.toggle("fab-allowed", allow);
+    }
+    var btns = document.querySelectorAll("[data-dig-fab-sw]");
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle("on", allow);
+      var st = btns[i].querySelector(".dig-fab-state");
+      if(st) st.textContent = allow ? "ON" : "OFF";
+    }
+  }
+  window.syncDigVoiceFabPref = syncVoiceFabPref;
+
+  function injectVoiceFabSetting(){
+    var panels = document.querySelectorAll(".dig-adv-panel, .dig-adv-grid");
+    for(var i=0;i<panels.length;i++){
+      var p = panels[i];
+      if(p.querySelector("[data-dig-fab-sw]")) continue;
+      if(p.classList.contains("dig-adv-grid")){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "dig-adv-btn";
+        b.setAttribute("data-dig-fab-sw", "1");
+        b.innerHTML = '<span class="dig-adv-ic">&#127897;&#65039;</span>'
+          + '<span class="dig-adv-tx"><b>Floating Mic Icon</b><small>Screen par Mic button Show/Hide</small></span>'
+          + '<span class="dig-adv-pill dig-fab-state">OFF</span>';
+        b.addEventListener("click", function(e){
+          e.stopPropagation();
+          var cur = false;
+          try{ cur = localStorage.getItem("digShowVoiceFab") === "1"; }catch(err){}
+          try{ localStorage.setItem("digShowVoiceFab", cur ? "0" : "1"); }catch(err){}
+          syncVoiceFabPref();
+        });
+        p.appendChild(b);
+      }
+    }
+    syncVoiceFabPref();
+  }
+
+  function setupPadyaAutoHide(){
+    var ov = document.getElementById("upPadyaOv");
+    if(!ov) return;
+    if(!document.getElementById("digPadyaShowBarBtn")){
+      var sb = document.createElement("button");
+      sb.type = "button";
+      sb.id = "digPadyaShowBarBtn";
+      sb.innerHTML = "&#9776; Chapters";
+      sb.addEventListener("click", function(){
+        ov.classList.remove("padya-reading");
+      });
+      ov.appendChild(sb);
+    }
+    var body = ov.querySelector(".up-body");
+    if(body && !body.__digPadyaScrollBound){
+      body.__digPadyaScrollBound = true;
+      var lastY = 0;
+      body.addEventListener("scroll", function(){
+        var y = body.scrollTop || 0;
+        if(y > 60 && y > lastY + 8){
+          ov.classList.add("padya-reading");
+        } else if(y < lastY - 12 || y < 30){
+          ov.classList.remove("padya-reading");
+        }
+        lastY = y;
+      }, { passive: true });
+    }
+  }
+
+  function boot(){
+    setupPadyaAutoHide();
+    injectVoiceFabSetting();
+    setTimeout(syncVoiceFabPref, 600);
+    setTimeout(injectVoiceFabSetting, 900);
+    setInterval(syncVoiceFabPref, 2000);
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
   }
 })();
 </script>
