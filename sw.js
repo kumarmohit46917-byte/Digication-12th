@@ -1,4 +1,4 @@
-const CACHE = "digication-class12-mega-v33";
+const CACHE = "digication-class12-mega-v43";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const ASSETS = [
   "./data/chemistry.js",
   "./data/maths.js",
   "./data/numericals.js",
-  "./data/biology.js", "./data/pcmb_notes.js", "./data/videos.js"
+  "./data/biology.js","./data/derivations.js", "./data/pcmb_notes.js", "./data/videos.js"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
