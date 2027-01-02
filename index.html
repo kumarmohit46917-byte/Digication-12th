@@ -10050,7 +10050,7 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
     if (hb && hb.style.display !== "none") hb.style.display = "none";
     injectNativeDrawerSettings();
     injectPcmbDrawerSettings();
-  }, 900);
+  }, 3000);
 })();
 </script>
 <script id="dig-v15-js">
@@ -12324,6 +12324,7 @@ window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" i
     if(!ov.__digV42Obs && typeof MutationObserver !== "undefined"){
       ov.__digV42Obs = true;
       var mo = new MutationObserver(function(){
+        if(!ov.classList.contains("dig-v42-reading")) return;
         var visible = ov.classList.contains("on") || ov.style.display === "flex" || ov.style.display === "block";
         if(!visible) ov.classList.remove("dig-v42-reading");
       });
@@ -13045,13 +13046,13 @@ window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" i
 </script>
 
 <script id="dig-v48-ver-js">
-window.DIG_APP_VERSION = "v50";
+window.DIG_APP_VERSION = "v51";
 (function(){
   try {
     if ("caches" in window) {
       caches.keys().then(function(ks){
         ks.forEach(function(k){
-          if (k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v50") {
+          if (k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v51") {
             caches.delete(k).catch(function(){});
           }
         });
@@ -13096,7 +13097,7 @@ window.DIG_APP_VERSION = "v50";
     if(document.getElementById("digV50Badge") || !document.body) return;
     var el = document.createElement("div");
     el.id = "digV50Badge";
-    el.textContent = "v50";
+    el.textContent = "v51";
     el.style.cssText = "position:fixed;bottom:6px;right:8px;z-index:9990;background:rgba(15,23,42,.62);color:#e2e8f0;font:700 10px/1 system-ui,sans-serif;padding:3px 7px;border-radius:999px;pointer-events:none;";
     document.body.appendChild(el);
   }
