@@ -1,4 +1,4 @@
-const CACHE = "digication-class12-mega-v53";
+const CACHE = "digication-class12-mega-v55";
 const SHELL_ASSETS = [
   "./manifest.json",
   "./icon-192.png",
