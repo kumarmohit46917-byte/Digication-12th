@@ -4129,7 +4129,20 @@ html[data-theme="light"] #dpmDrawer.v57-sp {
 }
 
 #dpmDrawer.v57-sp .v57-chlist {
-  display: grid; gap: 8px;
+  display: grid;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 210, 0.35) transparent;
+}
+#dpmDrawer.v57-sp .v57-chlist::-webkit-scrollbar { width: 5px; }
+#dpmDrawer.v57-sp .v57-chlist::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 210, 0.35);
+  border-radius: 999px;
 }
 #dpmDrawer.v57-sp .v57-ch {
   width: 100%; text-align: left; padding: 12px 14px; border-radius: 13px;
@@ -13015,13 +13028,13 @@ window.DIG_APP_VERSION = "v57";
   try {
     var existing = document.getElementById("digV50Badge");
     if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
-    var curVer = "v62";
+    var curVer = "v63";
     if(localStorage.getItem("dig_last_sw_ver") !== curVer){
       localStorage.setItem("dig_last_sw_ver", curVer);
       if("caches" in window){
         caches.keys().then(function(ks){
           ks.forEach(function(k){
-            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v62"){
+            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v63"){
               caches.delete(k).catch(function(){});
             }
           });
