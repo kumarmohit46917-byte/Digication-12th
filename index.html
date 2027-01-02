@@ -6685,7 +6685,7 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
   function openPcmb(sk, tab){
     curSubj = sk || "physics";
     curTab = tab || "chapters";
-    if($("digPcmbOv")) $("digPcmbOv").classList.add("on");
+    if($("digPcmbOv")){ $("digPcmbOv").setAttribute("data-subj", curSubj); $("digPcmbOv").classList.add("on"); }
     try { history.pushState({ digPcmb: 1 }, ""); } catch(_){}
     applyOverlayFx(curSubj);
     applyHeroFx(curSubj);
@@ -7199,8 +7199,8 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
     if(sb && activeHomeSci){
       ev.preventDefault();
       ev.stopPropagation();
-      if(window.__digOpenPcmbCustom){ window.__digOpenPcmbCustom(activeHomeSci, "mcq"); }
-      else { openPcmb(activeHomeSci, "chapters"); }
+      if(typeof window.__digLaunchPcmbQuiz === "function"){ window.__digLaunchPcmbQuiz(activeHomeSci); }
+      else { openPcmb(activeHomeSci, "quiz"); }
     }
   }, true);
 
@@ -8337,17 +8337,19 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
       ev.preventDefault();
       ev.stopPropagation();
       if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-      openSciTab(sci, "chapters");
+      if(typeof window.__digLaunchPcmbQuiz === "function"){ window.__digLaunchPcmbQuiz(sci); }
+      else { openSciTab(sci, "quiz"); }
       return;
     }
 
-    // Top-left menu button (≡) when Physics/Chemistry/Maths/Biology is selected -> open THAT subject's Chapters (NOT English Side Panel!)
-    var menuBtn = ev.target.closest && ev.target.closest("#upHomeMenuBtn, .menu-btn, [aria-label*='menu' i]");
+    // Top-left menu button (≡) when Physics/Chemistry/Maths/Biology is selected -> open the EXACT English-style Side Panel!
+    var menuBtn = ev.target.closest && ev.target.closest("#upHomeMenuBtn, #dpmMenuBtn, .menu-btn, [aria-label*='menu' i]");
     if(menuBtn){
       ev.preventDefault();
       ev.stopPropagation();
       if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-      openSciTab(sci, "chapters");
+      if(typeof window.__v57OpenPcmbSidePanel === "function"){ window.__v57OpenPcmbSidePanel(sci); }
+      else { openSciTab(sci, "quiz"); }
       return;
     }
   }, true);
@@ -8424,7 +8426,7 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
       mb.setAttribute("aria-label", "Chapters & Menu");
       mb.innerHTML = "&#9776;";
       top.insertBefore(mb, top.firstChild);
-      mb.onclick = openDrawer;
+      mb.onclick = function(){ if(typeof window.__v57OpenPcmbSidePanel === 'function') window.__v57OpenPcmbSidePanel(); else openDrawer(); };
     }
     if(!$("dpmDrawerBg")){
       var bg = document.createElement("div");
@@ -9292,7 +9294,7 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
       ev.preventDefault();
       ev.stopPropagation();
       if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-      openLauncher(sci);
+      if(typeof window.__digLaunchPcmbQuiz === "function"){ window.__digLaunchPcmbQuiz(sci); } else { openLauncher(sci); }
     }
   }, true);
 
@@ -13013,13 +13015,13 @@ window.DIG_APP_VERSION = "v57";
   try {
     var existing = document.getElementById("digV50Badge");
     if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
-    var curVer = "v60";
+    var curVer = "v62";
     if(localStorage.getItem("dig_last_sw_ver") !== curVer){
       localStorage.setItem("dig_last_sw_ver", curVer);
       if("caches" in window){
         caches.keys().then(function(ks){
           ks.forEach(function(k){
-            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v60"){
+            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v62"){
               caches.delete(k).catch(function(){});
             }
           });
@@ -13500,6 +13502,27 @@ window.DIG_APP_VERSION = "v57";
     }
   }
   window.__v57OpenPcmbSidePanel = openPanel;
+
+  // Launch PCMB subject directly into Chapter 1 Quiz (matching English/Hindi flow!)
+  // Side panel stays CLOSED until user manually taps ≡.
+  window.__digLaunchPcmbQuiz = function(sk){
+    var target = (sk === "physics" || sk === "chemistry" || sk === "maths" || sk === "biology") ? sk : "physics";
+    STATE.subj = target;
+    STATE.chIdx = 0;
+    var ov = $("digPcmbOv");
+    if(ov) ov.setAttribute("data-subj", target);
+    var sObj = getRealSubj(target);
+    var ch = sObj && sObj.chapters && sObj.chapters[0];
+    if(ch && Array.isArray(ch.qs) && ch.qs.length && window.__digPcmbMega && typeof window.__digPcmbMega.startQuiz === "function"){
+      var pool = ch.qs.slice(0, 20);
+      if(typeof window.__digPcmbMega.open === "function") window.__digPcmbMega.open(target, "quiz");
+      window.__digPcmbMega.startQuiz(pool, (ch.no || 1) + ". " + ch.title, false, 0);
+      return;
+    }
+    if(window.__digPcmbMega && typeof window.__digPcmbMega.open === "function"){
+      window.__digPcmbMega.open(target, "quiz");
+    }
+  };
 
   // MANUAL ONLY — opens when user taps ≡ (#dpmMenuBtn) inside PCMB overlay,
   // OR taps Home ≡ (#upHomeMenuBtn) while a PCMB subject tab is active!
