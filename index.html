@@ -4258,7 +4258,7 @@ body.dig-boot-ready > .app { visibility: visible; opacity: 1; transition: opacit
 })();
 </script>
 
-<style id="dig-v53-clean-css">
+<style id="dig-v57-panel-css">
 /* Strict Home Screen tile filtering by active subject */
 html[data-active-subj="en"] [data-hi-only="1"],
 html[data-active-subj="en"] #upGoPadyaBtn,
@@ -4272,95 +4272,293 @@ html[data-active-subj="hi"] #upGoCopyNoteBtn {
   display: none !important;
 }
 
-/* Make #dpmDrawer use EXACT native .up-drawer slide-over behavior & z-index */
+/* =====================================================================
+   v57 EXACT PCMB Side Panel (from DIGICATION · PCMB Side Panel.html)
+   Scoped to #dpmDrawer.v57-sp so Hindi/English drawers are untouched!
+   ===================================================================== */
 #dpmDrawerBg {
   position: fixed !important;
   inset: 0 !important;
-  z-index: 9850 !important;
-  background: rgba(8, 12, 24, .58) !important;
+  background: rgba(4, 7, 16, 0.56) !important;
   backdrop-filter: blur(2px) !important;
-  display: none !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+  z-index: 9850 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+  transition: opacity 0.24s ease !important;
 }
 #dpmDrawerBg.on {
-  display: block !important;
   opacity: 1 !important;
+  pointer-events: auto !important;
 }
-#dpmDrawer.up-drawer {
+
+#dpmDrawer.v57-sp {
+  --v57-bg-panel: #12172a;
+  --v57-bg-card: #1d243b;
+  --v57-bg-card-hover: #252e4a;
+  --v57-bg-input: #141a2e;
+  --v57-border: rgba(148, 163, 210, 0.14);
+  --v57-border-strong: rgba(148, 163, 210, 0.28);
+  --v57-text: #f3f5fc;
+  --v57-text-muted: #98a2bd;
+  --v57-text-dim: #6f7a98;
+  --v57-accent: #6d4aff;
+  --v57-accent-2: #8b5cf6;
+  --v57-accent-glow: rgba(109, 74, 255, 0.35);
+  --v57-cyan-border: rgba(20, 184, 166, 0.36);
+  --v57-cyan-bg: rgba(14, 116, 144, 0.16);
+  --v57-watermark: rgba(255, 255, 255, 0.025);
+  --v57-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --v57-toggle-off: #2c344f;
+
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   bottom: 0 !important;
-  height: 100% !important;
   height: 100dvh !important;
-  width: min(88vw, 356px) !important;
+  width: min(90vw, 392px) !important;
+  background: var(--v57-bg-panel) !important;
+  color: var(--v57-text) !important;
+  border-right: 1px solid var(--v57-border-strong) !important;
+  box-shadow: var(--v57-shadow) !important;
   z-index: 9860 !important;
-  background: var(--card) !important;
-  color: var(--ink) !important;
-  border-right: 1px solid var(--line) !important;
   display: flex !important;
   flex-direction: column !important;
-  transform: translateX(-103%) !important;
-  transition: transform .26s cubic-bezier(.3, .7, .2, 1) !important;
+  transform: translateX(-104%) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  overflow: hidden !important;
   visibility: hidden !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Noto Sans Devanagari", sans-serif !important;
 }
-#dpmDrawer.up-drawer.on,
-#dpmDrawer.up-drawer.open {
+html[data-theme="light"] #dpmDrawer.v57-sp {
+  --v57-bg-panel: #f6f8fc;
+  --v57-bg-card: #ffffff;
+  --v57-bg-card-hover: #eef2ff;
+  --v57-bg-input: #eef1f7;
+  --v57-border: rgba(30, 41, 59, 0.12);
+  --v57-border-strong: rgba(30, 41, 59, 0.22);
+  --v57-text: #0f172a;
+  --v57-text-muted: #475569;
+  --v57-text-dim: #64748b;
+  --v57-cyan-bg: rgba(14, 165, 233, 0.1);
+  --v57-cyan-border: rgba(14, 165, 233, 0.35);
+  --v57-watermark: rgba(15, 23, 42, 0.035);
+  --v57-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  --v57-toggle-off: #cbd5e1;
+}
+#dpmDrawer.v57-sp.theme-ocean { --v57-accent: #0284c7; --v57-accent-2: #06b6d4; --v57-accent-glow: rgba(2,132,199,.35); }
+#dpmDrawer.v57-sp.theme-emerald { --v57-accent: #059669; --v57-accent-2: #10b981; --v57-accent-glow: rgba(16,185,129,.32); }
+#dpmDrawer.v57-sp.theme-crimson { --v57-accent: #e11d48; --v57-accent-2: #f97316; --v57-accent-glow: rgba(225,29,72,.32); }
+
+#dpmDrawer.v57-sp.on,
+#dpmDrawer.v57-sp.open {
   transform: translateX(0) !important;
   visibility: visible !important;
 }
-/* Ensure #dpmDrawer inner sections match #upWDrawer cleanly */
-#dpmDrawer.up-drawer .dhead {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 10px !important;
-  padding: 16px 16px 12px !important;
-  border-bottom: 1px solid var(--line) !important;
-  background: var(--card) !important;
-  flex-shrink: 0 !important;
+
+#dpmDrawer.v57-sp .v57-wm {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
 }
-#dpmDrawer.up-drawer .dbody {
-  flex: 1 !important;
-  overflow-y: auto !important;
-  padding: 0 14px 36px !important;
-  background: var(--card) !important;
-  display: block !important;
+#dpmDrawer.v57-sp .v57-wm::before {
+  content: "DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION   DIGICATION";
+  position: absolute; top: -10%; left: -30%; width: 180%; height: 140%;
+  transform: rotate(-28deg); font-size: 16px; font-weight: 800; letter-spacing: 0.25em;
+  line-height: 4.5; color: var(--v57-watermark); word-spacing: 24px; user-select: none;
 }
-#dpmDrawer.up-drawer .dpm-pal-grid-native {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)) !important;
-  gap: 6px !important;
+
+#dpmDrawer.v57-sp .v57-hd {
+  position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 16px 16px 14px; background: var(--v57-bg-panel);
+  border-bottom: 1px solid var(--v57-border); flex-shrink: 0;
 }
-#dpmDrawer.up-drawer .dpm-pal-grid-native button {
-  height: 36px !important;
-  border-radius: 9px !important;
-  border: 1px solid var(--line) !important;
-  background: var(--soft) !important;
-  color: var(--ink) !important;
-  font-size: 12.5px !important;
-  font-weight: 700 !important;
-  cursor: pointer !important;
+#dpmDrawer.v57-sp .v57-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--v57-text); }
+#dpmDrawer.v57-sp .v57-sub { margin: 2px 0 0; font-size: 12px; color: var(--v57-text-muted); font-weight: 500; }
+#dpmDrawer.v57-sp .v57-close {
+  width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--v57-border-strong);
+  background: var(--v57-bg-card); color: var(--v57-text); display: grid; place-items: center;
+  font-size: 19px; cursor: pointer; flex-shrink: 0;
 }
-#dpmDrawer.up-drawer .dpm-pal-grid-native button.cur {
-  background: linear-gradient(135deg, var(--accent, #4338ca), var(--accent2, #6d28d9)) !important;
-  color: #fff !important;
-  border-color: transparent !important;
+
+#dpmDrawer.v57-sp .v57-scroll {
+  position: relative; z-index: 1; flex: 1; overflow-y: auto; padding: 14px 16px 32px;
+  scrollbar-width: thin;
 }
-#dpmDrawer.up-drawer .dpm-pal-grid-native button.ok {
-  background: rgba(16, 185, 129, .22) !important;
-  border-color: #10b981 !important;
-  color: #10b981 !important;
+#dpmDrawer.v57-sp .v57-adv-outer {
+  padding: 10px; border-radius: 18px; border: 1px solid var(--v57-cyan-border);
+  background: linear-gradient(145deg, rgba(16,185,129,.08), rgba(14,165,233,.08)); margin-bottom: 18px;
 }
-#dpmDrawer.up-drawer .dpm-pal-grid-native button.bad {
-  background: rgba(239, 68, 68, .22) !important;
-  border-color: #ef4444 !important;
-  color: #ef4444 !important;
+#dpmDrawer.v57-sp .v57-adv-card {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border-radius: 14px; border: 1px solid var(--v57-cyan-border); background: var(--v57-cyan-bg);
+  color: var(--v57-text); text-align: left; cursor: pointer;
 }
-#dpmDrawer.up-drawer .v53-theme-pill {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
-  color: #fff !important;
-  border-color: transparent !important;
+#dpmDrawer.v57-sp .v57-adv-icon {
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  background: linear-gradient(135deg, #0ea5e9, #06b6d4); display: grid; place-items: center;
+  font-size: 20px; box-shadow: 0 6px 18px rgba(14,165,233,.35);
 }
+#dpmDrawer.v57-sp .v57-adv-tx { flex: 1; min-width: 0; }
+#dpmDrawer.v57-sp .v57-adv-tx b { display: block; font-size: 14.5px; font-weight: 700; color: var(--v57-text); }
+#dpmDrawer.v57-sp .v57-adv-tx small { display: block; font-size: 12px; color: var(--v57-text-muted); margin-top: 3px; }
+#dpmDrawer.v57-sp .v57-sec {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--v57-text-muted); margin: 18px 0 10px;
+}
+
+#dpmDrawer.v57-sp .v57-tabs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
+}
+#dpmDrawer.v57-sp .v57-tab {
+  padding: 8px 4px; border-radius: 11px; border: 1px solid var(--v57-border);
+  background: var(--v57-bg-card); color: var(--v57-text-muted); font-size: 11.5px;
+  font-weight: 700; cursor: pointer; text-align: center;
+}
+#dpmDrawer.v57-sp .v57-tab.active {
+  background: linear-gradient(135deg, var(--v57-accent), var(--v57-accent-2));
+  color: #fff; border-color: transparent; box-shadow: 0 4px 14px var(--v57-accent-glow);
+}
+#dpmDrawer.v57-sp .v57-subj-hd {
+  font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--v57-accent-2); margin: 4px 0 9px; display: flex; justify-content: space-between; align-items: center;
+}
+#dpmDrawer.v57-sp .v57-subj-cnt {
+  font-size: 10.5px; color: var(--v57-text-dim); font-weight: 600; text-transform: none;
+}
+
+#dpmDrawer.v57-sp .v57-chlist {
+  display: grid; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 3px;
+}
+#dpmDrawer.v57-sp .v57-ch {
+  width: 100%; text-align: left; padding: 12px 14px; border-radius: 13px;
+  border: 1px solid var(--v57-border); background: var(--v57-bg-card); color: var(--v57-text);
+  font-size: 13.5px; font-weight: 600; line-height: 1.35; cursor: pointer;
+}
+#dpmDrawer.v57-sp .v57-ch.active {
+  border-color: var(--v57-accent); background: rgba(109, 74, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(109, 74, 255, 0.35);
+}
+#dpmDrawer.v57-sp .v57-ch-meta {
+  display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--v57-text-muted); font-weight: 500;
+}
+#dpmDrawer.v57-sp .v57-pro {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px; border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a, #f59e0b); color: #451a03;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.04em;
+}
+
+#dpmDrawer.v57-sp .v57-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+#dpmDrawer.v57-sp .v57-pill {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--v57-border-strong);
+  background: var(--v57-bg-card); color: var(--v57-text); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+#dpmDrawer.v57-sp .v57-pill.active {
+  background: linear-gradient(135deg, var(--v57-accent), var(--v57-accent-2));
+  color: #fff; border-color: transparent; box-shadow: 0 4px 12px var(--v57-accent-glow);
+}
+#dpmDrawer.v57-sp .v57-pill.themes {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; border-color: transparent;
+}
+
+#dpmDrawer.v57-sp .v57-cust { display: flex; gap: 8px; margin-top: 10px; }
+#dpmDrawer.v57-sp .v57-cust input {
+  flex: 1; min-width: 0; padding: 10px 13px; border-radius: 12px;
+  border: 1px solid var(--v57-border-strong); background: var(--v57-bg-input);
+  color: var(--v57-text); font-size: 13px; outline: none;
+}
+#dpmDrawer.v57-sp .v57-cust button {
+  padding: 10px 18px; border-radius: 12px; border: none;
+  background: linear-gradient(135deg, var(--v57-accent), var(--v57-accent-2));
+  color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+
+#dpmDrawer.v57-sp .v57-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+#dpmDrawer.v57-sp .v57-act {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  padding: 13px 13px 14px; border-radius: 14px; border: 1px solid var(--v57-border);
+  background: var(--v57-bg-card); color: var(--v57-text); text-align: left; cursor: pointer;
+}
+#dpmDrawer.v57-sp .v57-act.active {
+  background: linear-gradient(135deg, var(--v57-accent), var(--v57-accent-2));
+  border-color: transparent; color: #fff; box-shadow: 0 8px 20px var(--v57-accent-glow);
+}
+#dpmDrawer.v57-sp .v57-act.active small { color: rgba(255,255,255,.85); }
+#dpmDrawer.v57-sp .v57-act .ic { font-size: 16px; margin-bottom: 3px; line-height: 1; }
+#dpmDrawer.v57-sp .v57-act b { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+#dpmDrawer.v57-sp .v57-act small { font-size: 11.5px; color: var(--v57-text-muted); line-height: 1.25; }
+
+#dpmDrawer.v57-sp .v57-toggles { display: grid; gap: 9px; }
+#dpmDrawer.v57-sp .v57-trow {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 14px; border-radius: 13px; border: 1px solid var(--v57-border);
+  background: var(--v57-bg-card);
+}
+#dpmDrawer.v57-sp .v57-trow b { display: block; font-size: 13.5px; font-weight: 700; color: var(--v57-text); }
+#dpmDrawer.v57-sp .v57-trow small { display: block; font-size: 11.5px; color: var(--v57-text-muted); margin-top: 2px; }
+#dpmDrawer.v57-sp .v57-sw {
+  position: relative; width: 44px; height: 24px; border-radius: 999px; border: none;
+  background: var(--v57-toggle-off); cursor: pointer; flex-shrink: 0; transition: background 0.2s;
+}
+#dpmDrawer.v57-sp .v57-sw::before {
+  content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; transition: transform 0.2s;
+  box-shadow: 0 2px 5px rgba(0,0,0,.25);
+}
+#dpmDrawer.v57-sp .v57-sw.on {
+  background: linear-gradient(135deg, var(--v57-accent), var(--v57-accent-2));
+}
+#dpmDrawer.v57-sp .v57-sw.on::before { transform: translateX(20px); }
+
+#dpmDrawer.v57-sp .v57-pal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+#dpmDrawer.v57-sp .v57-pnum {
+  aspect-ratio: 1/1; border-radius: 10px; border: 1px solid var(--v57-border-strong);
+  background: var(--v57-bg-card); color: var(--v57-text); font-size: 13px; font-weight: 700;
+  cursor: pointer; display: grid; place-items: center;
+}
+#dpmDrawer.v57-sp .v57-pnum.ok {
+  background: rgba(16,185,129,.2); border-color: rgba(16,185,129,.55); color: #6ee7b7;
+}
+html[data-theme="light"] #dpmDrawer.v57-sp .v57-pnum.ok { color: #047857; }
+#dpmDrawer.v57-sp .v57-pnum.bad {
+  background: rgba(239,68,68,.2); border-color: rgba(239,68,68,.55); color: #fca5a5;
+}
+#dpmDrawer.v57-sp .v57-pnum.cur {
+  background: linear-gradient(135deg, var(--v57-accent), var(--v57-accent-2));
+  color: #fff; border-color: #c4b5fd; box-shadow: 0 0 0 2px rgba(109,74,255,.35);
+}
+
+#dpmDrawer.v57-sp .v57-follow {
+  margin-top: 20px; padding: 14px; border-radius: 16px; border: 1px solid var(--v57-border);
+  background: var(--v57-bg-card); text-align: center;
+}
+#dpmDrawer.v57-sp .v57-follow-lbl {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--v57-text-muted); margin-bottom: 10px;
+}
+#dpmDrawer.v57-sp .v57-soc {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 12px; border-radius: 12px; color: #fff; font-size: 12.5px; font-weight: 700;
+  text-decoration: none;
+}
+#dpmDrawer.v57-sp .v57-soc + .v57-soc { margin-top: 9px; }
+#dpmDrawer.v57-sp .v57-insta { background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6); }
+#dpmDrawer.v57-sp .v57-yt { background: linear-gradient(90deg, #ef4444, #dc2626); }
+
+#v57ThemeModal {
+  position: fixed; inset: 0; background: rgba(4,7,16,.68); backdrop-filter: blur(4px);
+  display: none; place-items: center; padding: 18px; z-index: 9920;
+}
+#v57ThemeModal.open { display: grid; }
+#v57ThemeModal .box {
+  width: min(100%, 360px); background: #12172a; color: #f3f5fc; border: 1px solid rgba(148,163,210,.28);
+  border-radius: 18px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+}
+#v57ThemeModal .swgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+#v57ThemeModal .swbtn {
+  padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(148,163,210,.25);
+  background: #1d243b; color: #f3f5fc; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+}
+#v57ThemeModal .dot { width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0; }
 </style>
 
 </head>
@@ -13063,13 +13261,13 @@ window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" i
 </script>
 
 <script id="dig-v48-ver-js">
-window.DIG_APP_VERSION = "v55";
+window.DIG_APP_VERSION = "v57";
 (function(){
   try {
     if ("caches" in window) {
       caches.keys().then(function(ks){
         ks.forEach(function(k){
-          if (k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v55") {
+          if (k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v57") {
             caches.delete(k).catch(function(){});
           }
         });
@@ -13114,7 +13312,7 @@ window.DIG_APP_VERSION = "v55";
     if(document.getElementById("digV50Badge") || !document.body) return;
     var el = document.createElement("div");
     el.id = "digV50Badge";
-    el.textContent = "v55";
+    el.textContent = "v57";
     el.style.cssText = "position:fixed;bottom:6px;right:8px;z-index:9990;background:rgba(15,23,42,.62);color:#e2e8f0;font:700 10px/1 system-ui,sans-serif;padding:3px 7px;border-radius:999px;pointer-events:none;";
     document.body.appendChild(el);
   }
@@ -13178,7 +13376,7 @@ window.DIG_APP_VERSION = "v55";
 </script>
 
 
-<script id="dig-v53-drawer-exact">
+<script id="dig-v57-drawer-exact">
 (function(){
   "use strict";
   function $(id){ return document.getElementById(id); }
@@ -13187,7 +13385,34 @@ window.DIG_APP_VERSION = "v55";
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
     });
   }
-  function getActiveSubj(){
+
+  var SUBJ_META = {
+    physics:   { tab: "&#9883; Physics", heading: "PHYSICS (CLASS 12)" },
+    chemistry: { tab: "&#129514; Chem",  heading: "CHEMISTRY (CLASS 12)" },
+    maths:     { tab: "&#128208; Maths", heading: "MATHEMATICS (CLASS 12)" },
+    biology:   { tab: "&#129516; Bio",   heading: "BIOLOGY (CLASS 12)" }
+  };
+
+  var STATE = {
+    subj: "physics",
+    chIdx: 0,
+    qType: "All",
+    setSize: 20,
+    activeAction: "home",
+    theme: ""
+  };
+  try { STATE.theme = localStorage.getItem("dig_v57_sp_theme") || ""; } catch(e){}
+
+  function getRealSubj(sk){
+    return {
+      physics: window.PCM_PHYSICS || null,
+      chemistry: window.PCM_CHEMISTRY || null,
+      maths: window.PCM_MATHS || null,
+      biology: window.PCM_BIOLOGY || null
+    }[sk] || null;
+  }
+
+  function detectSubj(){
     var ov = $("digPcmbOv");
     if(ov && ov.getAttribute("data-subj")) return ov.getAttribute("data-subj");
     var t = (($("dpmTitle") && $("dpmTitle").textContent) || "").toLowerCase();
@@ -13196,300 +13421,350 @@ window.DIG_APP_VERSION = "v55";
     if(t.indexOf("bio") >= 0) return "biology";
     return "physics";
   }
-  function getSubjData(sk){
-    return (window.DIG_PCMB && window.DIG_PCMB[sk]) || null;
+
+  function isProUser(){
+    try {
+      if(window.__digCustomAPI && typeof window.__digCustomAPI.isPro === "function"){
+        return !!window.__digCustomAPI.isPro();
+      }
+      var p = JSON.parse(localStorage.getItem("bseb_m_pro_state") || "{}");
+      return !!(p && p.active);
+    } catch(e){ return false; }
   }
-  function isDark(){
-    return document.documentElement.getAttribute("data-theme") === "dark";
+
+  function isChLocked(sk, chIdx){
+    if(isProUser()) return false;
+    // Free first 2 chapters of each subject unless admin unlocks/locks differently
+    try {
+      if(typeof window.__digIsFeatureLocked === "function"){
+        var st = window.__digFeatureLockStatus && window.__digFeatureLockStatus(sk + "_ch" + (chIdx+1));
+        if(st && st.locked) return true;
+      }
+    } catch(e){}
+    return chIdx >= 2;
   }
-  function isSoundOn(){
-    var sw = $("upWSoundSw");
-    return sw ? sw.classList.contains("on") : true;
-  }
-  function isKbOn(){
-    var sw = $("upWKbSw");
-    return sw ? sw.classList.contains("on") : false;
-  }
+
+  function isDark(){ return document.documentElement.getAttribute("data-theme") === "dark"; }
+  function isSoundOn(){ var sw = $("upWSoundSw"); return sw ? sw.classList.contains("on") : true; }
+  function isKbOn(){ var sw = $("upWKbSw"); return sw ? sw.classList.contains("on") : false; }
+
   function closeDr(){
     var bg = $("dpmDrawerBg"), dr = $("dpmDrawer");
     if(bg) bg.classList.remove("on");
     if(dr){ dr.classList.remove("on"); dr.classList.remove("open"); }
   }
+
+  function ensureDom(){
+    var bg = $("dpmDrawerBg");
+    if(!bg){
+      bg = document.createElement("div");
+      bg.id = "dpmDrawerBg";
+      bg.onclick = closeDr;
+      document.body.appendChild(bg);
+    }
+    var dr = $("dpmDrawer");
+    if(!dr){
+      dr = document.createElement("aside");
+      dr.id = "dpmDrawer";
+      dr.setAttribute("aria-label", "DIGICATION PCMB Side Panel");
+      document.body.appendChild(dr);
+    }
+    if(!$("v57ThemeModal")){
+      var tm = document.createElement("div");
+      tm.id = "v57ThemeModal";
+      tm.innerHTML = ''
+        + '<div class="box">'
+        + '  <div style="display:flex;align-items:center;justify-content:space-between">'
+        + '    <h3 style="margin:0;font-size:16px;font-weight:800">&#127912; Themes &amp; Styles</h3>'
+        + '    <button type="button" id="v57CloseTheme" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(148,163,210,.25);background:#1d243b;color:#fff;cursor:pointer">&#10005;</button>'
+        + '  </div>'
+        + '  <div class="swgrid">'
+        + '    <button type="button" class="swbtn" data-v57-th=""><span class="dot" style="background:linear-gradient(135deg,#6d4aff,#8b5cf6)"></span>Indigo Violet</button>'
+        + '    <button type="button" class="swbtn" data-v57-th="theme-ocean"><span class="dot" style="background:linear-gradient(135deg,#0284c7,#06b6d4)"></span>Ocean Cyan</button>'
+        + '    <button type="button" class="swbtn" data-v57-th="theme-emerald"><span class="dot" style="background:linear-gradient(135deg,#059669,#10b981)"></span>Bio Emerald</button>'
+        + '    <button type="button" class="swbtn" data-v57-th="theme-crimson"><span class="dot" style="background:linear-gradient(135deg,#e11d48,#f97316)"></span>Atom Crimson</button>'
+        + '  </div>'
+        + '  <button type="button" id="v57OpenAppStudio" style="margin-top:12px;width:100%;padding:10px;border-radius:12px;border:0;background:linear-gradient(135deg,#6d4aff,#8b5cf6);color:#fff;font-weight:700;cursor:pointer">Open Full App Design Studio</button>'
+        + '</div>';
+      document.body.appendChild(tm);
+      tm.onclick = function(e){ if(e.target === tm) tm.classList.remove("open"); };
+      $("v57CloseTheme").onclick = function(){ tm.classList.remove("open"); };
+      tm.querySelectorAll("[data-v57-th]").forEach(function(b){
+        b.onclick = function(){
+          STATE.theme = b.getAttribute("data-v57-th") || "";
+          try { localStorage.setItem("dig_v57_sp_theme", STATE.theme); } catch(e){}
+          applyThemeClass(dr);
+          tm.classList.remove("open");
+        };
+      });
+      $("v57OpenAppStudio").onclick = function(){
+        tm.classList.remove("open");
+        closeDr();
+        if(typeof window.__openDigSettings === "function") window.__openDigSettings("design");
+      };
+    }
+    return dr;
+  }
+
+  function applyThemeClass(dr){
+    dr.classList.remove("theme-ocean", "theme-emerald", "theme-crimson");
+    if(STATE.theme) dr.classList.add(STATE.theme);
+  }
+
   function triggerTab(dt){
     var btn = document.querySelector('#dpmTabs .dpm-tab[data-dt="' + dt + '"]');
     if(btn) btn.click();
   }
-  function syncVoiceHandPills(){
-    ["voice", "hand"].forEach(function(k){
-      var src = document.querySelector('.drawer .dig-adv-pill[data-dig-state="' + k + '"]');
-      var dst = $("v53Pill_" + k);
-      if(src && dst){
-        dst.textContent = src.textContent;
-        dst.style.background = (src.textContent.trim() === "ON") ? "var(--accent,#4338ca)" : "";
-        dst.style.color = (src.textContent.trim() === "ON") ? "#fff" : "";
-      }
-    });
+
+  function switchOverlaySubject(sk){
+    STATE.subj = sk;
+    STATE.chIdx = 0;
+    if(window.__digPcmbMega && typeof window.__digPcmbMega.open === "function"){
+      window.__digPcmbMega.open(sk, "chapters");
+    }
+    setTimeout(renderPanel, 20);
   }
 
-  function renderExactEnglishStyleDrawer(){
-    var dr = $("dpmDrawer");
-    if(!dr) return;
-    dr.classList.add("up-drawer");
-    dr.classList.remove("drawer"); // use pure native .up-drawer skin!
+  function openAdvHub(){
+    var nat = document.querySelector('#upWDrawer .dig-adv-single-hub, .drawer .dig-adv-single-hub');
+    if(nat){ nat.click(); return; }
+    if(typeof window.__openDigSettings === "function") window.__openDigSettings("features");
+  }
 
-    var sk = getActiveSubj();
-    var sObj = getSubjData(sk);
+  function renderPanel(){
+    var dr = ensureDom();
+    dr.className = "v57-sp" + (dr.classList.contains("on") ? " on open" : "");
+    applyThemeClass(dr);
+
+    var sk = STATE.subj;
+    var sObj = getRealSubj(sk);
     var chs = (sObj && sObj.chapters) || [];
-    var sLabel = (sObj && sObj.name) || (sk.charAt(0).toUpperCase() + sk.slice(1));
-    var hasNum = (sk !== "biology");
-    var curSize = Number(window.__v53SetSize || 20);
-    var curType = window.__v53QType || "all";
+    var meta = SUBJ_META[sk] || SUBJ_META.physics;
 
-    // Build exact native #upWDrawer structure
-    var chHtml = '<button type="button" class="chitem ' + (window.__v53ChIdx === -1 ? "on" : "") + '" data-v53-ch="-1">'
-      + '<span>' + esc(sLabel) + ' All (' + chs.length + ' Chapters)</span></button>';
-    chs.forEach(function(ch, i){
-      chHtml += '<button type="button" class="chitem ' + (window.__v53ChIdx === i ? "on" : "") + '" data-v53-ch="' + i + '">'
-        + '<span>' + (ch.no || (i+1)) + '. ' + esc(ch.title) + ' (' + ((ch.qs||[]).length) + ')</span></button>';
-    });
+    var tabsHtml = ["physics","chemistry","maths","biology"].map(function(k){
+      return '<button type="button" class="v57-tab ' + (sk===k?"active":"") + '" data-v57-subj="' + k + '">' + SUBJ_META[k].tab + '</button>';
+    }).join("");
 
-    // Mirror Question Palette buttons directly as square grid (matching English!)
+    var chHtml = chs.length ? chs.map(function(ch, i){
+      var locked = isChLocked(sk, i);
+      var qCnt = (ch.qs || []).length;
+      return '<button type="button" class="v57-ch ' + (STATE.chIdx===i?"active":"") + '" data-v57-ch="' + i + '">'
+        + '<div>' + (ch.no || (i+1)) + '. ' + esc(ch.title) + '</div>'
+        + '<div class="v57-ch-meta"><span>' + qCnt + ' MCQs</span>' + (locked ? '<span class="v57-pro">&#128274; PRO</span>' : '') + '</div>'
+        + '</button>';
+    }).join("") : '<div style="padding:12px;font-size:12.5px;color:var(--v57-text-muted)">Loading chapters...</div>';
+
+    var qTypes = ["All","Chapter MCQ","Formulas","Numericals","SI Units","Reactions / Diagrams","PYQs"];
+    var qTypeHtml = qTypes.map(function(qt){
+      return '<button type="button" class="v57-pill ' + (STATE.qType===qt?"active":"") + '" data-v57-qt="' + esc(qt) + '">' + esc(qt) + '</button>';
+    }).join("");
+
+    var sizeHtml = '<button type="button" class="v57-pill themes" id="v57ThemesBtn">&#127912; Themes &amp; Styles</button>'
+      + [10,20,30,50,"all"].map(function(sz){
+          var lbl = sz==="all" ? "All" : sz;
+          var act = String(STATE.setSize) === String(sz);
+          return '<button type="button" class="v57-pill ' + (act?"active":"") + '" data-v57-sz="' + sz + '">' + lbl + '</button>';
+        }).join("");
+
+    var actions = [
+      { id:"home", ic:"&#127968;", t:"Home", s:"Dashboard" },
+      { id:"custom", ic:"&#127919;", t:"Custom Hub", s:"Pick Chapters" },
+      { id:"formulas", ic:"&#128216;", t:"Formulas", s:"All Ch Sheets" },
+      { id:"derivations", ic:"&#128220;", t:"Derivations", s:"Important Proofs" },
+      { id:"copynote", ic:"&#128211;", t:"Note (Copy)", s:"Red/Blue Pen" },
+      { id:"longqa", ic:"&#128214;", t:"Long Q&amp;A", s:"5 Marks Q&amp;A" },
+      { id:"shortqa", ic:"&#128218;", t:"Short Q&amp;A", s:"2 Marks Q&amp;A" },
+      { id:"num", ic:"&#129518;", t:"Numericals", s:"Solved Steps" },
+      { id:"flash", ic:"&#128257;", t:"Flashcards", s:"3D Flip + Slides" },
+      { id:"mindmap", ic:"&#129504;", t:"Mind Map", s:"Visual Tree" },
+      { id:"exam", ic:"&#9201;", t:"Exam Mode", s:"15 Min Test" },
+      { id:"restart", ic:"&#8635;", t:"Restart", s:"Reshuffle" }
+    ];
+    if(sk === "biology") actions = actions.filter(function(a){ return a.id !== "num"; });
+
+    var actHtml = actions.map(function(a){
+      return '<button type="button" class="v57-act ' + (STATE.activeAction===a.id?"active":"") + '" data-v57-act="' + a.id + '">'
+        + '<span class="ic">' + a.ic + '</span><b>' + a.t + '</b><small>' + a.s + '</small></button>';
+    }).join("");
+
+    // Real Question Palette mirror
     var palHost = document.querySelector("#digPcmbOv .dpm-pal-host .dpm-pal");
     var palBtns = palHost ? Array.prototype.slice.call(palHost.querySelectorAll("button")) : [];
+    var palCount = palBtns.length || Math.min(Math.max(Number(STATE.setSize)||20, 1), 100);
     var palHtml = "";
     if(palBtns.length){
       palHtml = palBtns.map(function(b, idx){
         var cls = b.classList.contains("cur") ? "cur" : (b.classList.contains("ok") ? "ok" : (b.classList.contains("bad") ? "bad" : ""));
-        return '<button type="button" class="' + cls + '" data-v53-pal="' + idx + '">' + esc(b.textContent || (idx+1)) + '</button>';
+        return '<button type="button" class="v57-pnum ' + cls + '" data-v57-pal="' + idx + '">' + esc(b.textContent || (idx+1)) + '</button>';
       }).join("");
     } else {
-      for(var pn = 1; pn <= 20; pn++){
-        palHtml += '<button type="button" class="' + (pn===1?"cur":"") + '" data-v53-pal-ch="' + (pn-1) + '">' + pn + '</button>';
+      for(var pn=1; pn<=Math.min(palCount, 30); pn++){
+        palHtml += '<button type="button" class="v57-pnum ' + (pn===1?"cur":"") + '" data-v57-palk="' + (pn-1) + '">' + pn + '</button>';
       }
     }
 
-    var typeChips = [
-      { k: "all", lbl: "All" },
-      { k: "mcq", lbl: "Chapter MCQ" },
-      { k: "formulas", lbl: "Formulas" },
-      { k: "deriv", lbl: "Derivations" },
-      { k: "subj", lbl: "Short / Long" }
-    ];
-    if(hasNum) typeChips.splice(3, 0, { k: "num", lbl: "Numericals" });
-
-    var html = ''
-      + '<div class="dhead">'
-      + '  <div class="dt">'
-      + '    <h3>DIGICATION &middot; Side Panel</h3>'
-      + '    <p>' + esc(sLabel) + ' &middot; ' + chs.length + ' Chapters &middot; Select Any Count</p>'
-      + '  </div>'
-      + '  <button class="iconbtn" id="dpdCloseBtn" type="button" aria-label="Close">&#10005;</button>'
+    dr.innerHTML = ''
+      + '<div class="v57-wm" aria-hidden="true"></div>'
+      + '<div class="v57-hd">'
+      + '  <div><h3 class="v57-title">DIGICATION &middot; Side Panel</h3><p class="v57-sub">PCMB &middot; Select Any Chapter &amp; Question Count</p></div>'
+      + '  <button type="button" class="v57-close" id="v57CloseBtn" aria-label="Close Side Panel">&#10005;</button>'
       + '</div>'
-      + '<div class="dbody">'
-      + '  <div class="dig-adv-panel" data-dig-adv="1">'
-      + '    <div class="sect" style="margin-top:12px;color:#0d9488">&#9889; Advanced Features</div>'
-      + '    <div class="dig-adv-grid">'
-      + '      <button type="button" class="dig-adv-btn" data-v53-adv="voice">'
-      + '        <span class="dig-adv-ic">&#127908;</span>'
-      + '        <span class="dig-adv-tx"><b>Voice Control</b><small>बोलकर पूरा ऐप व Quiz चलाएँ</small></span>'
-      + '        <span class="dig-adv-pill" id="v53Pill_voice">OFF</span>'
-      + '      </button>'
-      + '      <button type="button" class="dig-adv-btn" data-v53-adv="hand">'
-      + '        <span class="dig-adv-ic">&#9995;</span>'
-      + '        <span class="dig-adv-tx"><b>Hand Control</b><small>हाथ से कर्सर, क्लिक व स्क्रॉल</small></span>'
-      + '        <span class="dig-adv-pill" id="v53Pill_hand">OFF</span>'
-      + '      </button>'
-      + '    </div>'
-      + '    <button type="button" class="dig-adv-help-trig" data-v53-act="voicehelp">&#10067; Voice Commands देखें (क्या बोलूँ?)</button>'
+      + '<div class="v57-scroll">'
+      + '  <div class="v57-adv-outer"><button type="button" class="v57-adv-card" id="v57AdvBtn">'
+      + '    <span class="v57-adv-icon">&#9889;</span>'
+      + '    <span class="v57-adv-tx"><b>Advanced Features</b><small>Voice &middot; Hand &middot; Study-Gate &middot; EyeGuard</small></span>'
+      + '    <span style="font-size:19px;opacity:.75">&#8250;</span>'
+      + '  </button></div>'
+      + '  <div class="v57-sec">CHAPTER / SECTION &mdash; TAP TO SELECT</div>'
+      + '  <div class="v57-tabs">' + tabsHtml + '</div>'
+      + '  <div class="v57-subj-hd"><span>' + meta.heading + '</span><span class="v57-subj-cnt">' + chs.length + ' Chapters</span></div>'
+      + '  <div class="v57-chlist">' + chHtml + '</div>'
+      + '  <div class="v57-sec">QUESTION TYPE</div>'
+      + '  <div class="v57-pills">' + qTypeHtml + '</div>'
+      + '  <div class="v57-sec">PRACTICE SET SIZE (मनचाहे प्रश्न चुनें)</div>'
+      + '  <div class="v57-pills">' + sizeHtml + '</div>'
+      + '  <form class="v57-cust" id="v57CustForm"><input type="number" id="v57CustInp" min="1" max="200" placeholder="Custom count (e.g. 15, 25, 100)"><button type="submit">Go</button></form>'
+      + '  <div class="v57-sec">ACTIONS</div>'
+      + '  <div class="v57-grid">' + actHtml + '</div>'
+      + '  <div class="v57-sec">APPEARANCE &amp; SOUND</div>'
+      + '  <div class="v57-toggles">'
+      + '    <div class="v57-trow"><div><b>Dark mode</b><small>Night reading</small></div><button type="button" class="v57-sw ' + (isDark()?"on":"") + '" id="v57DarkSw"></button></div>'
+      + '    <div class="v57-trow"><div><b>Sound effects</b><small>Answer chime</small></div><button type="button" class="v57-sw ' + (isSoundOn()?"on":"") + '" id="v57SoundSw"></button></div>'
+      + '    <div class="v57-trow"><div><b>&#9000;&#65039; Keyboard Mode</b><small>Full keyboard shortcuts (?)</small></div><button type="button" class="v57-sw ' + (isKbOn()?"on":"") + '" id="v57KbSw"></button></div>'
       + '  </div>'
-      + '  <div class="sect">Chapter / Section &mdash; tap to select</div>'
-      + '  <div class="chlist" style="max-height:240px;overflow-y:auto">' + chHtml + '</div>'
-      + '  <div class="sect">Question Type</div>'
-      + '  <div class="setchips">' + typeChips.map(function(tc){
-             return '<button type="button" data-v53-qt="' + tc.k + '" class="' + (curType===tc.k?"on":"") + '">' + tc.lbl + '</button>';
-           }).join("") + '</div>'
-      + '  <div class="sect">Practice Set Size (मनचाहे प्रश्न चुनें)</div>'
-      + '  <div class="setchips">'
-      + '    <button type="button" class="v53-theme-pill" data-v53-act="themes">&#127912; Themes &amp; Styles</button>'
-      +      [10, 20, 30, 50, 0].map(function(n){
-               return '<button type="button" data-v53-sz="' + n + '" class="' + (curSize===n?"on":"") + '">' + (n===0?"All":n) + '</button>';
-             }).join("")
-      + '  </div>'
-      + '  <div class="up-cust-row">'
-      + '    <input type="number" id="v53CustomN" min="1" max="500" placeholder="Custom count (e.g. 15, 25, 100)">'
-      + '    <button type="button" id="v53CustomGo">Go</button>'
-      + '  </div>'
-      + '  <div class="sect">Actions</div>'
-      + '  <div class="tiles">'
-      + '    <button class="tile accent" type="button" data-v53-act="home"><span class="ic">&#127968;</span><span>Home</span><span class="sub">Dashboard</span></button>'
-      + '    <button class="tile" type="button" data-v53-act="custom"><span class="ic">&#127919;</span><span>Custom Hub</span><span class="sub">Pick Chapters</span></button>'
-      + '    <button class="tile" type="button" data-v53-act="formulas"><span class="ic">&#128208;</span><span>Formulas</span><span class="sub">Key Facts</span></button>'
-      + '    <button class="tile" type="button" data-v53-act="deriv"><span class="ic">&#128208;</span><span>Derivations</span><span class="sub">Step-by-step</span></button>'
-      + '    <button class="tile" type="button" data-v53-act="flash"><span class="ic">&#128257;</span><span>Flashcards</span><span class="sub">3D Flip + Slides</span></button>'
-      + '    <button class="tile" type="button" data-v53-act="mindmap"><span class="ic">&#129504;</span><span>Mind Map</span><span class="sub">Visual Tree</span></button>'
-      + '    <button class="tile" type="button" data-v53-act="subj"><span class="ic">&#128221;</span><span>Long Q&amp;A</span><span class="sub">Short &amp; Long</span></button>'
-      + (hasNum ? '<button class="tile" type="button" data-v53-act="num"><span class="ic">&#129518;</span><span>Numericals</span><span class="sub">Solved Steps</span></button>' : '')
-      + '    <button class="tile" type="button" data-v53-act="copynote"><span class="ic">&#128211;</span><span>Note (Copy)</span><span class="sub">Red/Blue Pen</span></button>'
-      + '    <button class="tile" type="button" data-v53-act="exam15"><span class="ic">&#9201;</span><span>Exam Mode</span><span class="sub">15 Min Test</span></button>'
-      + '  </div>'
-      + '  <div class="sect">Appearance &amp; Sound</div>'
-      + '  <div class="row"><div><div class="rl">Dark mode</div><div class="rs">Night reading</div></div><button class="switch ' + (isDark()?"on":"") + '" id="v53DarkSw" type="button"><i></i></button></div>'
-      + '  <div class="row"><div><div class="rl">Sound effects</div><div class="rs">Answer chime</div></div><button class="switch ' + (isSoundOn()?"on":"") + '" id="v53SoundSw" type="button"><i></i></button></div>'
-      + '  <div class="row"><div><div class="rl">&#9000;&#65039; Keyboard Mode</div><div class="rs">Full keyboard shortcuts (?)</div></div><button class="switch ' + (isKbOn()?"on":"") + '" id="v53KbSw" type="button"><i></i></button></div>'
-      + '  <div class="sect">Question Palette</div>'
-      + '  <div class="dpm-pal-grid-native">' + palHtml + '</div>'
-      + '  <div class="dig-follow-box" style="margin-top:16px;padding:12px;border-radius:14px;background:var(--accentSoft,#eef2ff);border:1px solid var(--line,#cbd5e1);text-align:center">'
-      + '    <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2,#475569);margin-bottom:8px">Follow Us On</div>'
-      + '    <div style="display:flex;flex-direction:column;gap:7px">'
-      + '      <a href="https://www.instagram.com/manish__kumar_3964/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff;font-weight:800;font-size:12.5px;text-decoration:none">&#128248; Instagram: manish__kumar_3964</a>'
-      + '      <a href="https://www.youtube.com/@MohitKumar-kn5pu" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:10px;background:#dc2626;color:#fff;font-weight:800;font-size:12.5px;text-decoration:none">&#9654;&#65039; YouTube: The Father of Time (@MohitKumar-kn5pu)</a>'
-      + '    </div>'
+      + '  <div class="v57-sec">QUESTION PALETTE (' + (palBtns.length ? "1–"+palBtns.length : "1–"+Math.min(palCount,30)) + ')</div>'
+      + '  <div class="v57-pal">' + palHtml + '</div>'
+      + '  <div class="v57-follow">'
+      + '    <div class="v57-follow-lbl">FOLLOW US ON</div>'
+      + '    <a class="v57-soc v57-insta" href="https://www.instagram.com/manish__kumar_3964/" target="_blank" rel="noopener">&#128248; Instagram: manish__kumar_3964</a>'
+      + '    <a class="v57-soc v57-yt" href="https://www.youtube.com/@MohitKumar-kn5pu" target="_blank" rel="noopener">&#9654;&#65039; YouTube: The Father of Time (@MohitKumar-kn5pu)</a>'
       + '  </div>'
       + '</div>';
 
-    dr.innerHTML = html;
-    syncVoiceHandPills();
+    $("v57CloseBtn").onclick = closeDr;
+    $("v57AdvBtn").onclick = function(){ closeDr(); openAdvHub(); };
+    $("v57ThemesBtn").onclick = function(){ $("v57ThemeModal").classList.add("open"); };
 
-    // Wire Close
-    var cl = $("dpdCloseBtn");
-    if(cl) cl.onclick = closeDr;
+    dr.querySelectorAll("[data-v57-subj]").forEach(function(b){
+      b.onclick = function(){ switchOverlaySubject(b.getAttribute("data-v57-subj")); };
+    });
 
-    // Wire Chapters
-    dr.querySelectorAll("[data-v53-ch]").forEach(function(btn){
-      btn.onclick = function(){
-        var ci = parseInt(btn.getAttribute("data-v53-ch"), 10);
-        window.__v53ChIdx = ci;
+    dr.querySelectorAll("[data-v57-ch]").forEach(function(b){
+      b.onclick = function(){
+        var ci = parseInt(b.getAttribute("data-v57-ch"), 10);
+        STATE.chIdx = ci;
         closeDr();
-        if(ci < 0){ triggerTab("chapters"); return; }
         triggerTab("chapters");
         setTimeout(function(){
           var rows = document.querySelectorAll("#digPcmbOv .dpm-ch-row");
           if(rows && rows[ci]) rows[ci].click();
-        }, 40);
+        }, 45);
       };
     });
 
-    // Wire Question Type chips
-    dr.querySelectorAll("[data-v53-qt]").forEach(function(btn){
-      btn.onclick = function(){
-        var qt = btn.getAttribute("data-v53-qt");
-        window.__v53QType = qt;
+    dr.querySelectorAll("[data-v57-qt]").forEach(function(b){
+      b.onclick = function(){
+        STATE.qType = b.getAttribute("data-v57-qt");
         closeDr();
-        if(qt === "all" || qt === "mcq") triggerTab("chapters");
-        else if(qt === "deriv" && typeof window.__digOpenDerivViewer === "function") window.__digOpenDerivViewer(sk);
-        else triggerTab(qt);
+        if(STATE.qType === "Formulas" || STATE.qType === "SI Units") triggerTab("formulas");
+        else if(STATE.qType === "Numericals" && sk !== "biology") triggerTab("num");
+        else triggerTab("chapters");
       };
     });
 
-    // Wire Set Size chips
-    dr.querySelectorAll("[data-v53-sz]").forEach(function(btn){
-      btn.onclick = function(){
-        window.__v53SetSize = parseInt(btn.getAttribute("data-v53-sz"), 10);
-        dr.querySelectorAll("[data-v53-sz]").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    dr.querySelectorAll("[data-v57-sz]").forEach(function(b){
+      b.onclick = function(){
+        var v = b.getAttribute("data-v57-sz");
+        STATE.setSize = v === "all" ? "all" : parseInt(v, 10);
+        dr.querySelectorAll("[data-v57-sz]").forEach(function(x){ x.classList.toggle("active", x===b); });
       };
     });
 
-    // Wire Custom Count Go
-    var cGo = $("v53CustomGo");
-    if(cGo) cGo.onclick = function(){
-      var n = parseInt(($("v53CustomN") && $("v53CustomN").value) || "20", 10);
-      if(n > 0) window.__v53SetSize = n;
-      closeDr();
-      if(typeof window.__digOpenPcmbCustom === "function") window.__digOpenPcmbCustom(sk);
+    $("v57CustForm").onsubmit = function(e){
+      e.preventDefault();
+      var n = parseInt(($("v57CustInp") && $("v57CustInp").value) || "20", 10);
+      if(n >= 1 && n <= 200){
+        STATE.setSize = n;
+        closeDr();
+        if(typeof window.__digOpenPcmbCustom === "function") window.__digOpenPcmbCustom(sk);
+      }
     };
 
-    // Wire Actions tiles
-    dr.querySelectorAll("[data-v53-act]").forEach(function(btn){
-      btn.onclick = function(){
-        var a = btn.getAttribute("data-v53-act");
+    dr.querySelectorAll("[data-v57-act]").forEach(function(b){
+      b.onclick = function(){
+        var a = b.getAttribute("data-v57-act");
+        STATE.activeAction = a;
         closeDr();
-        if(a === "home"){
-          var cb = $("dpmCloseBtn");
-          if(cb) cb.click();
-        } else if(a === "themes"){
-          if(typeof window.__openDigSettings === "function") window.__openDigSettings("design");
-        } else if(a === "voicehelp"){
-          var vh = document.querySelector('[data-dig-open-help="1"]');
-          if(vh) vh.click();
-        } else if(a === "custom"){
-          if(typeof window.__digOpenPcmbCustom === "function") window.__digOpenPcmbCustom(sk);
-        } else if(a === "deriv"){
-          if(typeof window.__digOpenDerivViewer === "function") window.__digOpenDerivViewer(sk);
-          else triggerTab("formulas");
-        } else if(a === "copynote"){
-          if(typeof window.__digOpenCopyNote === "function") window.__digOpenCopyNote(sk);
-        } else if(a === "exam15"){
+        if(a === "home"){ var cb = $("dpmCloseBtn"); if(cb) cb.click(); }
+        else if(a === "custom" && typeof window.__digOpenPcmbCustom === "function") window.__digOpenPcmbCustom(sk);
+        else if(a === "derivations" && typeof window.__digOpenDerivViewer === "function") window.__digOpenDerivViewer(sk);
+        else if(a === "copynote" && typeof window.__digOpenCopyNote === "function") window.__digOpenCopyNote(sk);
+        else if(a === "longqa" || a === "shortqa") triggerTab("subj");
+        else if(a === "exam"){
           var eb = document.querySelector("#digPcmbOv .dpm-exam-btn, [data-dt='exam15']");
           if(eb) eb.click();
           else if(typeof window.__digOpenPcmbCustom === "function") window.__digOpenPcmbCustom(sk);
-        } else {
-          triggerTab(a);
         }
+        else if(a === "restart"){
+          triggerTab("chapters");
+          setTimeout(function(){
+            var rows = document.querySelectorAll("#digPcmbOv .dpm-ch-row");
+            if(rows && rows[STATE.chIdx]) rows[STATE.chIdx].click();
+          }, 45);
+        }
+        else triggerTab(a);
       };
     });
 
-    // Wire Advanced Voice/Hand toggles
-    dr.querySelectorAll("[data-v53-adv]").forEach(function(btn){
-      btn.onclick = function(){
-        var k = btn.getAttribute("data-v53-adv");
-        var nat = document.querySelector('.drawer .dig-adv-btn[data-dig-toggle="' + k + '"]');
-        if(nat) nat.click();
-        setTimeout(syncVoiceHandPills, 150);
-      };
-    });
+    $("v57DarkSw").onclick = function(){ var n = $("upWThemeSw"); if(n) n.click(); this.classList.toggle("on", isDark()); };
+    $("v57SoundSw").onclick = function(){ var n = $("upWSoundSw"); if(n) n.click(); this.classList.toggle("on", isSoundOn()); };
+    $("v57KbSw").onclick = function(){ var n = $("upWKbSw"); if(n) n.click(); this.classList.toggle("on", isKbOn()); };
 
-    // Wire Appearance & Sound toggles (delegate to native #upWThemeSw / #upWSoundSw / #upWKbSw)
-    var dSw = $("v53DarkSw");
-    if(dSw) dSw.onclick = function(){ var n = $("upWThemeSw"); if(n) n.click(); dSw.classList.toggle("on", isDark()); };
-    var sSw = $("v53SoundSw");
-    if(sSw) sSw.onclick = function(){ var n = $("upWSoundSw"); if(n) n.click(); sSw.classList.toggle("on", isSoundOn()); };
-    var kSw = $("v53KbSw");
-    if(kSw) kSw.onclick = function(){ var n = $("upWKbSw"); if(n) n.click(); kSw.classList.toggle("on", isKbOn()); };
-
-    // Wire Question Palette
-    dr.querySelectorAll("[data-v53-pal]").forEach(function(b){
+    dr.querySelectorAll("[data-v57-pal]").forEach(function(b){
       b.onclick = function(){
-        var pi = parseInt(b.getAttribute("data-v53-pal"), 10);
+        var pi = parseInt(b.getAttribute("data-v57-pal"), 10);
         var hostBtns = document.querySelectorAll("#digPcmbOv .dpm-pal-host .dpm-pal button");
         closeDr();
         if(hostBtns[pi]) hostBtns[pi].click();
       };
     });
-    dr.querySelectorAll("[data-v53-pal-ch]").forEach(function(b){
+    dr.querySelectorAll("[data-v57-palk]").forEach(function(b){
       b.onclick = function(){
-        var ci = parseInt(b.getAttribute("data-v53-pal-ch"), 10);
+        var ci = parseInt(b.getAttribute("data-v57-palk"), 10);
         closeDr();
         triggerTab("chapters");
         setTimeout(function(){
           var rows = document.querySelectorAll("#digPcmbOv .dpm-ch-row");
           if(rows && rows[ci]) rows[ci].click();
-        }, 40);
+        }, 45);
       };
     });
   }
 
-  function openPcmbSidePanelNow(){
-    renderExactEnglishStyleDrawer();
-    var bg = $("dpmDrawerBg"), dr = $("dpmDrawer");
-    if(bg) bg.classList.add("on");
-    if(dr){ dr.classList.add("on"); dr.classList.add("open"); }
+  function openPanel(){
+    STATE.subj = detectSubj();
+    var dr = ensureDom();
+    dr.classList.add("on", "open");
+    $("dpmDrawerBg").classList.add("on");
+    renderPanel();
   }
-  window.__v54OpenPcmbSidePanel = openPcmbSidePanelNow;
+  window.__v57OpenPcmbSidePanel = openPanel;
 
-  // Intercept #dpmMenuBtn click so it ALWAYS renders our exact English-style drawer!
+  // MANUAL ONLY — opens ONLY when user taps ≡ (#dpmMenuBtn)!
   document.addEventListener("click", function(ev){
     var mb = ev.target && ev.target.closest && ev.target.closest("#dpmMenuBtn");
     if(!mb) return;
-    setTimeout(openPcmbSidePanelNow, 0);
+    ev.preventDefault();
+    ev.stopPropagation();
+    if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    openPanel();
   }, true);
 
-  /* v55: Side Panel opens ONLY when user taps the ≡ menu button (no auto-open) */
-
-  // Also upgrade error bar to show column number if an error ever happens
-  window.addEventListener("error", function(e){
-    var b = $("digV50Err");
-    if(b && e && e.colno && b.textContent.indexOf(":C") === -1){
-      b.textContent = b.textContent + ":C" + e.colno;
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      closeDr();
+      var tm = $("v57ThemeModal");
+      if(tm) tm.classList.remove("open");
     }
   });
 })();
