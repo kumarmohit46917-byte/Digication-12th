@@ -3648,272 +3648,9 @@ html[data-dig-design="brutal"] .dig-v15-card {
 }
 .dig-sum-para:last-child { margin-bottom: 4px; }
 </style>
-<style id="dig-v20-drawer-parity">
-/* =========================================================
-   DIGICATION v20 — Exact Side Panel Parity
-   Makes Physics, Chemistry, Maths & Biology (#dpmDrawer)
-   look and feel 100% identical to Hindi & English (.drawer)
-   ========================================================= */
-#dpmDrawer {
-  width: min(88vw, 356px);
-  background: var(--card, #ffffff);
-  color: var(--ink, #1a2233);
-  border-right: 1px solid var(--line, #dde3f0);
-  box-shadow: 8px 0 30px rgba(0, 0, 0, .22);
-  display: flex;
-  flex-direction: column;
-  transition: transform .28s cubic-bezier(.3, .9, .3, 1);
-}
-html[data-dig-design="glass"] #dpmDrawer {
-  background: var(--dig-glass-card, rgba(255,255,255,.58));
-  backdrop-filter: blur(var(--dig-blur, 18px)) saturate(185%);
-  -webkit-backdrop-filter: blur(var(--dig-blur, 18px)) saturate(185%);
-  border-right: 1px solid var(--dig-glass-line, rgba(255,255,255,.6));
-}
-html[data-dig-design="brutal"] #dpmDrawer {
-  border-right: 3px solid var(--ink, #0f172a);
-  box-shadow: 6px 0 0 var(--ink, #0f172a);
-}
-html[data-dig-design="minimal"] #dpmDrawer {
-  box-shadow: none;
-  border-right: 1px solid var(--line, #dde3f0);
-}
-
-#dpmDrawer .dpd-hd {
-  padding: 14px 14px 12px 16px;
-  border-bottom: 1px solid var(--line, #dde3f0);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: transparent;
-  color: var(--ink, #1a2233);
-}
-#dpmDrawer .dpd-hd b {
-  display: block;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.25;
-  color: var(--ink, #1a2233);
-}
-#dpmDrawer .dpd-hd small {
-  display: block;
-  font-size: 12px;
-  color: var(--ink2, #5b6685);
-  margin-top: 2px;
-}
-#dpmDrawer .dpd-close {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  border: 1px solid var(--line, #dde3f0);
-  background: var(--soft, #f5f7fc);
-  color: var(--ink, #1a2233);
-  font-size: 20px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-#dpmDrawer .dpd-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 12px 24px;
-  background: transparent;
-}
-/* Match native .sect headings inside PCMB drawer */
-#dpmDrawer .dpd-sect,
-#dpmDrawer .dpd-body h4,
-#dpmDrawer .dpd-body .sect {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .6px;
-  color: var(--accent, #4338ca);
-  margin: 14px 4px 8px;
-}
-/* Match native chapter list buttons inside PCMB drawer */
-#dpmDrawer .dpd-ch,
-#dpmDrawer .dpd-ch-btn,
-#dpmDrawer .dpd-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 11px;
-  margin-bottom: 6px;
-  border-radius: 13px;
-  border: 1px solid var(--line, #dde3f0);
-  background: var(--soft, #f5f7fc);
-  color: var(--ink, #1a2233);
-  font-size: 13px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color .15s ease, background .15s ease;
-}
-#dpmDrawer .dpd-ch.on,
-#dpmDrawer .dpd-ch.active,
-#dpmDrawer .dpd-ch-btn.on,
-#dpmDrawer .dpd-ch-btn.active {
-  background: var(--accentSoft, rgba(67,56,202,.12));
-  border-color: var(--accent, #4338ca);
-  color: var(--accent, #4338ca);
-}
-/* Match native drawer action cards inside PCMB drawer */
-#dpmDrawer .dpd-mode-btn,
-#dpmDrawer .dpd-act-btn {
-  border-radius: 12px;
-  border: 1px solid var(--line, #dde3f0);
-  background: var(--soft, #f5f7fc);
-  color: var(--ink, #1a2233);
-  font-weight: 700;
-}
-#dpmDrawer .dpd-mode-btn.on,
-#dpmDrawer .dpd-act-btn.on {
-  background: var(--accent, #4338ca);
-  color: #fff;
-  border-color: transparent;
-}
-/* Match native Advanced Features grid & Voice/Hand pills inside PCMB drawer */
-.dig-v20-adv-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-top: 6px;
-}
-.dig-v20-adv-list .dig-adv-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 11px;
-  border-radius: 13px;
-  border: 1px solid var(--line, #dde3f0);
-  background: var(--soft, #f5f7fc);
-  color: var(--ink, #1a2233);
-  text-align: left;
-  cursor: pointer;
-}
-.dig-v20-adv-list .dig-adv-ic { font-size: 18px; line-height: 1; }
-.dig-v20-adv-list .dig-adv-tx { flex: 1; display: flex; flex-direction: column; gap: 1px; }
-.dig-v20-adv-list .dig-adv-tx b { font-size: 13px; font-weight: 800; }
-.dig-v20-adv-list .dig-adv-tx small { font-size: 10.5px; color: var(--ink2, #5b6685); }
-.dig-v20-adv-list .dig-adv-pill {
-  font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px;
-  background: rgba(148,163,184,.22); color: var(--ink2, #5b6685);
-}
-</style>
-<style id="dig-v23-pcmb-drawer-css">
-#dpmDrawer {
-  background: var(--bg, #13192b) !important;
-  color: var(--ink, #e5e9f5) !important;
-}
-#dpdBody {
-  display: flex; flex-direction: column; gap: 14px;
-  padding: 12px 14px 90px !important;
-}
-.v23-adv-card {
-  width: 100%; display: flex; align-items: center; gap: 12px;
-  padding: 14px 15px; border-radius: 18px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(148,163,184,.24);
-  color: inherit; text-align: left; cursor: pointer;
-}
-.v23-adv-ic {
-  width: 44px; height: 44px; border-radius: 14px; flex: 0 0 auto;
-  display: grid; place-items: center; font-size: 20px;
-  background: linear-gradient(135deg, #2563eb, #14b8a6);
-  color: #fff;
-}
-.v23-adv-tx { flex: 1; min-width: 0; }
-.v23-adv-tx b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.25; }
-.v23-adv-tx small { display: block; font-size: 11.5px; opacity: .78; margin-top: 2px; line-height: 1.3; }
-.v23-adv-arr { font-size: 18px; opacity: .7; }
-.v23-prog-card {
-  padding: 13px 14px; border-radius: 16px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(148,163,184,.22);
-}
-.v23-prog-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 8px; }
-.v23-prog-top b { font-weight: 800; }
-.v23-prog-bar { height: 7px; border-radius: 999px; background: rgba(148,163,184,.22); overflow: hidden; }
-.v23-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--dig-acc, #6366f1), var(--dig-acc2, #7c3aed)); transition: width .25s ease; }
-.v23-custom-row { display: flex; gap: 8px; margin-top: 9px; align-items: center; }
-.v23-custom-in {
-  flex: 1; min-width: 0; border-radius: 12px; padding: 10px 12px;
-  border: 1px solid rgba(148,163,184,.3); background: rgba(15,23,42,.35);
-  color: inherit; font-size: 13px;
-}
-.v23-custom-go {
-  border: none; border-radius: 12px; padding: 10px 18px;
-  background: linear-gradient(135deg, var(--dig-acc, #6366f1), var(--dig-acc2, #7c3aed));
-  color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
-}
-</style>
-<style id="dig-v24-exact-drawer-css">
-/* Make PCMB #dpmDrawer use the EXACT native Hindi/English .drawer visual skin */
-#dpmDrawer {
-  background: var(--card) !important;
-  border-right: 1px solid var(--line) !important;
-  width: min(88vw, 356px) !important;
-}
-#dpmDrawer .dpd-hd {
-  display: flex !important; align-items: center !important; justify-content: space-between !important;
-  padding: 16px 16px 12px !important;
-  border-bottom: 1px solid var(--line) !important;
-  background: var(--card) !important;
-}
-#dpmDrawer .dpd-hd b { font-size: 16px !important; font-weight: 800 !important; color: var(--ink) !important; display: block !important; }
-#dpmDrawer .dpd-hd small { font-size: 12px !important; color: var(--ink2) !important; display: block !important; margin-top: 2px !important; }
-#dpmDrawer .dpd-body {
-  padding: 0 14px 96px !important;
-  display: block !important;
-}
-#dpmDrawer .v24-adv-wrap {
-  margin: 12px 0 8px;
-  padding: 10px;
-  border-radius: 18px;
-  border: 1.5px solid rgba(13,148,136,.35);
-  background: rgba(13,148,136,.04);
-}
-#dpmDrawer .v24-adv-card {
-  width: 100%; display: flex; align-items: center; gap: 12px;
-  padding: 13px 14px; border-radius: 14px;
-  background: var(--soft); border: 1px solid var(--line);
-  color: var(--ink); text-align: left; cursor: pointer;
-}
-#dpmDrawer .v24-adv-ic {
-  width: 44px; height: 44px; border-radius: 13px; flex: 0 0 auto;
-  display: grid; place-items: center; font-size: 20px;
-  background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff;
-}
-#dpmDrawer .v24-adv-tx { flex: 1; min-width: 0; }
-#dpmDrawer .v24-adv-tx b { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); }
-#dpmDrawer .v24-adv-tx small { display: block; font-size: 11.5px; color: var(--ink2); margin-top: 2px; line-height: 1.3; }
-#dpmDrawer .v24-ch-num {
-  width: 28px; height: 28px; border-radius: 8px; flex: 0 0 auto;
-  display: grid; place-items: center; font-size: 12px; font-weight: 800;
-  background: rgba(148,163,184,.18); color: var(--ink);
-}
-#dpmDrawer .chitem.on {
-  background: linear-gradient(135deg, var(--accent, #4f46e5), var(--accent2, #7c3aed)) !important;
-  border-color: transparent !important;
-  color: #fff !important;
-}
-#dpmDrawer .chitem.on .v24-ch-num {
-  background: rgba(255,255,255,.22) !important;
-  color: #fff !important;
-}
-#dpmDrawer .chitem.on small { color: rgba(255,255,255,.86) !important; }
-#dpmDrawer .chitem b { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; }
-#dpmDrawer .chitem small { display: block; font-size: 11.5px; color: var(--ink2); margin-top: 2px; }
-#dpmDrawer .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-#dpmDrawer .tiles .tile { cursor: pointer; }
-/* Hide older v20 extra block inside #dpdBody since v24 renders exact native layout */
-#dpmDrawer [data-dig-v20-vh="1"] { display: none !important; }
-</style>
+<style id="dig-v20-drawer-parity">/* superseded by v58 exact PCMB panel CSS */</style>
+<style id="dig-v23-pcmb-drawer-css">/* superseded by v58 exact PCMB panel CSS */</style>
+<style id="dig-v24-exact-drawer-css">/* superseded by v58 exact PCMB panel CSS */</style>
 <style id="dig-v22-theme-css">
 .dig-v22-theme-chip {
   display: inline-flex; align-items: center; gap: 6px;
@@ -3994,42 +3731,7 @@ html[data-dig-design="minimal"] #dpmDrawer {
 </style>
 
 
-<style id="digDpmExactDrawerCss">
-#dpmDrawer{background:var(--bg,#0f172a) !important;color:var(--ink,#f8fafc) !important;width:min(88vw,344px) !important}
-#dpmDrawer .dpd-hd{background:var(--card,#111827) !important;border-bottom:1px solid var(--line,rgba(148,163,184,.2)) !important;padding:14px 14px 12px !important}
-#dpmDrawer .dpd-body{padding:12px 12px 24px !important;gap:14px !important;background:var(--bg,#0f172a) !important}
-#dpmDrawer .dpd-sec-lbl{font-size:11px !important;font-weight:800 !important;letter-spacing:.07em !important;text-transform:uppercase !important;color:var(--ink2,#94a3b8) !important;margin:2px 0 8px !important}
-#dpmDrawer .dpd-themes-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:0;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(99,102,241,.35)}
-#dpmDrawer .dpd-sizes{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-#dpmDrawer .dpd-sz{padding:7px 13px;border-radius:999px;border:1px solid var(--line,rgba(148,163,184,.28));background:var(--card,#1e293b);color:var(--ink,#f8fafc);font-size:12.5px;font-weight:700;cursor:pointer}
-#dpmDrawer .dpd-sz.on{background:var(--accent,#4f46e5);border-color:var(--accent,#4f46e5);color:#fff}
-#dpmDrawer .dpd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#dpmDrawer .dpd-act{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:12px 12px;border-radius:14px;border:1px solid var(--line,rgba(148,163,184,.2));background:var(--card,#1e293b);color:var(--ink,#f8fafc);text-align:left;cursor:pointer;font-family:inherit;transition:border-color .14s,transform .1s}
-#dpmDrawer .dpd-act:active{transform:scale(.97)}
-#dpmDrawer .dpd-act.primary{background:linear-gradient(135deg,#4f46e5,#6366f1);border-color:#6366f1;color:#fff}
-#dpmDrawer .dpd-act b{font-size:13px;font-weight:800;display:block}
-#dpmDrawer .dpd-act small{font-size:11px;opacity:.78;display:block}
-#dpmDrawer .dpd-app-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line,rgba(148,163,184,.15))}
-#dpmDrawer .dpd-app-row:last-child{border-bottom:0}
-#dpmDrawer .dpd-rl{font-size:13.5px;font-weight:700;color:var(--ink,#f8fafc)}
-#dpmDrawer .dpd-rs{font-size:11.5px;color:var(--ink2,#94a3b8);margin-top:1px}
-#dpmDrawer .dpd-pal-det{border:1px solid var(--line,rgba(148,163,184,.22));border-radius:12px;background:var(--card,#1e293b);overflow:hidden}
-#dpmDrawer .dpd-pal-det summary{padding:11px 13px;font-size:13px;font-weight:700;color:var(--ink,#f8fafc);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
-#dpmDrawer .dpd-pal-det summary::-webkit-details-marker{display:none}
-#dpmDrawer .dpd-pal-det summary::after{content:"▾";font-size:13px;opacity:.75}
-#dpmDrawer .dpd-pal-det[open] summary::after{content:"▴"}
-#dpmDrawer .dpd-pal-det .dpd-pal-grid{padding:0 10px 10px}
-#dpmDrawer .dpd-follow{padding-top:4px}
-#dpmDrawer .dpd-follow a{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;border-radius:11px;color:#fff;font-weight:800;font-size:12.5px;text-decoration:none;margin-bottom:7px}
-html[data-theme="light"] #dpmDrawer{background:#f8fafc !important;color:#0f172a !important}
-html[data-theme="light"] #dpmDrawer .dpd-body{background:#f8fafc !important}
-html[data-theme="light"] #dpmDrawer .dpd-hd{background:#ffffff !important}
-html[data-theme="light"] #dpmDrawer .dpd-act{background:#ffffff;color:#0f172a}
-html[data-theme="light"] #dpmDrawer .dpd-act.primary{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff}
-html[data-theme="light"] #dpmDrawer .dpd-sz{background:#ffffff;color:#0f172a}
-html[data-theme="light"] #dpmDrawer .dpd-pal-det{background:#ffffff;color:#0f172a}
-html[data-theme="light"] #dpmDrawer .dpd-rl{color:#0f172a}
-</style>
+<style id="digDpmExactDrawerCss">/* superseded by v58 exact PCMB panel CSS */</style>
 
 
 <style id="digTextbookMathCss">
@@ -13312,10 +13014,30 @@ window.DIG_APP_VERSION = "v57";
     if(document.getElementById("digV50Badge") || !document.body) return;
     var el = document.createElement("div");
     el.id = "digV50Badge";
-    el.textContent = "v57";
+    el.textContent = "v58";
     el.style.cssText = "position:fixed;bottom:6px;right:8px;z-index:9990;background:rgba(15,23,42,.62);color:#e2e8f0;font:700 10px/1 system-ui,sans-serif;padding:3px 7px;border-radius:999px;pointer-events:none;";
     document.body.appendChild(el);
   }
+  try {
+    var curVer = "v58";
+    if(localStorage.getItem("dig_last_sw_ver") !== curVer){
+      localStorage.setItem("dig_last_sw_ver", curVer);
+      if("caches" in window){
+        caches.keys().then(function(ks){
+          ks.forEach(function(k){
+            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v58"){
+              caches.delete(k).catch(function(){});
+            }
+          });
+        }).catch(function(){});
+      }
+      if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations){
+        navigator.serviceWorker.getRegistrations().then(function(regs){
+          regs.forEach(function(r){ try { if(r && r.update) r.update(); } catch(e){} });
+        }).catch(function(){});
+      }
+    }
+  } catch(e){}
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", addBadge);
   else addBadge();
 })();
@@ -13419,6 +13141,9 @@ window.DIG_APP_VERSION = "v57";
     if(t.indexOf("chem") >= 0) return "chemistry";
     if(t.indexOf("math") >= 0) return "maths";
     if(t.indexOf("bio") >= 0) return "biology";
+    if(t.indexOf("phys") >= 0) return "physics";
+    var act = (document.documentElement.getAttribute("data-active-subj") || "").toLowerCase();
+    if(act === "physics" || act === "chemistry" || act === "maths" || act === "biology") return act;
     return "physics";
   }
 
@@ -13519,6 +13244,8 @@ window.DIG_APP_VERSION = "v57";
   function switchOverlaySubject(sk){
     STATE.subj = sk;
     STATE.chIdx = 0;
+    var ov = $("digPcmbOv");
+    if(ov) ov.setAttribute("data-subj", sk);
     if(window.__digPcmbMega && typeof window.__digPcmbMega.open === "function"){
       window.__digPcmbMega.open(sk, "chapters");
     }
@@ -13750,10 +13477,22 @@ window.DIG_APP_VERSION = "v57";
   }
   window.__v57OpenPcmbSidePanel = openPanel;
 
-  // MANUAL ONLY — opens ONLY when user taps ≡ (#dpmMenuBtn)!
+  // MANUAL ONLY — opens when user taps ≡ (#dpmMenuBtn) inside PCMB overlay,
+  // OR taps Home ≡ (#upHomeMenuBtn) while a PCMB subject tab is active!
   document.addEventListener("click", function(ev){
-    var mb = ev.target && ev.target.closest && ev.target.closest("#dpmMenuBtn");
-    if(!mb) return;
+    var tgt = ev.target;
+    if(!tgt || !tgt.closest) return;
+    var mb = tgt.closest("#dpmMenuBtn");
+    var hm = !mb ? tgt.closest("#upHomeMenuBtn") : null;
+    if(hm){
+      var act = (document.documentElement.getAttribute("data-active-subj") || "").toLowerCase();
+      if(act !== "physics" && act !== "chemistry" && act !== "maths" && act !== "biology"){
+        return; // Hindi / English / All — keep native drawer untouched!
+      }
+      STATE.subj = act;
+    } else if(!mb){
+      return;
+    }
     ev.preventDefault();
     ev.stopPropagation();
     if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
