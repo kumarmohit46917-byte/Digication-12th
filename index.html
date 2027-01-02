@@ -3984,7 +3984,7 @@ html[data-active-subj="hi"] #upGoCopyNoteBtn {
   background: rgba(4, 7, 16, 0.56) !important;
   backdrop-filter: blur(2px) !important;
   -webkit-backdrop-filter: blur(2px) !important;
-  z-index: 9850 !important;
+  z-index: 2147482990 !important;
   opacity: 0 !important;
   pointer-events: none !important;
   display: block !important;
@@ -4024,7 +4024,7 @@ html[data-active-subj="hi"] #upGoCopyNoteBtn {
   color: var(--v57-text) !important;
   border-right: 1px solid var(--v57-border-strong) !important;
   box-shadow: var(--v57-shadow) !important;
-  z-index: 9860 !important;
+  z-index: 2147483000 !important;
   display: flex !important;
   flex-direction: column !important;
   transform: translateX(-104%) !important;
@@ -4247,7 +4247,7 @@ html[data-theme="light"] #dpmDrawer.v57-sp .v57-pnum.ok { color: #047857; }
 
 #v57ThemeModal {
   position: fixed; inset: 0; background: rgba(4,7,16,.68); backdrop-filter: blur(4px);
-  display: none; place-items: center; padding: 18px; z-index: 9920;
+  display: none; place-items: center; padding: 18px; z-index: 2147483010;
 }
 #v57ThemeModal.open { display: grid; }
 #v57ThemeModal .box {
@@ -13010,22 +13010,16 @@ window.DIG_APP_VERSION = "v57";
 <script id="dig-v50-badge-js">
 (function(){
   "use strict";
-  function addBadge(){
-    if(document.getElementById("digV50Badge") || !document.body) return;
-    var el = document.createElement("div");
-    el.id = "digV50Badge";
-    el.textContent = "v58";
-    el.style.cssText = "position:fixed;bottom:6px;right:8px;z-index:9990;background:rgba(15,23,42,.62);color:#e2e8f0;font:700 10px/1 system-ui,sans-serif;padding:3px 7px;border-radius:999px;pointer-events:none;";
-    document.body.appendChild(el);
-  }
   try {
-    var curVer = "v58";
+    var existing = document.getElementById("digV50Badge");
+    if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    var curVer = "v59";
     if(localStorage.getItem("dig_last_sw_ver") !== curVer){
       localStorage.setItem("dig_last_sw_ver", curVer);
       if("caches" in window){
         caches.keys().then(function(ks){
           ks.forEach(function(k){
-            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v58"){
+            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v59"){
               caches.delete(k).catch(function(){});
             }
           });
@@ -13038,8 +13032,6 @@ window.DIG_APP_VERSION = "v57";
       }
     }
   } catch(e){}
-  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", addBadge);
-  else addBadge();
 })();
 </script>
 
@@ -13175,8 +13167,17 @@ window.DIG_APP_VERSION = "v57";
 
   function closeDr(){
     var bg = $("dpmDrawerBg"), dr = $("dpmDrawer");
-    if(bg) bg.classList.remove("on");
-    if(dr){ dr.classList.remove("on"); dr.classList.remove("open"); }
+    if(bg){
+      bg.classList.remove("on");
+      bg.style.opacity = "0";
+      bg.style.pointerEvents = "none";
+    }
+    if(dr){
+      dr.classList.remove("on");
+      dr.classList.remove("open");
+      dr.style.transform = "translateX(-104%)";
+      dr.style.visibility = "hidden";
+    }
   }
 
   function ensureDom(){
@@ -13468,12 +13469,37 @@ window.DIG_APP_VERSION = "v57";
     });
   }
 
-  function openPanel(){
-    STATE.subj = detectSubj();
+  function openPanel(forceSubj){
+    STATE.subj = (forceSubj === "physics" || forceSubj === "chemistry" || forceSubj === "maths" || forceSubj === "biology")
+      ? forceSubj
+      : detectSubj();
     var dr = ensureDom();
-    dr.classList.add("on", "open");
-    $("dpmDrawerBg").classList.add("on");
-    renderPanel();
+    var bg = $("dpmDrawerBg");
+    dr.classList.add("v57-sp", "on", "open");
+    dr.style.display = "flex";
+    dr.style.zIndex = "2147483000";
+    dr.style.transform = "translateX(0)";
+    dr.style.visibility = "visible";
+    dr.style.opacity = "1";
+    if(bg){
+      bg.classList.add("on");
+      bg.style.display = "block";
+      bg.style.zIndex = "2147482990";
+      bg.style.opacity = "1";
+      bg.style.pointerEvents = "auto";
+    }
+    try {
+      renderPanel();
+    } catch(err){
+      // Fallback safe render if anything throws
+      dr.innerHTML = '<div style="padding:18px;font-family:system-ui,sans-serif">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center">'
+        + '<b>DIGICATION &middot; Side Panel</b>'
+        + '<button type="button" id="v57FallbackClose" style="padding:6px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;cursor:pointer">&#10005;</button>'
+        + '</div><p style="font-size:12px;opacity:.75">Subject: ' + esc(STATE.subj) + '</p></div>';
+      var fc = $("v57FallbackClose");
+      if(fc) fc.onclick = closeDr;
+    }
   }
   window.__v57OpenPcmbSidePanel = openPanel;
 
@@ -13489,14 +13515,18 @@ window.DIG_APP_VERSION = "v57";
       if(act !== "physics" && act !== "chemistry" && act !== "maths" && act !== "biology"){
         return; // Hindi / English / All — keep native drawer untouched!
       }
-      STATE.subj = act;
-    } else if(!mb){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      openPanel(act);
       return;
     }
-    ev.preventDefault();
-    ev.stopPropagation();
-    if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
-    openPanel();
+    if(mb){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      openPanel();
+    }
   }, true);
 
   document.addEventListener("keydown", function(e){
