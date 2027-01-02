@@ -12994,5 +12994,21 @@ window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" i
 })();
 </script>
 
+<script id="dig-v48-ver-js">
+window.DIG_APP_VERSION = "v48";
+(function(){
+  try {
+    if ("caches" in window) {
+      caches.keys().then(function(ks){
+        ks.forEach(function(k){
+          if (k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v48") {
+            caches.delete(k).catch(function(){});
+          }
+        });
+      }).catch(function(){});
+    }
+  } catch(e){}
+})();
+</script>
 </body>
 </html>

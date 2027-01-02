@@ -1,27 +1,18 @@
-const CACHE = "digication-class12-mega-v47";
-const ASSETS = [
-  "./",
-  "./index.html",
+const CACHE = "digication-class12-mega-v48";
+const SHELL_ASSETS = [
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png",
-  "./data/physics.js",
-  "./data/chemistry.js",
-  "./data/maths.js",
-  "./data/numericals.js",
-  "./data/biology.js",
-  "./data/derivations.js",
-  "./data/pcmb_notes.js",
-  "./data/videos.js",
-  "./data/copy_notes.js"
+  "./icon-512.png"
 ];
+
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.allSettled(ASSETS.map((u) => c.add(u).catch(() => {}))))
+      .then((c) => Promise.allSettled(SHELL_ASSETS.map((u) => c.add(u).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
+
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
@@ -29,15 +20,44 @@ self.addEventListener("activate", (e) => {
       .then(() => self.clients.claim())
   );
 });
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const req = e.request;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Never serve stale sw.js
+  if (url.pathname.endsWith("/sw.js") || url.pathname === "/sw.js") return;
+
+  // NETWORK-FIRST for navigation & index.html so updates ALWAYS show immediately!
+  const isDoc = req.mode === "navigate" || req.destination === "document" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/");
+  if (isDoc) {
+    e.respondWith(
+      fetch(req, { cache: "no-store" })
+        .then((res) => {
+          if (res && res.ok) {
+            const cl = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, cl)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // Cache-first + background refresh for data/*.js & icons
   e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-      if (res && res.ok) {
-        const cl = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, cl)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match("./index.html")))
+    caches.match(req).then((hit) => {
+      const net = fetch(req).then((res) => {
+        if (res && res.ok) {
+          const cl = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, cl)).catch(() => {});
+        }
+        return res;
+      }).catch(() => hit);
+      return hit || net;
+    })
   );
 });
