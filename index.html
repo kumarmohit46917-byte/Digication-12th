@@ -3573,22 +3573,7 @@ html[data-dig-design="brutal"] .dig-v15-card {
 </style>
 <style id="dig-v18-css">
 /* ===== 3-Second Branded Splash Screen ===== */
-#digSplashOv {
-  position: fixed;
-  inset: 0;
-  z-index: 200000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 30% 20%, rgba(99,102,241,.28), transparent 55%),
-              radial-gradient(circle at 75% 80%, rgba(168,85,247,.26), transparent 55%),
-              #0f172a;
-  color: #f8fafc;
-  opacity: 1;
-  transition: opacity .35s ease;
-  animation: digSpAutoHide .4s ease 2.2s forwards;
-}
+#digSplashOv { display: none !important; opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; }
 @keyframes digSpAutoHide {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
@@ -4256,7 +4241,7 @@ html[data-theme="light"] #digPadyaShowBarBtn{background:rgba(255,255,255,.92);co
     <div style="width:45%;height:100%;border-radius:99px;background:linear-gradient(90deg,#818cf8,#c084fc);animation:digBootSlide 1.05s ease-in-out infinite;"></div>
   </div>
 </div>
-<style id="digBootCurtainCss">@keyframes digBootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}</style>
+<style id="digBootCurtainCss">@keyframes digBootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}@keyframes digBootAutoFade{to{opacity:0;visibility:hidden;pointer-events:none}}#digBootCurtain{animation:digBootAutoFade .3s ease .9s forwards!important}</style>
 <script id="digBootCurtainJs">(function(){
   var done=false;
   function hide(){
@@ -4266,19 +4251,19 @@ html[data-theme="light"] #digPadyaShowBarBtn{background:rgba(255,255,255,.92);co
     if(!el) return;
     el.style.opacity='0';
     el.style.pointerEvents='none';
-    setTimeout(function(){ if(el&&el.parentNode) el.parentNode.removeChild(el); }, 420);
+    el.style.visibility='hidden';
+    setTimeout(function(){ if(el&&el.parentNode) el.parentNode.removeChild(el); }, 250);
   }
-  function checkReady(){
-    if(document.getElementById('digSplashOv')){ hide(); return true; }
-    return false;
+  document.addEventListener('click', function(e){
+    var el=document.getElementById('digBootCurtain');
+    if(el && (e.target===el || el.contains(e.target))) hide();
+  }, true);
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', hide);
+  } else {
+    hide();
   }
-  document.addEventListener('DOMContentLoaded', function(){
-    if(checkReady()) return;
-    setTimeout(function(){
-      if(!checkReady()) hide();
-    }, 350);
-  });
-  setTimeout(hide, 1800);
+  setTimeout(hide, 900);
 })();</script>
 
 <div class="app">
@@ -10589,52 +10574,34 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
 <script id="dig-v18-js">
 (function () {
   "use strict";
-  var APP_LABEL = "DIGICATION Class 12 (All Subjects)";
-
-  function showSplashThenHome() {
-    if (document.getElementById("digSplashOv")) return;
-    var sp = document.createElement("div");
-    sp.id = "digSplashOv";
-    sp.innerHTML = ''
-      + '<img class="dig-sp-logo" src="icon-192.png" alt="DIGICATION Logo">'
-      + '<div class="dig-sp-title">' + APP_LABEL + '</div>'
-      + '<div class="dig-sp-sub">Bihar Board Smart Study Suite</div>'
-      + '<div class="dig-sp-bar"><i></i></div>';
-    document.body.appendChild(sp);
-
-    // Ensure Home Screen (#upHome) is active right behind the splash
-    function activateHome() {
-      try {
-        if (typeof window.openHome === "function") window.openHome();
-      } catch (e) {}
-      var home = document.getElementById("upHome");
-      if (home) home.classList.add("on");
-      // Close any quiz/sub overlay that might accidentally open at boot
-      ["upSubModal", "upSumModal", "upWriterApp", "dpmModal"].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.classList.remove("on", "open");
-      });
-    }
-
-    activateHome();
-    setTimeout(activateHome, 400);
-
-    // Remove splash smoothly after 1.4 seconds (1400ms)
-    setTimeout(function () {
-      activateHome();
-      sp.classList.add("hide");
-      sp.style.pointerEvents = "none";
-      setTimeout(function () {
-        if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
-      }, 400);
-    }, 1400);
+  function clearSplashes() {
+    ["digSplashOv", "digBootCurtain"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.parentNode) {
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+        el.parentNode.removeChild(el);
+      }
+    });
   }
-
+  function activateHome() {
+    clearSplashes();
+    try {
+      if (typeof window.openHome === "function") window.openHome();
+    } catch (e) {}
+    var home = document.getElementById("upHome");
+    if (home) home.classList.add("on");
+    ["upSubModal", "upSumModal", "upWriterApp", "dpmModal"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove("on", "open");
+    });
+  }
+  activateHome();
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", showSplashThenHome);
-  } else {
-    showSplashThenHome();
+    document.addEventListener("DOMContentLoaded", activateHome);
   }
+  setTimeout(activateHome, 150);
+  setTimeout(clearSplashes, 500);
 })();
 </script>
 <script id="dig-v19-mega-parity">
@@ -12335,20 +12302,18 @@ window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" i
   function forceHomeOpen(){
     var home = document.getElementById("upHome");
     if(home) home.classList.add("on");
-    var sp = document.getElementById("digSplashOv");
-    if(sp){
-      sp.classList.add("hide");
-      sp.style.opacity = "0";
-      sp.style.pointerEvents = "none";
-      setTimeout(function(){ if(sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 350);
-    }
+    ["digSplashOv", "digBootCurtain"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.parentNode){
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+        el.parentNode.removeChild(el);
+      }
+    });
   }
-  document.addEventListener("click", function(e){
-    var sp = document.getElementById("digSplashOv");
-    if(sp && (e.target === sp || sp.contains(e.target))) forceHomeOpen();
-  }, true);
-  setTimeout(forceHomeOpen, 1800);
-  setTimeout(forceHomeOpen, 3000);
+  forceHomeOpen();
+  setTimeout(forceHomeOpen, 300);
+  setTimeout(forceHomeOpen, 1200);
 })();
 </script>
 
