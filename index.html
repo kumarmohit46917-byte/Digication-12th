@@ -4129,7 +4129,7 @@ html[data-theme="light"] #dpmDrawer.v57-sp {
 }
 
 #dpmDrawer.v57-sp .v57-chlist {
-  display: grid; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 3px;
+  display: grid; gap: 8px;
 }
 #dpmDrawer.v57-sp .v57-ch {
   width: 100%; text-align: left; padding: 12px 14px; border-radius: 13px;
@@ -13013,13 +13013,13 @@ window.DIG_APP_VERSION = "v57";
   try {
     var existing = document.getElementById("digV50Badge");
     if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
-    var curVer = "v59";
+    var curVer = "v60";
     if(localStorage.getItem("dig_last_sw_ver") !== curVer){
       localStorage.setItem("dig_last_sw_ver", curVer);
       if("caches" in window){
         caches.keys().then(function(ks){
           ks.forEach(function(k){
-            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v59"){
+            if(k.indexOf("digication-class12-mega-") === 0 && k !== "digication-class12-mega-v60"){
               caches.delete(k).catch(function(){});
             }
           });
@@ -13269,16 +13269,11 @@ window.DIG_APP_VERSION = "v57";
     var chs = (sObj && sObj.chapters) || [];
     var meta = SUBJ_META[sk] || SUBJ_META.physics;
 
-    var tabsHtml = ["physics","chemistry","maths","biology"].map(function(k){
-      return '<button type="button" class="v57-tab ' + (sk===k?"active":"") + '" data-v57-subj="' + k + '">' + SUBJ_META[k].tab + '</button>';
-    }).join("");
-
     var chHtml = chs.length ? chs.map(function(ch, i){
       var locked = isChLocked(sk, i);
-      var qCnt = (ch.qs || []).length;
       return '<button type="button" class="v57-ch ' + (STATE.chIdx===i?"active":"") + '" data-v57-ch="' + i + '">'
         + '<div>' + (ch.no || (i+1)) + '. ' + esc(ch.title) + '</div>'
-        + '<div class="v57-ch-meta"><span>' + qCnt + ' MCQs</span>' + (locked ? '<span class="v57-pro">&#128274; PRO</span>' : '') + '</div>'
+        + (locked ? '<div class="v57-ch-meta"><span class="v57-pro">&#128274; PRO</span></div>' : '')
         + '</button>';
     }).join("") : '<div style="padding:12px;font-size:12.5px;color:var(--v57-text-muted)">Loading chapters...</div>';
 
@@ -13296,6 +13291,7 @@ window.DIG_APP_VERSION = "v57";
 
     var actions = [
       { id:"home", ic:"&#127968;", t:"Home", s:"Dashboard" },
+      { id:"result", ic:"&#10003;", t:"Result", s:"Score &amp; review" },
       { id:"custom", ic:"&#127919;", t:"Custom Hub", s:"Pick Chapters" },
       { id:"formulas", ic:"&#128216;", t:"Formulas", s:"All Ch Sheets" },
       { id:"derivations", ic:"&#128220;", t:"Derivations", s:"Important Proofs" },
@@ -13306,6 +13302,7 @@ window.DIG_APP_VERSION = "v57";
       { id:"flash", ic:"&#128257;", t:"Flashcards", s:"3D Flip + Slides" },
       { id:"mindmap", ic:"&#129504;", t:"Mind Map", s:"Visual Tree" },
       { id:"exam", ic:"&#9201;", t:"Exam Mode", s:"15 Min Test" },
+      { id:"mistakes", ic:"&#128257;", t:"Mistakes", s:"Wrong Questions" },
       { id:"restart", ic:"&#8635;", t:"Restart", s:"Reshuffle" }
     ];
     if(sk === "biology") actions = actions.filter(function(a){ return a.id !== "num"; });
@@ -13334,7 +13331,7 @@ window.DIG_APP_VERSION = "v57";
     dr.innerHTML = ''
       + '<div class="v57-wm" aria-hidden="true"></div>'
       + '<div class="v57-hd">'
-      + '  <div><h3 class="v57-title">DIGICATION &middot; Side Panel</h3><p class="v57-sub">PCMB &middot; Select Any Chapter &amp; Question Count</p></div>'
+      + '  <div><h3 class="v57-title">DIGICATION &middot; Side Panel</h3><p class="v57-sub">Select Any Chapter &amp; Any Question Count</p></div>'
       + '  <button type="button" class="v57-close" id="v57CloseBtn" aria-label="Close Side Panel">&#10005;</button>'
       + '</div>'
       + '<div class="v57-scroll">'
@@ -13344,8 +13341,7 @@ window.DIG_APP_VERSION = "v57";
       + '    <span style="font-size:19px;opacity:.75">&#8250;</span>'
       + '  </button></div>'
       + '  <div class="v57-sec">CHAPTER / SECTION &mdash; TAP TO SELECT</div>'
-      + '  <div class="v57-tabs">' + tabsHtml + '</div>'
-      + '  <div class="v57-subj-hd"><span>' + meta.heading + '</span><span class="v57-subj-cnt">' + chs.length + ' Chapters</span></div>'
+      + '  <div class="v57-subj-hd"><span>' + meta.heading + '</span></div>'
       + '  <div class="v57-chlist">' + chHtml + '</div>'
       + '  <div class="v57-sec">QUESTION TYPE</div>'
       + '  <div class="v57-pills">' + qTypeHtml + '</div>'
@@ -13424,6 +13420,8 @@ window.DIG_APP_VERSION = "v57";
         STATE.activeAction = a;
         closeDr();
         if(a === "home"){ var cb = $("dpmCloseBtn"); if(cb) cb.click(); }
+        else if(a === "result"){ triggerTab("quiz"); }
+        else if(a === "mistakes"){ if(typeof window.__digOpenPcmbCustom === "function") window.__digOpenPcmbCustom(sk); }
         else if(a === "custom" && typeof window.__digOpenPcmbCustom === "function") window.__digOpenPcmbCustom(sk);
         else if(a === "derivations" && typeof window.__digOpenDerivViewer === "function") window.__digOpenDerivViewer(sk);
         else if(a === "copynote" && typeof window.__digOpenCopyNote === "function") window.__digOpenCopyNote(sk);
