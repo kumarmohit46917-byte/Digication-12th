@@ -3239,6 +3239,7 @@ html[data-dig-design="aurora"] .dig-preview-card {
 </style>
 <script src="data/pcmb_notes.js"></script>
 <script src="data/videos.js"></script>
+<script src="data/copy_notes.js"></script>
 <style id="dig-v15-css">
 /* =========================================================
    DIGICATION v15 — Universal Video Panel & PCMB Notes Panel
@@ -4858,6 +4859,14 @@ html.kbd :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         <button class="up-card" id="upGoCustomBtn" type="button" style="border:2px solid #4f46e5;background:linear-gradient(135deg,#eef2ff,#faf5ff);grid-column:1/-1">
           <div class="up-ic" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff">&#127919;</div>
           <div><b style="color:#312e81">कस्टम स्टडी हब (पहले Chapter चुनें)</b><span style="color:#475569">चुने गए पाठों से Objective Quiz, Subjective Q&amp;A, Flashcards व Summary कुछ भी करें</span></div>
+        </button>
+        <button class="up-card" id="upGoCopyNoteBtn" type="button" style="grid-column:1/-1;border:2px solid #dc2626;background:repeating-linear-gradient(to bottom,#fffdf5 0px,#fffdf5 23px,#dbeafe 23px,#dbeafe 24px);position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(185,28,28,.12)">
+          <span aria-hidden="true" style="position:absolute;left:42px;top:0;bottom:0;width:2px;background:rgba(239,68,68,.55);pointer-events:none"></span>
+          <div class="up-ic" style="background:linear-gradient(135deg,#b91c1c,#1d4ed8);color:#fff;position:relative;z-index:1">&#128211;</div>
+          <div style="position:relative;z-index:1;padding-left:8px;text-align:left">
+            <b style="color:#b91c1c;font-family:'Kalam','Caveat','Segoe Print',cursive,sans-serif;font-size:16px">Note &mdash; Handwritten PCMB Copy</b>
+            <span style="color:#1e3a8a;font-weight:600">59 Chapters &middot; 773 Q&amp;As &middot; Red Pen Question / Blue Pen Answer (Physics, Chemistry, Maths, Biology)</span>
+          </div>
         </button>
         <button class="up-card" id="upGoMindMapBtn" type="button"><div class="up-ic" style="background:linear-gradient(135deg,#14b8a6,#6366f1);color:#fff">&#129504;</div><div class="mm-tx"><b>Mind Maps</b><span>Interactive Mind Map panel &mdash; Hindi, English &amp; Grammar (सभी अध्याय)</span></div></button>
         <button class="up-card good" id="upGoWritersBtn" type="button">
@@ -7062,6 +7071,16 @@ body.dark .dig-sg-opt{background:#1e293b;border-color:#334155}
         btn.textContent = b.text;
         seg.appendChild(btn);
       });
+      var noteBtn = document.createElement("button");
+      noteBtn.type = "button";
+      noteBtn.id = "upSegCopyNoteBtn";
+      noteBtn.textContent = "📓 Note";
+      noteBtn.style.cssText = "border-color:#dc2626;color:#b91c1c;background:#fffdf5;font-weight:800;";
+      noteBtn.addEventListener("click", function(e){
+        e.preventDefault(); e.stopPropagation();
+        if(window.__digOpenCopyNote) window.__digOpenCopyNote();
+      });
+      seg.appendChild(noteBtn);
 
     }
     // Sync initial hero animation to currently active pill
@@ -12271,6 +12290,707 @@ window.__DIG_EB_SUMMARIES = {"0": {"en": ["\"Indian Civilisation and Culture\" i
   }
   setTimeout(bindAll, 800);
   setTimeout(bindAll, 2200);
+})();
+</script>
+
+
+<script id="dig-v44-splash-failsafe">
+(function(){
+  "use strict";
+  function forceHomeOpen(){
+    var home = document.getElementById("upHome");
+    if(home) home.classList.add("on");
+    var sp = document.getElementById("digSplashOv");
+    if(sp){
+      sp.classList.add("hide");
+      sp.style.opacity = "0";
+      sp.style.pointerEvents = "none";
+      setTimeout(function(){ if(sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 350);
+    }
+  }
+  document.addEventListener("click", function(e){
+    var sp = document.getElementById("digSplashOv");
+    if(sp && (e.target === sp || sp.contains(e.target))) forceHomeOpen();
+  }, true);
+  setTimeout(forceHomeOpen, 2200);
+  setTimeout(forceHomeOpen, 4000);
+})();
+</script>
+
+
+<!-- DIGICATION v45: Handwritten Notebook Copy Viewer (Note Tile) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style id="dig-v45-note-css">
+#digNoteCopyOv {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: none;
+  flex-direction: column;
+  background: #e2e8f0;
+  color: #1e3a8a;
+}
+#digNoteCopyOv.on {
+  display: flex;
+}
+#digNoteCopyOv .dnc-hdr {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: #fff;
+  padding: 10px 12px 8px;
+  box-shadow: 0 3px 12px rgba(15,23,42,.28);
+  transition: transform .22s ease, opacity .22s ease;
+  z-index: 5;
+  flex-shrink: 0;
+}
+#digNoteCopyOv.dnc-hdr-hidden .dnc-hdr {
+  display: none;
+}
+#digNoteCopyOv .dnc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#digNoteCopyOv .dnc-title {
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+#digNoteCopyOv .dnc-title small {
+  font-weight: 600;
+  font-size: 11px;
+  opacity: .85;
+}
+#digNoteCopyOv .dnc-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#digNoteCopyOv .dnc-ibtn {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 9px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#digNoteCopyOv .dnc-ibtn:hover { background: rgba(255,255,255,.26); }
+#digNoteCopyOv .dnc-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#digNoteCopyOv .dnc-tabs::-webkit-scrollbar { display: none; }
+#digNoteCopyOv .dnc-tab {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.1);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#digNoteCopyOv .dnc-tab.act {
+  background: #fffdf5;
+  color: #b91c1c;
+  border-color: #f87171;
+  box-shadow: 0 2px 6px rgba(0,0,0,.22);
+}
+#digNoteCopyOv .dnc-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+#digNoteCopyOv .dnc-sel {
+  flex: 1 1 180px;
+  min-width: 140px;
+  background: #fffdf5;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+#digNoteCopyOv .dnc-search {
+  flex: 1 1 120px;
+  min-width: 110px;
+  background: rgba(255,255,255,.96);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 12.5px;
+}
+#digNoteCopyOv .dnc-show-pill {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 99995;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  background: rgba(30,41,59,.9);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15,23,42,.35);
+}
+#digNoteCopyOv.dnc-hdr-hidden .dnc-show-pill {
+  display: inline-flex;
+}
+#digNoteCopyOv .dnc-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 10px 60px;
+  background: #cbd5e1;
+}
+/* Authentic Spiral-Bound Lined Notebook Sheet */
+#digNoteCopyOv .dnc-page {
+  --dnc-lh: 30px;
+  --dnc-fs: 16.5px;
+  --dnc-paper: #fffdf5;
+  --dnc-rule: rgba(147, 197, 253, 0.58);
+  --dnc-margin: rgba(220, 38, 38, 0.55);
+  --dnc-red: #b91c1c;
+  --dnc-blue: #1d4ed8;
+  --dnc-blue-deep: #1e3a8a;
+  max-width: 820px;
+  margin: 0 auto;
+  min-height: calc(100vh - 140px);
+  background-color: var(--dnc-paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--dnc-lh) - 1px),
+      var(--dnc-rule) calc(var(--dnc-lh) - 1px),
+      var(--dnc-rule) var(--dnc-lh)
+    );
+  background-size: 100% var(--dnc-lh);
+  border-radius: 4px 12px 12px 4px;
+  box-shadow:
+    0 12px 32px rgba(15,23,42,.2),
+    -6px 0 0 #f8fafc inset,
+    6px 0 0 rgba(148,163,184,.18) inset;
+  position: relative;
+  padding: 26px 20px 44px 66px;
+  font-family: 'Kalam', 'Caveat', 'Segoe Print', 'Comic Sans MS', 'Noto Sans Devanagari', cursive, sans-serif;
+  font-size: var(--dnc-fs);
+  line-height: var(--dnc-lh);
+  color: var(--dnc-blue);
+  letter-spacing: 0.15px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+#digNoteCopyOv .dnc-page.bright {
+  --dnc-paper: #ffffff;
+  --dnc-rule: rgba(147, 197, 253, 0.48);
+}
+/* Double red vertical margin line */
+#digNoteCopyOv .dnc-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 52px;
+  width: 2px;
+  border-left: 1.5px solid var(--dnc-margin);
+  border-right: 1px solid rgba(220, 38, 38, 0.28);
+  pointer-events: none;
+}
+/* Subtle spiral notebook holes on left edge */
+#digNoteCopyOv .dnc-page::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 12px;
+  width: 14px;
+  background-image: radial-gradient(circle, #94a3b8 4.5px, #cbd5e1 5.5px, transparent 6px);
+  background-size: 14px 42px;
+  opacity: .55;
+  pointer-events: none;
+}
+#digNoteCopyOv .dnc-ch-head {
+  border-bottom: 2px solid var(--dnc-red);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+#digNoteCopyOv .dnc-ch-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.4;
+}
+#digNoteCopyOv .dnc-ch-title {
+  margin: 4px 0 0;
+  font-size: calc(var(--dnc-fs) + 5px);
+  line-height: var(--dnc-lh);
+  color: var(--dnc-red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(185,28,28,.45);
+  text-underline-offset: 4px;
+}
+#digNoteCopyOv .dnc-sec-hd {
+  margin: 18px 0 8px;
+  display: inline-block;
+  padding: 0 10px;
+  border: 1.5px solid var(--dnc-blue-deep);
+  border-radius: 6px;
+  background: rgba(219, 234, 254, 0.55);
+  color: var(--dnc-blue-deep);
+  font-weight: 700;
+  font-size: calc(var(--dnc-fs) - 0.5px);
+  line-height: 26px;
+}
+#digNoteCopyOv .dnc-qa {
+  margin: 10px 0 14px;
+  position: relative;
+}
+#digNoteCopyOv .dnc-mtag {
+  position: absolute;
+  left: -49px;
+  width: 34px;
+  text-align: right;
+  font-weight: 700;
+  font-size: calc(var(--dnc-fs) - 2px);
+  line-height: var(--dnc-lh);
+  user-select: none;
+}
+#digNoteCopyOv .dnc-mtag.q { color: var(--dnc-red); }
+#digNoteCopyOv .dnc-mtag.a { color: var(--dnc-blue-deep); }
+#digNoteCopyOv .dnc-q {
+  color: var(--dnc-red);
+  font-weight: 700;
+  margin: 0;
+}
+#digNoteCopyOv .dnc-q .dnc-vvi {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px dashed #dc2626;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 18px;
+  vertical-align: middle;
+  background: rgba(254,226,226,.7);
+  color: #991b1b;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+#digNoteCopyOv .dnc-a {
+  color: var(--dnc-blue);
+  font-weight: 400;
+  margin: 2px 0 0;
+}
+#digNoteCopyOv .dnc-a-line {
+  margin: 0;
+  color: var(--dnc-blue);
+}
+#digNoteCopyOv .dnc-tip {
+  background: linear-gradient(transparent 18%, rgba(254, 240, 138, 0.78) 18%, rgba(254, 240, 138, 0.78) 92%, transparent 92%);
+  color: #7c2d12;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+#digNoteCopyOv .dnc-tbl-wrap {
+  overflow-x: auto;
+  margin: 10px 0 14px;
+  background: rgba(255,253,245,.92);
+  border: 1.5px solid #1e40af;
+  border-radius: 6px;
+}
+#digNoteCopyOv table.dnc-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(var(--dnc-fs) - 2px);
+  line-height: 1.45;
+  color: #1e3a8a;
+}
+#digNoteCopyOv table.dnc-tbl th,
+#digNoteCopyOv table.dnc-tbl td {
+  border: 1px solid rgba(30,64,175,.38);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+#digNoteCopyOv table.dnc-tbl tr:first-child th,
+#digNoteCopyOv table.dnc-tbl tr:first-child td {
+  background: rgba(219,234,254,.65);
+  color: #b91c1c;
+  font-weight: 700;
+}
+#digNoteCopyOv .dnc-nav-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(30,64,175,.35);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+#digNoteCopyOv .dnc-nbtn {
+  border: 1.5px solid #1d4ed8;
+  background: #eff6ff;
+  color: #1e3a8a;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#digNoteCopyOv .dnc-nbtn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 520px) {
+  #digNoteCopyOv .dnc-page {
+    padding: 22px 12px 44px 52px;
+    --dnc-lh: 28px;
+    --dnc-fs: 15px;
+  }
+  #digNoteCopyOv .dnc-page::before { left: 40px; }
+  #digNoteCopyOv .dnc-page::after { left: 6px; }
+  #digNoteCopyOv .dnc-mtag { left: -37px; width: 28px; font-size: 12px; }
+}
+</style>
+
+<div id="digNoteCopyOv" role="dialog" aria-label="PCMB Handwritten Copy Notes">
+  <button type="button" class="dnc-show-pill" id="dncShowHdrBtn">&#9776; Chapters / Header</button>
+  <div class="dnc-hdr" id="dncHdr">
+    <div class="dnc-top">
+      <h3 class="dnc-title">&#128211; Note Copy <small>(Red Q &middot; Blue A)</small></h3>
+      <div class="dnc-actions">
+        <button type="button" class="dnc-ibtn" id="dncFontMinus" title="Smaller">A-</button>
+        <button type="button" class="dnc-ibtn" id="dncFontPlus" title="Larger">A+</button>
+        <button type="button" class="dnc-ibtn" id="dncPaperToggle" title="Paper shade">&#128196;</button>
+        <button type="button" class="dnc-ibtn" id="dncCloseBtn" title="Close">&times;</button>
+      </div>
+    </div>
+    <div class="dnc-tabs" id="dncTabs">
+      <button type="button" class="dnc-tab act" data-subj="physics">&#9883; Physics (14)</button>
+      <button type="button" class="dnc-tab" data-subj="chemistry">&#129514; Chemistry (16)</button>
+      <button type="button" class="dnc-tab" data-subj="maths">&#128208; Maths (13)</button>
+      <button type="button" class="dnc-tab" data-subj="biology">&#129516; Biology (16)</button>
+    </div>
+    <div class="dnc-controls">
+      <select class="dnc-sel" id="dncChSel" aria-label="Select Chapter"></select>
+      <input type="search" class="dnc-search" id="dncSearch" placeholder="Search Q / topic..." autocomplete="off">
+    </div>
+  </div>
+  <div class="dnc-scroll" id="dncScroll">
+    <div class="dnc-page" id="dncPage"></div>
+  </div>
+</div>
+
+<script id="dig-v45-note-js">
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  var STATE = { subj: "physics", chIdx: 0, fs: 16.5, lh: 30, bright: false, q: "" };
+  var lastScrollY = 0;
+
+  function getData(){
+    return window.DIG_COPY_NOTES || null;
+  }
+
+  function populateChapters(){
+    var data = getData();
+    var sel = $("dncChSel");
+    if(!data || !sel) return;
+    var sObj = data[STATE.subj];
+    if(!sObj) return;
+    sel.innerHTML = "";
+    sObj.chapters.forEach(function(ch, i){
+      var opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = "Ch " + ch.num + ": " + ch.title;
+      if(i === STATE.chIdx) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function formatQ(qText){
+    var s = String(qText || "");
+    var badge = "";
+    var m = s.match(/(\[(?:VVI\s*★?|Important|Standard|High-Yield|Board)[^\]]*\])/i);
+    if(m){
+      badge = '<span class="dnc-vvi">' + esc(m[1].replace(/^\[|\]$/g, "")) + '</span>';
+      s = s.replace(m[1], "").trim();
+    }
+    return esc(s) + badge;
+  }
+
+  function formatAnsLine(ln){
+    var s = String(ln || "");
+    if(/^(Hinglish\s+Memory\s+Tip|Exam\s+Tip|Crucial\s+Board\s+Exception)\s*:/i.test(s)){
+      return '<p class="dnc-a-line"><span class="dnc-tip">' + esc(s) + '</span></p>';
+    }
+    return '<p class="dnc-a-line">' + esc(s) + '</p>';
+  }
+
+  function renderTable(rows){
+    if(!rows || !rows.length) return "";
+    var h = '<div class="dnc-tbl-wrap"><table class="dnc-tbl">';
+    rows.forEach(function(r, ri){
+      h += "<tr>";
+      r.forEach(function(cell){
+        var tag = ri === 0 ? "th" : "td";
+        h += "<" + tag + ">" + esc(cell) + "</" + tag + ">";
+      });
+      h += "</tr>";
+    });
+    h += "</table></div>";
+    return h;
+  }
+
+  function renderPage(){
+    var data = getData();
+    var page = $("dncPage");
+    if(!page) return;
+    page.style.setProperty("--dnc-fs", STATE.fs + "px");
+    page.style.setProperty("--dnc-lh", STATE.lh + "px");
+    page.classList.toggle("bright", !!STATE.bright);
+
+    if(!data || !data[STATE.subj]){
+      page.innerHTML = '<p class="dnc-q">Copy notes data load ho raha hai... Kripya page refresh karein.</p>';
+      return;
+    }
+    var sObj = data[STATE.subj];
+    var ch = sObj.chapters[STATE.chIdx] || sObj.chapters[0];
+    if(!ch){
+      page.innerHTML = '<p class="dnc-q">Is subject mein chapter nahi mila.</p>';
+      return;
+    }
+
+    var needle = STATE.q.trim().toLowerCase();
+    var html = '';
+    html += '<div class="dnc-ch-head">';
+    html += '<div class="dnc-ch-meta"><span>' + esc(sObj.label.toUpperCase()) + ' &middot; CLASS 12 BSEB COPY</span><span>Page: Ch ' + ch.num + ' / ' + sObj.chapters.length + '</span></div>';
+    html += '<h4 class="dnc-ch-title">Chapter ' + ch.num + ': ' + esc(ch.title) + '</h4>';
+    html += '</div>';
+
+    var qCounter = 0;
+    var matchedAny = false;
+
+    ch.sections.forEach(function(sec){
+      var secItemsHtml = "";
+      sec.items.forEach(function(it){
+        if(it.kind === "table"){
+          if(needle){
+            var blob = JSON.stringify(it.rows || []).toLowerCase();
+            if(blob.indexOf(needle) === -1) return;
+          }
+          matchedAny = true;
+          secItemsHtml += renderTable(it.rows);
+          return;
+        }
+        if(it.kind === "note"){
+          var txt = (it.a || []).join(" ");
+          if(needle && txt.toLowerCase().indexOf(needle) === -1) return;
+          matchedAny = true;
+          (it.a || []).forEach(function(ln){ secItemsHtml += formatAnsLine(ln); });
+          return;
+        }
+        // QA item: Red Pen Question + Blue Pen Answer
+        if(needle){
+          var qBlob = (it.q + " " + (it.a || []).join(" ")).toLowerCase();
+          if(qBlob.indexOf(needle) === -1) return;
+        }
+        matchedAny = true;
+        qCounter += 1;
+        secItemsHtml += '<div class="dnc-qa">';
+        secItemsHtml += '<p class="dnc-q"><span class="dnc-mtag q">Q' + qCounter + '.</span>' + formatQ(it.q) + '</p>';
+        if(it.a && it.a.length){
+          secItemsHtml += '<div class="dnc-a"><span class="dnc-mtag a">Ans:</span>';
+          it.a.forEach(function(ln){
+            secItemsHtml += formatAnsLine(ln);
+          });
+          secItemsHtml += '</div>';
+        }
+        secItemsHtml += '</div>';
+      });
+      if(secItemsHtml){
+        html += '<div class="dnc-sec-hd">' + esc(sec.heading) + '</div>';
+        html += secItemsHtml;
+      }
+    });
+
+    if(!matchedAny){
+      html += '<p class="dnc-q" style="margin-top:20px">"' + esc(STATE.q) + '" ke liye is chapter mein koi question nahi mila.</p>';
+    }
+
+    html += '<div class="dnc-nav-foot">';
+    html += '<button type="button" class="dnc-nbtn" id="dncPrevCh"' + (STATE.chIdx <= 0 ? ' disabled' : '') + '>&larr; Prev Chapter</button>';
+    html += '<button type="button" class="dnc-nbtn" id="dncNextCh"' + (STATE.chIdx >= sObj.chapters.length - 1 ? ' disabled' : '') + '>Next Chapter &rarr;</button>';
+    html += '</div>';
+
+    page.innerHTML = html;
+
+    var prevBtn = $("dncPrevCh");
+    var nextBtn = $("dncNextCh");
+    if(prevBtn) prevBtn.onclick = function(){
+      if(STATE.chIdx > 0){ STATE.chIdx--; populateChapters(); renderPage(); scrollTop(); }
+    };
+    if(nextBtn) nextBtn.onclick = function(){
+      if(STATE.chIdx < sObj.chapters.length - 1){ STATE.chIdx++; populateChapters(); renderPage(); scrollTop(); }
+    };
+  }
+
+  function scrollTop(){
+    var sc = $("dncScroll");
+    if(sc) sc.scrollTop = 0;
+    var ov = $("digNoteCopyOv");
+    if(ov) ov.classList.remove("dnc-hdr-hidden");
+    lastScrollY = 0;
+  }
+
+  function openCopyNote(subjKey, chIndex){
+    var ov = $("digNoteCopyOv");
+    if(!ov) return;
+    if(subjKey && ["physics","chemistry","maths","biology"].indexOf(subjKey) !== -1){
+      STATE.subj = subjKey;
+    }
+    if(typeof chIndex === "number" && chIndex >= 0){
+      STATE.chIdx = chIndex;
+    }
+    syncTabs();
+    populateChapters();
+    renderPage();
+    ov.classList.add("on");
+    ov.classList.remove("dnc-hdr-hidden");
+    document.body.style.overflow = "hidden";
+    scrollTop();
+  }
+
+  function closeCopyNote(){
+    var ov = $("digNoteCopyOv");
+    if(ov) ov.classList.remove("on", "dnc-hdr-hidden");
+    document.body.style.overflow = "";
+  }
+
+  function syncTabs(){
+    var tabs = document.querySelectorAll("#dncTabs .dnc-tab");
+    tabs.forEach(function(t){
+      t.classList.toggle("act", t.getAttribute("data-subj") === STATE.subj);
+    });
+  }
+
+  function wire(){
+    var goBtn = $("upGoCopyNoteBtn");
+    if(goBtn && !goBtn.__dncWired){
+      goBtn.__dncWired = true;
+      goBtn.addEventListener("click", function(){ openCopyNote(); });
+    }
+    var closeBtn = $("dncCloseBtn");
+    if(closeBtn) closeBtn.addEventListener("click", closeCopyNote);
+
+    var showBtn = $("dncShowHdrBtn");
+    if(showBtn) showBtn.addEventListener("click", function(){
+      var ov = $("digNoteCopyOv");
+      if(ov) ov.classList.remove("dnc-hdr-hidden");
+    });
+
+    var tabs = document.querySelectorAll("#dncTabs .dnc-tab");
+    tabs.forEach(function(t){
+      t.addEventListener("click", function(){
+        var k = t.getAttribute("data-subj");
+        if(!k) return;
+        STATE.subj = k;
+        STATE.chIdx = 0;
+        STATE.q = "";
+        var srch = $("dncSearch");
+        if(srch) srch.value = "";
+        syncTabs();
+        populateChapters();
+        renderPage();
+        scrollTop();
+      });
+    });
+
+    var sel = $("dncChSel");
+    if(sel) sel.addEventListener("change", function(){
+      STATE.chIdx = parseInt(sel.value, 10) || 0;
+      renderPage();
+      scrollTop();
+    });
+
+    var srch = $("dncSearch");
+    if(srch) srch.addEventListener("input", function(){
+      STATE.q = srch.value || "";
+      renderPage();
+    });
+
+    var fm = $("dncFontMinus"), fp = $("dncFontPlus"), pt = $("dncPaperToggle");
+    if(fm) fm.addEventListener("click", function(){
+      STATE.fs = Math.max(13.5, STATE.fs - 1.5);
+      STATE.lh = Math.round(STATE.fs * 1.82);
+      renderPage();
+    });
+    if(fp) fp.addEventListener("click", function(){
+      STATE.fs = Math.min(22, STATE.fs + 1.5);
+      STATE.lh = Math.round(STATE.fs * 1.82);
+      renderPage();
+    });
+    if(pt) pt.addEventListener("click", function(){
+      STATE.bright = !STATE.bright;
+      renderPage();
+    });
+
+    // Auto-hide header on scroll down for full-screen notebook reading
+    var sc = $("dncScroll");
+    if(sc){
+      sc.addEventListener("scroll", function(){
+        var y = sc.scrollTop || 0;
+        var ov = $("digNoteCopyOv");
+        if(!ov || !ov.classList.contains("on")) return;
+        if(y > 60 && y > lastScrollY + 10){
+          ov.classList.add("dnc-hdr-hidden");
+        } else if(y < 36 || y < lastScrollY - 14){
+          ov.classList.remove("dnc-hdr-hidden");
+        }
+        lastScrollY = y;
+      }, { passive: true });
+    }
+  }
+
+  window.__digOpenCopyNote = openCopyNote;
+  window.__digCloseCopyNote = closeCopyNote;
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", wire);
+  } else {
+    wire();
+  }
 })();
 </script>
 
